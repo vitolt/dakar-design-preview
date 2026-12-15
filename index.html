@@ -582,6 +582,51 @@
     .concept[data-concept="3"] .task-progress { border-color: #ddd9f0; background: linear-gradient(110deg, #f1f0ff, #faf2fb); }
     .concept[data-concept="3"] .task-progress-head b { color: #5b54b4; }
     .concept[data-concept="3"] .task-progress-track span { background: linear-gradient(90deg, #676ed3, #aa77bc); }
+
+    .variant-tab[data-variant="4"].active { border-bottom: 3px solid #6f91ff; }
+    .concept[data-concept="4"] {
+      --blue: #2f50cf;
+      --blue-dark: #203b9e;
+      --blue-soft: #edf1ff;
+      --muted: #5c6b82;
+    }
+    .concept[data-concept="4"] .concept-intro {
+      border-left: 4px solid #3156d8;
+      background: linear-gradient(90deg, #edf2ff 0%, #f8faff 58%, #fff 100%);
+    }
+    .concept[data-concept="4"] .concept-intro strong { color: #243f97; }
+    .concept[data-concept="4"] .fit-tag { border-color: #ced9f7; background: #f2f5ff; color: #415994; }
+    .concept[data-concept="4"] .app-two { background: linear-gradient(135deg, #eef2fb 0%, #f5f7fc 55%, #edf5f8 100%); }
+    .concept[data-concept="4"] .rail-two { background: linear-gradient(180deg, #243e9d 0%, #182c67 52%, #13234f 100%); }
+    .concept[data-concept="4"] .rail-two .rail-logo { background: linear-gradient(135deg, #e2eaff, #c6f1f2); color: #2446b4; }
+    .concept[data-concept="4"] .rail-two .rail-btn.active { background: linear-gradient(135deg, #4465d3, #277f9c); }
+    .concept[data-concept="4"] .rail-two .rail-btn.active::before { background: #8fd9e1; }
+    .concept[data-concept="4"] .top-two { border-bottom: 2px solid #b9c9f2; background: linear-gradient(90deg, #fff, #f7f9ff); }
+    .concept[data-concept="4"] .file-icon { background: linear-gradient(135deg, #dfe7ff, #d9f2f4); color: #2d4fc2; }
+    .concept[data-concept="4"] .queue-two { background: linear-gradient(100deg, #fff, #f3f6ff); border-bottom-color: #ccd7ef; }
+    .concept[data-concept="4"] .filter-chip.active { border-color: #a9bceb; background: #edf2ff; color: #2d4ba9; }
+    .concept[data-concept="4"] .strip-item.active { border-color: #5978d6; background: linear-gradient(110deg, #e7edff, #edf8fa); box-shadow: inset 0 0 0 1px #5978d6; }
+    .concept[data-concept="4"] .source-banner-two { border-left: 4px solid #365bd4; border-top: 1px solid #d6dff5; background: linear-gradient(110deg, #fff, #eff3ff 70%, #eef9fa); }
+    .concept[data-concept="4"] .matrix-panel { border-top: 3px solid #3c5ed1; border-color: #ccd7ef; box-shadow: 0 7px 20px rgba(43, 70, 148, .05); }
+    .concept[data-concept="4"] .matrix th { background: #f5f7fc; color: #596a86; }
+    .concept[data-concept="4"] .matrix th.candidate-col:nth-child(3) { background: #e7edff; color: #2e4dad; }
+    .concept[data-concept="4"] .matrix th.candidate-col:nth-child(4) { background: #eaf6f8; color: #276f7d; }
+    .concept[data-concept="4"] .matrix-note { background: #f5f7fc; color: #63738a; }
+    .concept[data-concept="4"] .decision-card-two { border-top: 3px solid #435fd0; border-color: #cfd9ef; background: linear-gradient(150deg, #fff, #f5f7ff); }
+    .concept[data-concept="4"] .candidate-choice.selected { border-color: #4665cf; background: linear-gradient(100deg, #eaf0ff, #edf8fa); box-shadow: inset 0 0 0 1px #4665cf; }
+    .concept[data-concept="4"] .candidate-choice.selected .radio-mark { border-color: #3d59c4; }
+    .concept[data-concept="4"] .candidate-choice.selected .radio-mark::after { background: #3d59c4; }
+    .concept[data-concept="4"] .btn.primary { background: #2f50cf; border-color: #2f50cf; }
+    .concept[data-concept="4"] .btn.primary:hover { background: #203b9e; }
+    .concept[data-concept="4"] .link-btn { color: #2d4db8; }
+    .concept[data-concept="4"] .task-progress { border-color: #cbd7f4; background: linear-gradient(110deg, #eef2ff, #edf8fa); }
+    .concept[data-concept="4"] .task-progress-head b { color: #2a4ab7; }
+    .concept[data-concept="4"] .task-progress-head svg { color: #3658c8; }
+    .concept[data-concept="4"] .task-progress-track span { background: linear-gradient(90deg, #3558d1, #38b8c4); }
+    .concept[data-concept="4"] .search-progress-track span { background: linear-gradient(90deg, #3558d1, #38b8c4); }
+    .concept[data-concept="4"] .switch-label input:checked + .switch { background: #3b5dce; }
+    .concept[data-concept="4"] .history-mini,
+    .concept[data-concept="4"] .analog-mini { border-color: #d4ddf0; background: linear-gradient(120deg, #fff, #f8faff); }
   </style>
 </head>
 <body>
@@ -620,6 +665,9 @@
       </button>
       <button class="variant-tab" data-variant="3" aria-pressed="false">
         <span class="variant-number">03</span><span><b>Карточки кандидатов</b><small>Наглядный сценарий</small></span>
+      </button>
+      <button class="variant-tab" data-variant="4" aria-pressed="false">
+        <span class="variant-number">04</span><span><b>Кобальтовый акцент</b><small>Глубокий синий</small></span>
       </button>
     </nav>
     <button class="showcase-help" data-action="help"><svg><use href="#i-help"/></svg>Как смотреть</button>
@@ -779,7 +827,81 @@
             <div class="review-title-two"><div><h1>Сверка характеристик</h1><p>Строка 1 841 · артикул АРТ-88302 · лист «Зима»</p></div><span class="status review"><svg><use href="#i-alert"/></svg>Требуется проверка</span></div>
             <section class="source-banner-two"><span class="field-label">Исходная позиция</span><p class="source-name">Nokian Tyres Hakkapeliitta R5 SUV 235/55 R18 104R XL</p><div class="source-meta"><span>Размер и индексы совпали у обоих кандидатов</span><span>Ключевое различие: <b>исполнение XL</b></span></div></section>
             <section class="matrix-panel">
-              <div class="matrix-toolbar"><h2>Матрица сравнения</h2><span class="status exact">✓ 6 совпадений</span><span class="status review">△ 1 различие</span><label class="switch-label"><input type="checkbox" id="differences-only" role="switch" aria-label="Показывать только различия"><span class="switch"></span>Только различия</label></div>
+              <div class="matrix-toolbar"><h2>Матрица сравнения</h2><span class="status exact">✓ 6 совпадений</span><span class="status review">△ 1 различие</span><label class="switch-label"><input type="checkbox" data-differences-only role="switch" aria-label="Показывать только различия"><span class="switch"></span>Только различия</label></div>
+              <div class="matrix-scroll">
+                <table class="matrix">
+                  <thead><tr><th>Характеристика</th><th>Исходная позиция</th><th class="candidate-col"><div class="candidate-col-head"><b>1 · ШинТрейд</b><span>96%</span></div></th><th class="candidate-col"><div class="candidate-col-head"><b>2 · КолёсаОпт</b><span>89%</span></div></th></tr></thead>
+                  <tbody>
+                    <tr class="match-row"><td>Бренд</td><td>Nokian Tyres</td><td class="value-match">✓ Nokian Tyres</td><td class="value-match">✓ Nokian Tyres</td></tr>
+                    <tr class="match-row"><td>Модель</td><td>Hakkapeliitta R5 SUV</td><td class="value-match">✓ Совпадает</td><td class="value-match">✓ Совпадает</td></tr>
+                    <tr class="match-row"><td>Размер</td><td class="mono">235/55 R18</td><td class="value-match mono">✓ 235/55 R18</td><td class="value-match mono">✓ 235/55 R18</td></tr>
+                    <tr class="match-row"><td>Индексы</td><td class="mono">104R</td><td class="value-match mono">✓ 104R</td><td class="value-match mono">✓ 104R</td></tr>
+                    <tr class="match-row"><td>Сезонность</td><td>Зима</td><td class="value-match">✓ Зима</td><td class="value-match">✓ Зима</td></tr>
+                    <tr class="match-row"><td>Ошиповка</td><td>Без шипов</td><td class="value-match">✓ Без шипов</td><td class="value-match">✓ Без шипов</td></tr>
+                    <tr class="diff-row"><td>Исполнение</td><td><b>XL</b><br><small class="muted">Есть в наименовании</small></td><td class="value-match"><b>✓ XL</b><br><small>Подтверждено</small></td><td class="value-diff">△ Неизвестно<br><small>Не равно «без XL»</small></td></tr>
+                    <tr class="match-row"><td>RunFlat</td><td><span class="unknown">Не указано</span></td><td><span class="unknown">Не указано</span></td><td><span class="unknown">Не указано</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="matrix-note">Версия правил 0.8.3 · словари 2026.12.14 · уверенность дополняет объяснение и не создаёт точное совпадение сама по себе</div>
+            </section>
+          </div>
+          <aside class="decision-two">
+            <section class="decision-card-two">
+              <h2>Решение по позиции</h2><p>Выберите кандидата после проверки значимых полей.</p>
+              <div class="reason-callout-two"><b>Почему на проверке</b><br>У кандидата 2 не подтверждено XL. Неизвестное значение не засчитано как совпадение.</div>
+              <button class="candidate-choice select-candidate" data-candidate="1" data-name="Nokian Hakkapeliitta R5 SUV · ШинТрейд"><span class="choice-top"><span class="radio-mark"></span><b>ШинТрейд · NT-18418-XL</b><span class="key">1</span></span><p>Все значимые поля совпали, включая XL.</p></button>
+              <button class="candidate-choice select-candidate" data-candidate="2" data-name="Nokian Hakkapeliitta R5 SUV · КолёсаОпт"><span class="choice-top"><span class="radio-mark"></span><b>КолёсаОпт · 7001841</b><span class="key">2</span></span><p>XL неизвестно — требуется ручное основание.</p></button>
+              <textarea class="comment-two" aria-label="Комментарий к решению" placeholder="Комментарий к решению (необязательно)"></textarea>
+              <div class="decision-buttons-two"><button class="btn success" data-action="confirm" disabled>Подтвердить и перейти далее <svg><use href="#i-arrow"/></svg></button><div class="secondary-decisions"><button class="link-btn" data-action="no-match">Нет совпадения</button><button class="link-btn" data-action="skip">Пропустить · S</button></div></div>
+            </section>
+            <section class="analog-mini"><button class="analog-toggle" aria-expanded="false"><span class="status analog">Аналог</span><b style="font-size:11px">Hankook Winter i*cept evo3 X</b><svg class="chevron"><use href="#i-chevron"/></svg></button><div class="analog-content hidden"><div class="analog-row-name">Другой бренд/модель · ранг 1</div><p style="font-size:10px;color:var(--muted)">Индекс скорости T вместо R. Отдельная рекомендация, не точное совпадение.</p><button class="btn small" data-action="analog">Зафиксировать решение</button></div></section>
+            <section class="history-mini"><div class="history-mini-head"><h3>История позиции</h3><button class="link-btn" data-action="history">Открыть</button></div><p>2 автоматические обработки · ручных решений пока нет</p></section>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="concept" data-concept="4" aria-label="Вариант 4 — Кобальтовый акцент">
+      <div class="concept-intro">
+        <strong>Вариант 4 · Кобальтовый акцент</strong>
+        <p>Глубокий кобальтовый выделяет навигацию, активные области и действия, а светлые голубые поверхности сохраняют спокойную читаемость.</p>
+        <span class="fit-tag">Выразительный фирменный акцент</span><span class="fit-tag">Спокойные рабочие поверхности</span>
+      </div>
+      <div class="prototype app-two">
+        <nav class="rail rail-two" aria-label="Основная навигация">
+          <div class="rail-logo">D</div>
+          <button class="rail-btn active" title="Прайсы" aria-label="Прайсы"><svg><use href="#i-file"/></svg></button>
+          <button class="rail-btn" title="Ручная проверка" aria-label="Ручная проверка"><svg><use href="#i-check-circle"/></svg></button>
+          <button class="rail-btn" title="История" aria-label="История"><svg><use href="#i-history"/></svg></button>
+          <button class="rail-btn bottom" title="Профиль" aria-label="Профиль"><svg><use href="#i-user"/></svg></button>
+        </nav>
+        <header class="top-two">
+          <div class="file-identity"><span class="file-icon"><svg><use href="#i-file"/></svg></span><div><b>Северный шинный дом · версия 3</b><small>shiny_december_14.xlsx · обработка завершена сегодня в 10:42</small></div></div>
+          <div class="task-progress" data-task-progress title="Прогресс ручной проверки">
+            <div class="task-progress-head"><span><svg><use href="#i-check-circle"/></svg>Проверка</span><b data-progress-percent>22,9%</b></div>
+            <div class="task-progress-track"><span data-progress-bar style="width:22.9%"></span></div>
+            <small><span data-progress-current>38</span> из 166 позиций</small>
+          </div>
+          <div class="summary-two"><div class="summary-stat"><b>12 480</b><span>всего</span></div><div class="summary-stat"><b>10 916</b><span>точных</span></div><div class="summary-stat review"><b>128</b><span>на проверке</span></div></div>
+          <button class="btn small" data-action="export"><svg><use href="#i-download"/></svg>Экспорт</button>
+        </header>
+        <section class="queue-two">
+          <div class="queue-two-head"><h2>Очередь проверки</h2><span class="count-pill">128 позиций</span><button class="filter-chip active">Сначала конфликты</button><button class="filter-chip"><svg style="width:12px;height:12px;vertical-align:-2px"><use href="#i-filter"/></svg> Фильтры</button><div class="search-box"><svg><use href="#i-search"/></svg><input data-search aria-label="Поиск в очереди" placeholder="Найти позицию"></div></div>
+          <div class="queue-strip">
+            <button class="strip-item done" data-item="1840"><div class="strip-item-top"><span class="strip-item-id">1840</span><span class="status exact"><svg><use href="#i-check"/></svg>Готово</span></div><div class="strip-item-name">Michelin Pilot Sport 4 225/45 ZR17 94Y XL</div></button>
+            <button class="strip-item active" data-item="1841" aria-current="true"><div class="strip-item-top"><span class="strip-item-id">1841 · текущая</span><span class="status review">2 кандидата</span></div><div class="strip-item-name">Nokian Hakkapeliitta R5 SUV 235/55 R18 104R XL</div></button>
+            <button class="strip-item" data-item="1842"><div class="strip-item-top"><span class="strip-item-id">1842</span><span class="status review">3 кандидата</span></div><div class="strip-item-name">Pireli Scorpion Winter 2 255/50 R19 107V RunFlat</div></button>
+            <button class="strip-item" data-item="1843"><div class="strip-item-top"><span class="strip-item-id">1843</span><span class="status error">Ошибка разбора</span></div><div class="strip-item-name">Continental IceContact 3 TA 265/65 R17 116T шип.</div></button>
+            <button class="strip-item" data-item="1844"><div class="strip-item-top"><span class="strip-item-id">1844</span><span class="status neutral">Нет совпадения</span></div><div class="strip-item-name">Bridgestone Blizzak DM-V3 215/70 R16 100Q</div></button>
+          </div>
+        </section>
+        <div class="work-two">
+          <div class="compare-main-two">
+            <div class="review-title-two"><div><h1>Сверка характеристик</h1><p>Строка 1 841 · артикул АРТ-88302 · лист «Зима»</p></div><span class="status review"><svg><use href="#i-alert"/></svg>Требуется проверка</span></div>
+            <section class="source-banner-two"><span class="field-label">Исходная позиция</span><p class="source-name">Nokian Tyres Hakkapeliitta R5 SUV 235/55 R18 104R XL</p><div class="source-meta"><span>Размер и индексы совпали у обоих кандидатов</span><span>Ключевое различие: <b>исполнение XL</b></span></div></section>
+            <section class="matrix-panel">
+              <div class="matrix-toolbar"><h2>Матрица сравнения</h2><span class="status exact">✓ 6 совпадений</span><span class="status review">△ 1 различие</span><label class="switch-label"><input type="checkbox" data-differences-only role="switch" aria-label="Показывать только различия"><span class="switch"></span>Только различия</label></div>
               <div class="matrix-scroll">
                 <table class="matrix">
                   <thead><tr><th>Характеристика</th><th>Исходная позиция</th><th class="candidate-col"><div class="candidate-col-head"><b>1 · ШинТрейд</b><span>96%</span></div></th><th class="candidate-col"><div class="candidate-col-head"><b>2 · КолёсаОпт</b><span>89%</span></div></th></tr></thead>
@@ -969,7 +1091,7 @@
         tab.classList.toggle('active', active);
         tab.setAttribute('aria-pressed', String(active));
       });
-      document.title = `Dakar — вариант ${activeConcept}: ${['Рабочая таблица', 'Фокус на различиях', 'Карточки кандидатов'][activeConcept - 1]}`;
+      document.title = `Dakar — вариант ${activeConcept}: ${['Рабочая таблица', 'Фокус на различиях', 'Карточки кандидатов', 'Кобальтовый акцент'][activeConcept - 1]}`;
     }
 
     variantTabs.forEach(tab => tab.addEventListener('click', () => switchVariant(tab.dataset.variant)));
@@ -1048,9 +1170,9 @@
       group.querySelectorAll('.export-option').forEach(item => item.classList.toggle('active', item === option));
     })));
 
-    document.getElementById('differences-only').addEventListener('change', event => {
-      document.querySelectorAll('.matrix .match-row').forEach(row => row.classList.toggle('hidden', event.target.checked));
-    });
+    document.querySelectorAll('[data-differences-only]').forEach(input => input.addEventListener('change', event => {
+      event.target.closest('.concept').querySelectorAll('.matrix .match-row').forEach(row => row.classList.toggle('hidden', event.target.checked));
+    }));
 
     document.addEventListener('keydown', event => {
       if (document.querySelector('dialog[open]') || ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
