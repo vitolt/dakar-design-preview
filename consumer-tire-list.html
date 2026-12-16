@@ -1,0 +1,935 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Списочный концепт подбора шин с раскрытием характеристик и предложений магазинов">
+  <title>Dakar — подбор шин списком</title>
+  <style>
+    :root {
+      --cobalt: #2448c7;
+      --cobalt-dark: #17358f;
+      --cobalt-deep: #10265f;
+      --cobalt-soft: #edf1ff;
+      --teal: #087f83;
+      --teal-soft: #e8f7f5;
+      --violet: #7253b5;
+      --ink: #17223b;
+      --muted: #647089;
+      --line: #dfe4ee;
+      --line-strong: #c9d2e3;
+      --canvas: #f5f7fb;
+      --paper: #fff;
+      --green: #16734f;
+      --green-soft: #e9f6ef;
+      --amber: #9a5a06;
+      --amber-soft: #fff5df;
+      --red: #b33c4a;
+      --shadow: 0 12px 36px rgba(28, 43, 82, .08);
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+    body { margin: 0; background: var(--canvas); color: var(--ink); font: 14px/1.5 "Segoe UI", Arial, sans-serif; }
+    body, button, input, select { font-family: "Segoe UI", Arial, sans-serif; }
+    button, input, select { font: inherit; }
+    button, a, input, select, summary { -webkit-tap-highlight-color: transparent; }
+    button { color: inherit; cursor: pointer; }
+    button:disabled { cursor: default; opacity: .5; }
+    a { color: inherit; }
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible {
+      outline: 3px solid rgba(36, 72, 199, .3); outline-offset: 3px;
+    }
+    .hidden { display: none !important; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    .icon { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: 0 0 auto; }
+    .page { width: min(1240px, calc(100% - 48px)); margin: 0 auto; }
+    .eyebrow { margin: 0 0 6px; color: var(--cobalt); font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .muted { color: var(--muted); }
+    .num { font-variant-numeric: tabular-nums; }
+
+    .site-header { background: var(--cobalt-deep); color: #fff; }
+    .header-inner { min-height: 68px; display: flex; align-items: center; gap: 32px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; }
+    .brand-mark { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 10px; background: #fff; color: var(--cobalt); font-size: 21px; font-weight: 900; font-style: italic; }
+    .brand-name { font-size: 17px; font-weight: 800; letter-spacing: .12em; line-height: 1.1; }
+    .brand-caption { display: block; margin-top: 3px; color: #afbce7; font-size: 10px; font-weight: 500; letter-spacing: .04em; }
+    .main-nav { display: flex; align-items: center; gap: 26px; margin-left: 20px; }
+    .main-nav a { position: relative; padding: 23px 0 21px; color: #cbd4f2; font-size: 13px; text-decoration: none; }
+    .main-nav a:hover, .main-nav a.active { color: #fff; }
+    .main-nav a.active::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; border-radius: 3px 3px 0 0; background: #78d9d4; }
+    .header-actions { display: flex; align-items: center; gap: 10px; margin-left: auto; }
+    .location { display: flex; align-items: center; gap: 6px; margin-right: 12px; color: #cbd4f2; font-size: 12px; }
+    .location .icon { width: 16px; height: 16px; }
+    .favorites-link { min-height: 36px; display: inline-flex; align-items: center; gap: 7px; padding: 6px 11px; border: 1px solid #40528a; border-radius: 8px; background: transparent; color: #fff; font-size: 12px; }
+    .favorites-link:hover { background: #1b3476; }
+    .favorites-count { min-width: 19px; height: 19px; display: grid; place-items: center; border-radius: 10px; background: #fff; color: var(--cobalt-deep); font-size: 10px; font-weight: 800; }
+
+    .hero { padding: 34px 0 24px; }
+    .breadcrumbs { display: flex; gap: 8px; margin-bottom: 20px; color: var(--muted); font-size: 12px; }
+    .breadcrumbs a { text-decoration: none; }
+    .breadcrumbs a:hover { color: var(--cobalt); }
+    .hero-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; }
+    h1 { max-width: 690px; margin: 0; font-size: clamp(28px, 3vw, 39px); line-height: 1.16; letter-spacing: -.035em; }
+    .hero-text { max-width: 680px; margin: 11px 0 0; color: var(--muted); font-size: 15px; }
+    .demo-note { max-width: 310px; display: flex; align-items: flex-start; gap: 9px; padding: 10px 12px; border: 1px solid #dce3f5; border-radius: 10px; background: #f0f3fb; color: #53617e; font-size: 11px; line-height: 1.45; }
+    .demo-note .icon { width: 16px; height: 16px; margin-top: 1px; color: var(--cobalt); }
+
+    .selector { overflow: hidden; border: 1px solid #d9e0ef; border-radius: var(--radius); background: var(--paper); box-shadow: var(--shadow); }
+    .selector-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 22px 0; }
+    .step-title { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 16px; }
+    .step-number { width: 25px; height: 25px; display: inline-grid; place-items: center; flex: 0 0 auto; border-radius: 7px; background: var(--cobalt); color: #fff; font-size: 12px; font-weight: 800; }
+    .selector-hint { color: var(--muted); font-size: 11px; }
+    .selector-form { padding: 17px 22px 20px; }
+    .fields { display: grid; grid-template-columns: 1.05fr 1.2fr .72fr 1.45fr auto; gap: 13px; align-items: end; }
+    .field { min-width: 0; }
+    .field label, .field-label { display: flex; align-items: center; gap: 4px; margin-bottom: 6px; color: #4f5c76; font-size: 11px; font-weight: 650; }
+    .required { color: var(--red); }
+    .select-wrap { position: relative; }
+    .select-wrap::after { content: ""; position: absolute; right: 13px; top: 50%; width: 7px; height: 7px; border-right: 1.5px solid #66738a; border-bottom: 1.5px solid #66738a; transform: translateY(-70%) rotate(45deg); pointer-events: none; }
+    select { width: 100%; height: 43px; appearance: none; padding: 0 34px 0 12px; border: 1px solid var(--line-strong); border-radius: 9px; background: #fff; color: var(--ink); }
+    select:hover { border-color: #9daac2; }
+    select[aria-invalid="true"] { border-color: var(--red); background: #fff8f8; }
+    .season-switch { height: 43px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; padding: 3px; border: 1px solid var(--line-strong); border-radius: 9px; background: #f3f5f9; }
+    .season-option { min-width: 0; display: flex; align-items: center; justify-content: center; gap: 5px; padding: 0 8px; border: 0; border-radius: 6px; background: transparent; color: #536079; font-size: 12px; white-space: nowrap; }
+    .season-option .icon { width: 15px; height: 15px; }
+    .season-option.active { background: #fff; color: var(--cobalt); font-weight: 700; box-shadow: 0 1px 4px rgba(28, 43, 82, .12); }
+    .search-button { height: 43px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 20px; border: 1px solid var(--cobalt); border-radius: 9px; background: var(--cobalt); color: #fff; font-weight: 700; white-space: nowrap; }
+    .search-button:hover { border-color: var(--cobalt-dark); background: var(--cobalt-dark); }
+    .form-error { min-height: 18px; margin: 6px 0 -9px; color: var(--red); font-size: 11px; }
+    .diameter-area { padding: 17px 22px 20px; border-top: 1px solid #e7ebf2; background: #fafbfe; }
+    .diameter-heading { display: flex; align-items: center; gap: 9px; margin-bottom: 12px; }
+    .diameter-heading h3 { margin: 0; font-size: 13px; }
+    .diameter-heading span { color: var(--muted); font-size: 11px; }
+    .diameters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 11px; }
+    .diameter-card { position: relative; min-height: 73px; display: flex; align-items: center; gap: 13px; padding: 12px 15px; border: 1px solid #d7deeb; border-radius: 11px; background: #fff; text-align: left; transition: border-color .15s, box-shadow .15s; }
+    .diameter-card:hover { border-color: #95a7dc; }
+    .diameter-card.active { border-color: var(--cobalt); box-shadow: 0 0 0 1px var(--cobalt); background: var(--cobalt-soft); }
+    .rim-icon { width: 41px; height: 41px; display: grid; place-items: center; flex: 0 0 auto; border: 4px solid #36425a; border-radius: 50%; background: radial-gradient(circle, #e9edf4 0 25%, #8793a7 27% 34%, #d7dde7 36% 57%, #7f8b9e 59% 63%, #f5f7fa 65%); color: transparent; }
+    .diameter-card.active .rim-icon { border-color: var(--cobalt); }
+    .diameter-main { min-width: 0; }
+    .diameter-main strong { display: block; font-size: 16px; line-height: 1.2; }
+    .diameter-main small { display: block; margin-top: 4px; color: var(--muted); font-size: 11px; }
+    .recommended { position: absolute; right: 10px; top: 9px; color: var(--cobalt); font-size: 9px; font-weight: 800; letter-spacing: .03em; text-transform: uppercase; }
+    .diameter-check { width: 19px; height: 19px; display: none; place-items: center; margin-left: auto; border-radius: 50%; background: var(--cobalt); color: #fff; }
+    .diameter-check .icon { width: 12px; height: 12px; stroke-width: 2.5; }
+    .diameter-card.active .diameter-check { display: grid; }
+    .fitment-note { display: flex; align-items: center; gap: 6px; margin: 11px 0 0; color: var(--muted); font-size: 10px; }
+    .fitment-note .icon { width: 14px; height: 14px; }
+
+    .catalog-section { padding: 34px 0 12px; }
+    .section-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 18px; }
+    .section-heading h2 { margin: 0; font-size: 24px; line-height: 1.25; letter-spacing: -.02em; }
+    .section-heading p { margin: 6px 0 0; color: var(--muted); font-size: 12px; }
+    .selection-summary { display: inline-flex; align-items: center; gap: 7px; padding: 7px 10px; border: 1px solid #d9e1f1; border-radius: 8px; background: #fff; color: #45536f; font-size: 11px; white-space: nowrap; }
+    .selection-summary .icon { width: 15px; height: 15px; color: var(--teal); }
+    .catalog-layout { display: grid; grid-template-columns: minmax(0, 1fr) 88px; gap: 16px; align-items: start; }
+    .catalog-main { min-width: 0; }
+    .toolbar { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+    .model-search { position: relative; flex: 1; max-width: 285px; }
+    .model-search .icon { position: absolute; left: 11px; top: 10px; width: 16px; height: 16px; color: #7a869c; }
+    .model-search input { width: 100%; height: 37px; padding: 0 11px 0 35px; border: 1px solid var(--line-strong); border-radius: 8px; background: #fff; color: var(--ink); }
+    .toolbar select { width: auto; min-width: 178px; height: 37px; margin-left: auto; font-size: 11px; }
+    .result-count { color: var(--muted); font-size: 11px; white-space: nowrap; }
+    .active-filter { display: inline-flex; align-items: center; gap: 5px; min-height: 37px; padding: 5px 10px; border: 1px solid #b9c7ee; border-radius: 8px; background: var(--cobalt-soft); color: var(--cobalt); font-size: 11px; }
+    .products { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .product-card { min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: #fff; transition: border-color .16s, box-shadow .16s; }
+    .product-card:hover { border-color: #c1cce3; box-shadow: 0 8px 26px rgba(30, 46, 88, .07); }
+    .product-card.is-compared { border-color: #8da2e3; box-shadow: 0 0 0 1px #8da2e3; }
+    .product-visual { position: relative; height: 152px; display: flex; align-items: center; justify-content: center; overflow: hidden; background: linear-gradient(145deg, #f6f8fc, #eaf0f8); }
+    .product-visual::after { content: ""; position: absolute; width: 155px; height: 18px; bottom: 12px; border-radius: 50%; background: rgba(28, 38, 59, .12); filter: blur(9px); }
+    .product-badge { position: absolute; left: 12px; top: 12px; z-index: 2; padding: 4px 7px; border-radius: 5px; background: #fff; color: var(--cobalt); box-shadow: 0 2px 7px rgba(32, 47, 80, .07); font-size: 9px; font-weight: 800; letter-spacing: .025em; text-transform: uppercase; }
+    .favorite-button { position: absolute; right: 10px; top: 10px; z-index: 2; width: 31px; height: 31px; display: grid; place-items: center; border: 1px solid #d9e0ec; border-radius: 50%; background: rgba(255,255,255,.92); color: #6a7690; }
+    .favorite-button:hover, .favorite-button.active { color: var(--red); border-color: #edbdc3; }
+    .favorite-button.active .icon { fill: currentColor; }
+    .tire { position: relative; z-index: 1; width: 126px; height: 126px; filter: drop-shadow(5px 8px 6px rgba(20, 28, 43, .2)); }
+    .product-body { padding: 15px 15px 13px; }
+    .brand-line { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .manufacturer { color: #53617c; font-size: 11px; font-weight: 800; letter-spacing: .065em; text-transform: uppercase; }
+    .manufacturer-toggle { padding: 2px 0; border: 0; border-bottom: 1px dashed #a4afc1; background: transparent; }
+    .manufacturer-toggle:hover { color: var(--cobalt); border-bottom-color: var(--cobalt); }
+    .rating { display: inline-flex; align-items: center; gap: 3px; color: #485671; font-size: 10px; }
+    .rating .icon { width: 13px; height: 13px; fill: #f1b645; stroke: #d99a28; }
+    .product-name { min-height: 42px; margin: 5px 0 2px; font-size: 17px; line-height: 1.25; letter-spacing: -.015em; }
+    .product-tagline { min-height: 32px; margin: 0; color: var(--muted); font-size: 11px; }
+    .size-line { display: flex; align-items: center; gap: 6px; margin: 11px 0; padding: 7px 9px; border-radius: 7px; background: #f4f6fa; color: #46536b; font-size: 11px; font-weight: 650; }
+    .size-line .icon { width: 14px; height: 14px; color: var(--teal); }
+    .quick-specs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 13px; }
+    .quick-spec { min-width: 0; }
+    .quick-spec span { display: block; color: var(--muted); font-size: 9px; white-space: nowrap; }
+    .quick-spec strong { display: block; margin-top: 2px; font-size: 12px; }
+    .label-class { display: inline-grid; min-width: 21px; height: 20px; place-items: center; border-radius: 4px; background: var(--green-soft); color: var(--green); font-size: 11px; font-weight: 800; }
+    .price-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; padding-top: 12px; border-top: 1px solid #e8ecf2; }
+    .price strong { display: block; font-size: 21px; line-height: 1.15; letter-spacing: -.025em; }
+    .price span { display: block; margin-top: 3px; color: var(--muted); font-size: 9px; }
+    .offers-count { color: var(--teal); font-size: 10px; font-weight: 650; }
+    .card-actions { display: grid; grid-template-columns: 1fr 1.12fr; gap: 8px; margin-top: 13px; }
+    .button { min-height: 37px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 7px 11px; border: 1px solid var(--line-strong); border-radius: 8px; background: #fff; color: #34415c; font-size: 11px; font-weight: 700; text-decoration: none; }
+    .button:hover { border-color: #9eacc7; background: #f8f9fc; }
+    .button.primary { border-color: var(--cobalt); background: var(--cobalt); color: #fff; }
+    .button.primary:hover { border-color: var(--cobalt-dark); background: var(--cobalt-dark); }
+    .button.compare-active { border-color: #a9b8e9; background: var(--cobalt-soft); color: var(--cobalt); }
+    .button .icon { width: 15px; height: 15px; }
+    .details-toggle { width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 11px 15px; border: 0; border-top: 1px solid #e8ecf2; background: #fafbfc; color: #53617b; font-size: 10px; font-weight: 650; }
+    .details-toggle:hover { color: var(--cobalt); background: #f5f7fc; }
+    .details-toggle .icon { width: 14px; height: 14px; transition: transform .18s; }
+    .details-toggle[aria-expanded="true"] .icon { transform: rotate(180deg); }
+    .product-details { padding: 2px 15px 15px; border-top: 1px solid #e8ecf2; }
+    .details-intro { margin: 11px 0; color: var(--muted); font-size: 11px; }
+    .spec-list { margin: 0; }
+    .spec-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px solid #edf0f5; font-size: 10px; }
+    .spec-row:last-child { border: 0; }
+    .spec-row dt { color: var(--muted); }
+    .spec-row dd { margin: 0; text-align: right; font-weight: 650; }
+    .empty-results { grid-column: 1 / -1; padding: 38px 20px; border: 1px dashed var(--line-strong); border-radius: 12px; background: #fff; text-align: center; }
+    .empty-results h3 { margin: 8px 0 4px; }
+    .empty-results p { margin: 0; color: var(--muted); font-size: 12px; }
+
+    .compare-rail { position: sticky; top: 20px; overflow: hidden; border: 1px solid #d4ddef; border-radius: 13px; background: #fff; box-shadow: 0 8px 24px rgba(29, 46, 91, .07); }
+    .compare-rail-head { padding: 12px 7px 9px; background: var(--cobalt-deep); color: #fff; text-align: center; }
+    .compare-rail-head .icon { width: 22px; height: 22px; }
+    .compare-rail-head strong { display: block; margin-top: 5px; font-size: 10px; }
+    .compare-count { display: block; margin-top: 2px; color: #bfcaf0; font-size: 9px; }
+    .compare-slots { display: grid; gap: 6px; padding: 9px 7px; }
+    .compare-slot { width: 35px; height: 35px; display: grid; place-items: center; margin: 0 auto; border: 1px dashed #bdc7da; border-radius: 50%; background: #f7f8fb; color: #9aa5b9; font-size: 10px; font-weight: 800; }
+    .compare-slot.filled { border-style: solid; border-color: #b9c7ee; background: var(--cobalt-soft); color: var(--cobalt); }
+    .compare-open { width: calc(100% - 14px); min-height: 32px; margin: 0 7px 7px; padding: 5px 3px; border: 0; border-radius: 7px; background: var(--cobalt); color: #fff; font-size: 9px; font-weight: 750; }
+    .compare-clear { width: 100%; padding: 4px 2px 9px; border: 0; background: transparent; color: var(--muted); font-size: 9px; }
+    .compare-clear:hover { color: var(--red); }
+    .compare-hint { margin: 0; padding: 0 6px 10px; color: var(--muted); font-size: 8px; line-height: 1.35; text-align: center; }
+
+    .buying-guide { margin-top: 30px; padding: 24px; border-radius: var(--radius); background: var(--cobalt-deep); color: #fff; }
+    .guide-content { display: grid; grid-template-columns: 1.05fr 1.4fr; gap: 34px; align-items: center; }
+    .guide-content h2 { margin: 0 0 8px; font-size: 21px; }
+    .guide-content p { margin: 0; color: #bdc9ec; font-size: 12px; }
+    .marking { display: flex; align-items: baseline; justify-content: center; gap: 5px; font-size: clamp(25px, 3.2vw, 40px); font-weight: 750; letter-spacing: -.04em; }
+    .marking button { position: relative; padding: 0 2px 5px; border: 0; border-bottom: 2px solid #6fe0d6; background: transparent; color: #fff; font: inherit; }
+    .marking button:hover, .marking button.active { color: #8ce8df; }
+    .marking-explain { min-height: 42px; margin-top: 12px !important; text-align: center; }
+    .guide-tips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 22px; padding-top: 18px; border-top: 1px solid #34477e; }
+    .guide-tip { display: flex; align-items: flex-start; gap: 9px; color: #d7def4; font-size: 11px; }
+    .guide-tip .icon { width: 17px; height: 17px; color: #78d9d4; }
+    .guide-tip strong { display: block; margin-bottom: 2px; color: #fff; font-size: 11px; }
+
+    .offers-section { padding: 36px 0 30px; }
+    .offers-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 17px; }
+    .offers-head h2 { margin: 0; font-size: 24px; letter-spacing: -.02em; }
+    .offers-head p { margin: 6px 0 0; color: var(--muted); font-size: 12px; }
+    .offer-model-control { width: 310px; }
+    .offer-model-control label { display: block; margin-bottom: 5px; color: var(--muted); font-size: 10px; }
+    .offer-model-control select { height: 39px; font-size: 11px; }
+    .offers-panel { overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; }
+    .offers-summary { display: flex; align-items: center; gap: 16px; padding: 17px 20px; border-bottom: 1px solid var(--line); background: #fafbfe; }
+    .offer-tire-icon { width: 43px; height: 43px; display: grid; place-items: center; border-radius: 10px; background: var(--cobalt-soft); color: var(--cobalt); }
+    .offers-summary-main { flex: 1; }
+    .offers-summary h3 { margin: 0; font-size: 16px; }
+    .offers-summary p { margin: 3px 0 0; color: var(--muted); font-size: 11px; }
+    .best-total { text-align: right; }
+    .best-total span { display: block; color: var(--muted); font-size: 9px; }
+    .best-total strong { display: block; color: var(--cobalt); font-size: 19px; }
+    .offer-list { display: grid; }
+    .offer { display: grid; grid-template-columns: 1.25fr 1fr 1.1fr .95fr auto; gap: 18px; align-items: center; padding: 16px 20px; border-bottom: 1px solid #e9edf3; }
+    .offer:last-child { border-bottom: 0; }
+    .offer:hover { background: #fbfcfe; }
+    .seller { display: flex; align-items: center; gap: 11px; min-width: 0; }
+    .seller-logo { width: 38px; height: 38px; display: grid; place-items: center; flex: 0 0 auto; border-radius: 9px; background: var(--seller-bg, #edf1ff); color: var(--seller-color, var(--cobalt)); font-size: 12px; font-weight: 850; }
+    .seller-name { min-width: 0; }
+    .seller-name strong { display: block; font-size: 12px; }
+    .seller-name span { display: inline-block; margin-top: 3px; padding: 2px 5px; border-radius: 4px; background: #f0f2f6; color: var(--muted); font-size: 8px; }
+    .offer-cell span { display: block; color: var(--muted); font-size: 9px; }
+    .offer-cell strong { display: block; margin-top: 3px; font-size: 11px; font-weight: 650; }
+    .offer-cell strong.in-stock { color: var(--green); }
+    .offer-price strong { display: block; font-size: 17px; }
+    .offer-price span { display: block; margin-top: 2px; color: var(--muted); font-size: 9px; }
+    .best-price { display: inline-block; margin-left: 5px; padding: 2px 4px; border-radius: 3px; background: var(--green-soft); color: var(--green) !important; font-size: 7px !important; font-weight: 800; text-transform: uppercase; vertical-align: middle; }
+    .offer-link { min-width: 116px; }
+    .offers-footnote { display: flex; align-items: flex-start; gap: 7px; margin: 11px 3px 0; color: var(--muted); font-size: 10px; }
+    .offers-footnote .icon { width: 14px; height: 14px; margin-top: 1px; }
+
+    .faq-section { display: grid; grid-template-columns: .7fr 1.3fr; gap: 50px; padding: 12px 0 42px; }
+    .faq-section h2 { margin: 0 0 9px; font-size: 22px; }
+    .faq-intro p { margin: 0; color: var(--muted); font-size: 12px; }
+    .faq-list details { border-bottom: 1px solid var(--line-strong); }
+    .faq-list details:first-child { border-top: 1px solid var(--line-strong); }
+    .faq-list summary { position: relative; padding: 15px 30px 15px 0; list-style: none; cursor: pointer; font-size: 12px; font-weight: 700; }
+    .faq-list summary::-webkit-details-marker { display: none; }
+    .faq-list summary::after { content: "+"; position: absolute; right: 4px; top: 12px; color: var(--cobalt); font-size: 20px; font-weight: 400; }
+    .faq-list details[open] summary::after { content: "−"; }
+    .faq-list details p { margin: -2px 0 15px; color: var(--muted); font-size: 11px; }
+    .site-footer { border-top: 1px solid #dfe4ee; background: #edf0f6; }
+    .footer-inner { min-height: 74px; display: flex; align-items: center; gap: 24px; color: var(--muted); font-size: 10px; }
+    .footer-inner strong { color: #384663; letter-spacing: .08em; }
+    .footer-inner span:last-child { margin-left: auto; }
+
+    .compare-dialog { width: min(1100px, calc(100% - 36px)); max-height: calc(100vh - 48px); padding: 0; border: 0; border-radius: 17px; background: #fff; color: var(--ink); box-shadow: 0 24px 80px rgba(10, 25, 63, .3); }
+    .compare-dialog::backdrop { background: rgba(10, 22, 51, .64); backdrop-filter: blur(3px); }
+    .dialog-head { position: sticky; top: 0; z-index: 3; display: flex; align-items: center; gap: 16px; padding: 18px 22px; border-bottom: 1px solid var(--line); background: #fff; }
+    .dialog-head-main { flex: 1; }
+    .dialog-head h2 { margin: 0; font-size: 21px; }
+    .dialog-head p { margin: 3px 0 0; color: var(--muted); font-size: 10px; }
+    .differences-toggle { display: inline-flex; align-items: center; gap: 8px; padding: 7px 10px; border: 1px solid var(--line-strong); border-radius: 8px; background: #fff; font-size: 11px; }
+    .switch-track { position: relative; width: 30px; height: 17px; border-radius: 10px; background: #c5cddc; transition: background .15s; }
+    .switch-track::after { content: ""; position: absolute; left: 2px; top: 2px; width: 13px; height: 13px; border-radius: 50%; background: #fff; transition: transform .15s; }
+    .differences-toggle[aria-pressed="true"] { border-color: #a7b7e8; background: var(--cobalt-soft); color: var(--cobalt); }
+    .differences-toggle[aria-pressed="true"] .switch-track { background: var(--cobalt); }
+    .differences-toggle[aria-pressed="true"] .switch-track::after { transform: translateX(13px); }
+    .dialog-close { width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+    .dialog-body { overflow: auto; max-height: calc(100vh - 140px); padding: 0 22px 22px; }
+    .comparison-wrap { overflow-x: auto; }
+    .comparison-table { width: 100%; min-width: 690px; border-collapse: separate; border-spacing: 0; table-layout: fixed; }
+    .comparison-table th, .comparison-table td { padding: 12px 14px; border-bottom: 1px solid #e6eaf1; text-align: left; vertical-align: middle; font-size: 11px; }
+    .comparison-table th:first-child, .comparison-table td:first-child { position: sticky; left: 0; z-index: 1; width: 190px; background: #fff; color: var(--muted); }
+    .comparison-table thead th { padding-top: 19px; vertical-align: top; background: #fff; }
+    .comparison-table thead th:first-child { z-index: 2; }
+    .compare-product-brand { color: var(--muted); font-size: 9px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+    .compare-product-name { display: block; margin: 3px 0 10px; color: var(--ink); font-size: 15px; }
+    .compare-product-size { display: block; margin-bottom: 11px; color: var(--muted); font-size: 10px; font-weight: 400; }
+    .compare-shop { min-height: 32px; font-size: 10px; }
+    .comparison-table .best-value { color: var(--green); font-weight: 800; }
+    .comparison-table .different td { background: #fffdf7; }
+    .comparison-table .different td:first-child { background: #fffdf7; }
+    .comparison-table tr[hidden] { display: none; }
+    .comparison-legend { display: flex; align-items: center; gap: 6px; margin: 14px 0 0; color: var(--muted); font-size: 9px; }
+    .comparison-legend .icon { width: 13px; height: 13px; color: var(--green); }
+
+    .toast { position: fixed; left: 50%; bottom: 26px; z-index: 20; max-width: calc(100% - 32px); padding: 11px 16px; border-radius: 9px; background: #14295f; color: #fff; box-shadow: 0 10px 35px rgba(12, 28, 66, .25); font-size: 12px; transform: translate(-50%, 20px); opacity: 0; pointer-events: none; transition: .2s; }
+    .toast.visible { transform: translate(-50%, 0); opacity: 1; }
+
+    @media (max-width: 1160px) {
+      .fields { grid-template-columns: 1fr 1fr .7fr 1.3fr; }
+      .search-button { grid-column: 1 / -1; }
+      .products { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .main-nav { gap: 18px; margin-left: 0; }
+      .location { display: none; }
+      .offer { grid-template-columns: 1.15fr .9fr 1fr .9fr auto; gap: 11px; }
+    }
+    @media (max-width: 820px) {
+      .page { width: min(100% - 30px, 680px); }
+      .header-inner { gap: 16px; }
+      .main-nav { display: none; }
+      .hero-heading { display: block; }
+      .demo-note { max-width: none; margin-top: 18px; }
+      .fields { grid-template-columns: 1fr 1fr; }
+      .season-field { grid-column: 1 / -1; }
+      .diameters { grid-template-columns: 1fr; }
+      .diameter-card { min-height: 66px; }
+      .catalog-layout { display: block; }
+      .compare-rail { position: fixed; left: 15px; right: 15px; bottom: 14px; top: auto; z-index: 10; display: flex; align-items: center; border-color: #879bd4; box-shadow: 0 10px 35px rgba(19, 36, 80, .25); }
+      .compare-rail.is-empty { display: none; }
+      .compare-rail-head { display: flex; align-items: center; gap: 7px; padding: 9px 12px; text-align: left; }
+      .compare-rail-head strong { margin: 0; }
+      .compare-count { margin: 0; }
+      .compare-slots { display: flex; padding: 7px; }
+      .compare-slot { width: 28px; height: 28px; }
+      .compare-open { width: auto; min-width: 112px; min-height: 35px; margin: 7px; padding: 5px 12px; }
+      .compare-clear { width: auto; margin-left: auto; padding: 8px 12px; }
+      .compare-hint { display: none; }
+      .section-heading, .offers-head { align-items: flex-start; flex-direction: column; }
+      .toolbar { flex-wrap: wrap; }
+      .model-search { max-width: none; flex-basis: 60%; }
+      .toolbar select { margin-left: 0; }
+      .guide-content { grid-template-columns: 1fr; gap: 22px; }
+      .guide-tips { grid-template-columns: 1fr; }
+      .offer-model-control { width: 100%; }
+      .offers-summary { flex-wrap: wrap; }
+      .offer { grid-template-columns: 1.2fr 1fr; gap: 13px; }
+      .offer-link { width: 100%; }
+      .faq-section { grid-template-columns: 1fr; gap: 18px; }
+      .site-footer { padding-bottom: 72px; }
+      .dialog-head { flex-wrap: wrap; }
+      .dialog-head-main { flex-basis: 70%; }
+      .differences-toggle { order: 3; }
+    }
+    @media (max-width: 520px) {
+      .page { width: calc(100% - 24px); }
+      .brand-caption { display: none; }
+      .favorites-link { padding: 5px 8px; }
+      .hero { padding-top: 24px; }
+      h1 { font-size: 28px; }
+      .selector-top { padding: 15px 15px 0; }
+      .selector-hint { display: none; }
+      .selector-form, .diameter-area { padding-left: 15px; padding-right: 15px; }
+      .fields { grid-template-columns: 1fr; }
+      .season-field, .search-button { grid-column: auto; }
+      .products { grid-template-columns: 1fr; }
+      .section-heading h2, .offers-head h2 { font-size: 21px; }
+      .selection-summary { white-space: normal; }
+      .buying-guide { padding: 20px 16px; }
+      .marking { font-size: 27px; }
+      .offer { padding: 15px; }
+      .offers-summary { padding: 15px; }
+      .best-total { text-align: left; flex-basis: 100%; }
+      .footer-inner { flex-wrap: wrap; gap: 8px 16px; padding: 16px 0; }
+      .footer-inner span:last-child { margin-left: 0; flex-basis: 100%; }
+      .compare-rail-head .icon, .compare-slots { display: none; }
+      .compare-dialog { width: calc(100% - 18px); }
+      .dialog-head, .dialog-body { padding-left: 14px; padding-right: 14px; }
+    }
+    .products { grid-template-columns: 1fr; gap: 10px; }
+    .product-card.list-card { overflow: hidden; }
+    .product-card.list-card.is-expanded { border-color: #9daee5; box-shadow: 0 8px 24px rgba(36, 72, 199, .08); }
+    .list-row { display: grid; grid-template-columns: minmax(0, 1fr) 240px; }
+    .list-main { min-width: 0; display: grid; grid-template-columns: 62px minmax(150px, 1.45fr) 112px 58px 62px 116px 18px; gap: 13px; align-items: center; padding: 13px 14px; border: 0; background: #fff; text-align: left; }
+    .list-main:hover { background: #f8faff; }
+    .list-main[aria-expanded="true"] { background: var(--cobalt-soft); }
+    .list-tire { width: 58px; height: 58px; display: grid; place-items: center; border-radius: 10px; background: linear-gradient(145deg, #f4f6fa, #e8edf5); }
+    .list-tire .tire { width: 52px; height: 52px; filter: drop-shadow(2px 4px 3px rgba(20, 28, 43, .18)); }
+    .list-identity { min-width: 0; }
+    .list-brand { display: block; color: #53617c; font-size: 9px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+    .list-name { display: block; overflow: hidden; margin: 3px 0 4px; font-size: 15px; line-height: 1.25; text-overflow: ellipsis; white-space: nowrap; }
+    .list-meta { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 9px; }
+    .list-meta .icon { width: 11px; height: 11px; fill: #f1b645; stroke: #d99a28; }
+    .list-cell { min-width: 0; }
+    .list-label { display: block; margin-bottom: 4px; color: var(--muted); font-size: 9px; font-weight: 400; }
+    .list-cell strong { display: block; font-size: 11px; white-space: nowrap; }
+    .list-price strong { font-size: 16px; letter-spacing: -.02em; }
+    .list-price small { display: block; margin-top: 3px; color: var(--muted); font-size: 8px; white-space: nowrap; }
+    .list-chevron { color: var(--cobalt); transition: transform .18s; }
+    .list-main[aria-expanded="true"] .list-chevron { transform: rotate(180deg); }
+    .list-actions { display: flex; align-items: center; justify-content: flex-end; gap: 7px; padding: 13px; border-left: 1px solid #e7ebf2; }
+    .list-actions .button { min-height: 34px; padding: 6px 9px; font-size: 10px; }
+    .list-actions .favorite-button { position: static; width: 32px; height: 32px; flex: 0 0 auto; }
+    .product-card .product-details { padding: 0; }
+    .expanded-content { display: grid; grid-template-columns: minmax(0, .95fr) minmax(360px, 1.05fr); gap: 24px; padding: 20px 22px 22px; border-top: 1px solid #dbe3f3; background: #f8faff; }
+    .expanded-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+    .expanded-heading h3 { margin: 0; font-size: 14px; }
+    .expanded-heading p { margin: 3px 0 0; color: var(--muted); font-size: 10px; }
+    .expanded-badge { flex: 0 0 auto; padding: 4px 7px; border-radius: 5px; background: var(--teal-soft); color: var(--teal); font-size: 9px; font-weight: 700; }
+    .expanded-specs .spec-list { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; }
+    .expanded-specs .spec-row { min-width: 0; padding: 8px 0; }
+    .expanded-specs .spec-row dd { max-width: 58%; }
+    .inline-offers { display: grid; gap: 7px; }
+    .inline-offer { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 12px; align-items: center; padding: 9px 10px; border: 1px solid #dfe5f0; border-radius: 9px; background: #fff; text-decoration: none; }
+    .inline-offer:hover { border-color: #9daee5; background: #f5f7ff; }
+    .inline-seller { min-width: 0; display: flex; align-items: center; gap: 8px; }
+    .inline-seller .seller-logo { width: 29px; height: 29px; border-radius: 7px; font-size: 9px; }
+    .inline-seller strong { display: block; font-size: 10px; }
+    .inline-seller small { display: block; margin-top: 2px; color: var(--muted); font-size: 8px; }
+    .inline-price { text-align: right; white-space: nowrap; }
+    .inline-price strong { display: block; font-size: 12px; }
+    .inline-price small { display: block; margin-top: 2px; color: var(--muted); font-size: 8px; }
+    .inline-offer .icon { width: 15px; height: 15px; color: var(--cobalt); }
+    .inline-note { margin: 9px 0 0; color: var(--muted); font-size: 9px; }
+    @media (max-width: 1160px) {
+      .list-row { grid-template-columns: minmax(0, 1fr) 200px; }
+      .list-main { grid-template-columns: 58px minmax(140px, 1fr) 105px 56px 110px 18px; gap: 10px; }
+      .list-noise { display: none; }
+      .list-actions { padding: 10px; }
+      .list-actions .button { padding: 6px 8px; }
+      .expanded-content { grid-template-columns: 1fr 1fr; gap: 18px; }
+    }
+    @media (max-width: 900px) {
+      .list-row { grid-template-columns: 1fr; }
+      .list-actions { justify-content: flex-start; padding: 8px 14px; border-top: 1px solid #e7ebf2; border-left: 0; }
+      .expanded-content { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 620px) {
+      .list-main { grid-template-columns: 54px minmax(0, 1fr) auto 16px; gap: 10px; padding: 12px; }
+      .list-size, .list-wet, .list-noise { display: none; }
+      .list-name { font-size: 14px; white-space: normal; }
+      .list-price strong { font-size: 14px; }
+      .list-price small { display: none; }
+      .list-actions { flex-wrap: wrap; }
+      .expanded-content { padding: 16px 13px; }
+      .expanded-specs .spec-list { grid-template-columns: 1fr; }
+      .inline-offer { gap: 8px; padding: 8px; }
+      .inline-seller small { max-width: 130px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <svg class="sr-only" aria-hidden="true">
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"></path><circle cx="12" cy="10" r="2.5"></circle></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"></path></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 8h.01"></path></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"></path></symbol>
+    <symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 2v20M4 6l16 12M4 18 20 6M9 4l3 2 3-2M9 20l3-2 3 2M4 10l3 1-1 3M20 14l-3-1 1-3M4 14l3-1-1-3M20 10l-3 1 1 3"></path></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M17.5 19H6a4 4 0 0 1-.5-8 6.5 6.5 0 0 1 12.4-1.6A4.8 4.8 0 0 1 17.5 19Z"></path></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"></path></symbol>
+    <symbol id="i-car" viewBox="0 0 24 24"><path d="m5 11 1.4-4.2A2 2 0 0 1 8.3 5.5h7.4a2 2 0 0 1 1.9 1.3L19 11M3 11h18v7H3zM5 18v2M19 18v2M6.5 14.5h.01M17.5 14.5h.01"></path></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></symbol>
+    <symbol id="i-compare" viewBox="0 0 24 24"><path d="M8 3 4 7l4 4M4 7h13a3 3 0 0 1 3 3v2M16 21l4-4-4-4M20 17H7a3 3 0 0 1-3-3v-2"></path></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2.8 2.8 5.7 6.3.9-4.5 4.4 1 6.2-5.6-3-5.6 3 1-6.2-4.5-4.4 6.3-.9Z"></path></symbol>
+    <symbol id="i-tire" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="4"></circle><path d="m9 3 1 5M15 3l-1 5M9 21l1-5M15 21l-1-5M3 9l5 1M3 15l5-1M21 9l-5 1M21 15l-5-1"></path></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M14 7l5 5-5 5"></path></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6"></path></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v5c0 5 3.5 8.5 8 10 4.5-1.5 8-5 8-10V6Z"></path><path d="m8.5 12 2.2 2.2 4.8-5"></path></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="m4 7 8-4 8 4-8 4ZM4 7v10l8 4 8-4V7M12 11v10"></path></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"></path></symbol>
+  </svg>
+
+  <header class="site-header">
+    <div class="page header-inner">
+      <a class="brand" href="#top" aria-label="Dakar — на главную">
+        <span class="brand-mark">D</span>
+        <span><span class="brand-name">DAKAR</span><span class="brand-caption">понятный выбор шин</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Основная навигация">
+        <a class="active" href="#selection">Подбор шин</a>
+        <a href="#guide">Как выбрать</a>
+        <a href="#offers">Где купить</a>
+        <a href="https://vitolt.github.io/dakar-design-preview/">Другие концепты</a>
+      </nav>
+      <div class="header-actions">
+        <span class="location"><svg class="icon"><use href="#i-pin"></use></svg>Москва</span>
+        <button class="favorites-link" id="favorites-filter" type="button" aria-pressed="false">
+          <svg class="icon"><use href="#i-heart"></use></svg>Избранное <span class="favorites-count" id="favorites-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="page hero" aria-labelledby="page-title">
+      <div class="breadcrumbs"><a href="#top">Главная</a><span>/</span><span>Легковые шины</span></div>
+      <div class="hero-heading">
+        <div>
+          <p class="eyebrow">Подбор по автомобилю</p>
+          <h1 id="page-title">Шины, которые подходят вашему автомобилю</h1>
+          <p class="hero-text">Сравните модели по понятным характеристикам и выберите, где заказать.</p>
+        </div>
+        <div class="demo-note"><svg class="icon"><use href="#i-info"></use></svg><span>Интерактивный макет. Характеристики, цены, остатки и сроки доставки показаны для демонстрации.</span></div>
+      </div>
+    </section>
+
+    <section class="page selector" id="selection" aria-labelledby="selector-title">
+      <div class="selector-top">
+        <h2 class="step-title" id="selector-title"><span class="step-number">1</span>Расскажите об автомобиле</h2>
+        <span class="selector-hint">Заполнение займёт меньше минуты</span>
+      </div>
+      <form class="selector-form" id="fitment-form" novalidate>
+        <div class="fields">
+          <div class="field">
+            <label for="car-brand">Марка машины <span class="required" aria-hidden="true">*</span></label>
+            <div class="select-wrap"><select id="car-brand" required aria-describedby="brand-error"><option value="">Выберите марку</option></select></div>
+          </div>
+          <div class="field">
+            <label for="car-model">Модель</label>
+            <div class="select-wrap"><select id="car-model"></select></div>
+          </div>
+          <div class="field">
+            <label for="car-year">Год выпуска</label>
+            <div class="select-wrap"><select id="car-year"><option>2024</option><option>2023</option><option>2022</option><option selected>2021</option><option>2020</option><option>2019</option><option>2018</option></select></div>
+          </div>
+          <div class="field season-field">
+            <span class="field-label" id="season-label">Сезонность резины</span>
+            <div class="season-switch" role="group" aria-labelledby="season-label">
+              <button class="season-option active" type="button" data-season="summer" aria-pressed="true"><svg class="icon"><use href="#i-sun"></use></svg>Лето</button>
+              <button class="season-option" type="button" data-season="winter" aria-pressed="false"><svg class="icon"><use href="#i-snow"></use></svg>Зима</button>
+              <button class="season-option" type="button" data-season="all" aria-pressed="false"><svg class="icon"><use href="#i-cloud"></use></svg>Всесезонные</button>
+            </div>
+          </div>
+          <button class="search-button" type="submit"><svg class="icon"><use href="#i-search"></use></svg>Подобрать</button>
+        </div>
+        <p class="form-error" id="brand-error" role="alert"></p>
+      </form>
+      <div class="diameter-area">
+        <div class="diameter-heading"><h3>Подходящие размеры колёс</h3><span>Выберите диаметр и полный размер шины</span></div>
+        <div class="diameters" id="diameters"></div>
+        <p class="fitment-note"><svg class="icon"><use href="#i-info"></use></svg>Перед заказом сверьте размер и индексы с руководством автомобиля или табличкой на кузове.</p>
+      </div>
+    </section>
+
+    <section class="page catalog-section" id="catalog" aria-labelledby="catalog-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">Шаг 2 · Выберите модель</p><h2 id="catalog-title">Подходящие шины списком</h2><p>Нажмите на строку, чтобы увидеть характеристики и предложения магазинов.</p></div>
+        <div class="selection-summary"><svg class="icon"><use href="#i-car"></use></svg><span id="selection-summary"></span></div>
+      </div>
+      <div class="catalog-layout">
+        <div class="catalog-main">
+          <div class="toolbar">
+            <div class="model-search"><svg class="icon"><use href="#i-search"></use></svg><label class="sr-only" for="model-search">Найти бренд или модель</label><input id="model-search" type="search" placeholder="Бренд или модель"></div>
+            <label class="sr-only" for="sort-products">Сортировка товаров</label>
+            <div class="select-wrap"><select id="sort-products"><option value="recommended">Сначала рекомендуемые</option><option value="price-asc">Сначала дешевле</option><option value="price-desc">Сначала дороже</option><option value="rating">По рейтингу</option></select></div>
+            <span class="result-count" id="result-count"></span>
+            <button class="active-filter hidden" id="clear-favorites" type="button">Только избранное ×</button>
+          </div>
+          <div class="products" id="products"></div>
+        </div>
+        <aside class="compare-rail" aria-label="Сравнение выбранных шин">
+          <div class="compare-rail-head"><svg class="icon"><use href="#i-compare"></use></svg><strong>Сравнение</strong><span class="compare-count" id="compare-count">0 из 3</span></div>
+          <div class="compare-slots" id="compare-slots"></div>
+          <button class="compare-open" id="compare-open" type="button" disabled>Сравнить</button>
+          <button class="compare-clear hidden" id="compare-clear" type="button">Очистить</button>
+          <p class="compare-hint" id="compare-hint">Выберите 2–3 модели</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="page buying-guide" id="guide" aria-labelledby="guide-title">
+      <div class="guide-content">
+        <div><p class="eyebrow" style="color:#78d9d4">Полезно знать</p><h2 id="guide-title">Что означает маркировка?</h2><p>Нажмите на часть размера, чтобы увидеть простое объяснение.</p></div>
+        <div>
+          <div class="marking" aria-label="Пример маркировки шины">
+            <button type="button" data-marking="width">205</button><span>/</span><button type="button" data-marking="profile">55</button><button type="button" data-marking="radius">R16</button><button type="button" data-marking="load">91</button><button type="button" data-marking="speed">V</button>
+          </div>
+          <p class="marking-explain" id="marking-explain">205 — ширина шины в миллиметрах.</p>
+        </div>
+      </div>
+      <div class="guide-tips">
+        <div class="guide-tip"><svg class="icon"><use href="#i-shield"></use></svg><div><strong>Проверьте индексы</strong>Нагрузка и скорость должны соответствовать требованиям автомобиля.</div></div>
+        <div class="guide-tip"><svg class="icon"><use href="#i-tire"></use></svg><div><strong>Смотрите цену комплекта</strong>Для замены четырёх колёс сравнивайте итоговую стоимость.</div></div>
+        <div class="guide-tip"><svg class="icon"><use href="#i-box"></use></svg><div><strong>Уточните условия продавца</strong>Проверьте дату выпуска шин, доставку и возврат перед оплатой.</div></div>
+      </div>
+    </section>
+
+    <section class="page offers-section" id="offers" aria-labelledby="offers-title">
+      <div class="offers-head">
+        <div><p class="eyebrow">Шаг 3 · Выберите продавца</p><h2 id="offers-title">Где купить выбранную модель</h2><p>Маркетплейсы и специализированные поставщики в одном списке.</p></div>
+        <div class="offer-model-control"><label for="offer-model">Модель для покупки</label><div class="select-wrap"><select id="offer-model"></select></div></div>
+      </div>
+      <div class="offers-panel">
+        <div class="offers-summary">
+          <div class="offer-tire-icon"><svg class="icon"><use href="#i-tire"></use></svg></div>
+          <div class="offers-summary-main"><h3 id="offer-product-name"></h3><p id="offer-product-size"></p></div>
+          <div class="best-total"><span>Лучшая цена комплекта из 4 шт.</span><strong class="num" id="best-total"></strong></div>
+        </div>
+        <div class="offer-list" id="offer-list"></div>
+      </div>
+      <p class="offers-footnote"><svg class="icon"><use href="#i-info"></use></svg>Ссылки ведут на поиск выбранной модели или сайт продавца. Итоговую цену, совместимость и наличие проверьте на странице магазина.</p>
+    </section>
+
+    <section class="page faq-section" aria-labelledby="faq-title">
+      <div class="faq-intro"><h2 id="faq-title">Перед покупкой</h2><p>Короткие ответы помогут принять решение без специальных знаний.</p></div>
+      <div class="faq-list">
+        <details><summary>Можно ли выбрать только диаметр диска?</summary><p>Диаметра недостаточно: у шины также есть ширина, высота профиля, индексы нагрузки и скорости. Поэтому в подборе показан полный размер, например 195/55 R16.</p></details>
+        <details><summary>Что важнее: бренд или характеристики?</summary><p>Начните с совместимого размера и сезона. Затем сравните конкретные модели по сцеплению на мокрой дороге, шуму, индексам и стоимости комплекта.</p></details>
+        <details><summary>Как сравнить несколько понравившихся моделей?</summary><p>Нажмите «Сравнить» в двух или трёх карточках. В боковой панели откроется общая таблица; переключатель «Только различия» скроет одинаковые параметры.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="page footer-inner"><strong>DAKAR</strong><span>Концепт пользовательского сценария</span><span>Данные для демонстрации интерфейса</span></div></footer>
+
+  <dialog class="compare-dialog" id="compare-dialog" aria-labelledby="compare-title">
+    <div class="dialog-head">
+      <div class="dialog-head-main"><h2 id="compare-title">Сравнение шин</h2><p id="compare-subtitle"></p></div>
+      <button class="differences-toggle" id="differences-toggle" type="button" aria-pressed="false"><span class="switch-track" aria-hidden="true"></span>Только различия</button>
+      <button class="dialog-close" id="compare-close" type="button" aria-label="Закрыть сравнение"><svg class="icon"><use href="#i-close"></use></svg></button>
+    </div>
+    <div class="dialog-body"><div class="comparison-wrap"><table class="comparison-table" id="comparison-table"></table></div><p class="comparison-legend"><svg class="icon"><use href="#i-check"></use></svg>Зелёным отмечены более выгодные значения среди выбранных моделей.</p></div>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const icon = name => `<svg class="icon" aria-hidden="true"><use href="#i-${name}"></use></svg>`;
+    const money = value => `${new Intl.NumberFormat('ru-RU').format(value)} ₽`;
+    const esc = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+
+    const cars = {
+      'Kia': { models: ['Rio', 'Ceed', 'Sportage'], sizes: [{d:15,w:185,p:65},{d:16,w:195,p:55,recommended:true},{d:17,w:205,p:45}] },
+      'Hyundai': { models: ['Solaris', 'Elantra', 'Tucson'], sizes: [{d:15,w:185,p:65},{d:16,w:195,p:55,recommended:true},{d:17,w:215,p:45}] },
+      'Volkswagen': { models: ['Polo', 'Golf', 'Tiguan'], sizes: [{d:15,w:185,p:65},{d:16,w:205,p:55,recommended:true},{d:17,w:215,p:45}] },
+      'Toyota': { models: ['Corolla', 'Camry', 'RAV4'], sizes: [{d:16,w:205,p:55,recommended:true},{d:17,w:215,p:55},{d:18,w:225,p:45}] },
+      'LADA': { models: ['Vesta', 'Granta', 'Niva Travel'], sizes: [{d:15,w:185,p:65,recommended:true},{d:16,w:195,p:55},{d:17,w:205,p:50}] }
+    };
+    const seasonNames = {summer:'Летние',winter:'Зимние',all:'Всесезонные'};
+    const seasonAdjectives = {summer:'летняя',winter:'зимняя',all:'всесезонная'};
+    const baseProducts = [
+      {id:'michelin',brand:'Michelin',price:12840,rating:'4,8',reviews:126,badge:'Для спокойной езды',tagline:'Уверенное сцепление и акустический комфорт',wet:'A',fuel:'B',noise:69,load:'91',speed:'V',runflat:'Нет',warranty:'5 лет',names:{summer:'Primacy 4+',winter:'Alpin 6',all:'CrossClimate 2'}},
+      {id:'continental',brand:'Continental',price:11990,rating:'4,9',reviews:98,badge:'Для мокрой дороги',tagline:'Короткий тормозной путь и точное управление',wet:'A',fuel:'B',noise:68,load:'91',speed:'V',runflat:'Нет',warranty:'5 лет',names:{summer:'PremiumContact 7',winter:'WinterContact TS 870',all:'AllSeasonContact'}},
+      {id:'pirelli',brand:'Pirelli',price:10450,rating:'4,7',reviews:84,badge:'Для дальних поездок',tagline:'Стабильность на трассе и плавность хода',wet:'A',fuel:'C',noise:70,load:'91',speed:'V',runflat:'Нет',warranty:'5 лет',names:{summer:'Cinturato P7',winter:'Cinturato Winter 2',all:'Cinturato All Season SF3'}},
+      {id:'nokian',brand:'Nokian Tyres',price:9360,rating:'4,7',reviews:73,badge:'Баланс качеств',tagline:'Практичный вариант для города и трассы',wet:'B',fuel:'C',noise:68,load:'91',speed:'H',runflat:'Нет',warranty:'4 года',names:{summer:'Hakka Blue 3',winter:'Hakkapeliitta R5',all:'Seasonproof 1'}},
+      {id:'hankook',brand:'Hankook',price:8970,rating:'4,6',reviews:112,badge:'Разумный выбор',tagline:'Комфорт и предсказуемость на каждый день',wet:'A',fuel:'B',noise:67,load:'91',speed:'V',runflat:'Нет',warranty:'5 лет',names:{summer:'Ventus Prime 4',winter:'Winter i*cept RS3',all:'Kinergy 4S2'}},
+      {id:'cordiant',brand:'Cordiant',price:5680,rating:'4,5',reviews:156,badge:'Доступная цена',tagline:'Основные характеристики для ежедневных поездок',wet:'B',fuel:'C',noise:70,load:'91',speed:'H',runflat:'Нет',warranty:'4 года',names:{summer:'Comfort 2',winter:'Winter Drive 2',all:'All Season'}}
+    ];
+    const sellers = [
+      {name:'Мосавтошина',short:'МА',type:'Специализированный магазин',delta:-650,delivery:'Сегодня при заказе до 16:00',stock:'В наличии · более 4 шт.',url:'https://www.mosautoshina.ru/',bg:'#eaf3ff',color:'#1767ad'},
+      {name:'Ozon',short:'OZ',type:'Маркетплейс',delta:-200,delivery:'Завтра',stock:'В наличии · более 4 шт.',url:'https://www.ozon.ru/search/?text=',bg:'#edf1ff',color:'#245be7'},
+      {name:'Яндекс Маркет',short:'ЯМ',type:'Маркетплейс',delta:180,delivery:'2–3 дня',stock:'В наличии · более 4 шт.',url:'https://market.yandex.ru/search?text=',bg:'#fff4dd',color:'#9a6200'},
+      {name:'Колёса Даром',short:'КД',type:'Шинный поставщик',delta:420,delivery:'1–2 дня',stock:'Под заказ · 4 шт.',url:'https://www.kolesa-darom.ru/',bg:'#eaf6ef',color:'#16734f'}
+    ];
+    const state = {brand:'Kia',model:'Rio',year:'2021',season:'summer',sizeIndex:1,query:'',sort:'recommended',compare:new Set(),expanded:new Set(),favorites:new Set(),favoritesOnly:false,offerId:'michelin',differencesOnly:false};
+    let toastTimer;
+
+    function currentSize() { return cars[state.brand].sizes[state.sizeIndex]; }
+    function sizeText(size = currentSize()) { return `${size.w}/${size.p} R${size.d}`; }
+    function products() { return baseProducts.map(item => ({...item,model:item.names[state.season]})); }
+    function productById(id) { return products().find(item => item.id === id); }
+    function priceFor(item) { return Math.round(item.price * (1 + (currentSize().d - 16) * .075) / 10) * 10; }
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.add('visible');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('visible'), 2600);
+    }
+    function tireSvg(item) {
+      const shades = {michelin:'#303946',continental:'#272f3a',pirelli:'#35353b',nokian:'#263b3f',hankook:'#2e3544',cordiant:'#353b3b'};
+      return `<svg class="tire" viewBox="0 0 160 160" role="img" aria-label="Иллюстрация шины ${esc(item.brand)} ${esc(item.model)}">
+        <defs><radialGradient id="rim-${item.id}" cx="38%" cy="30%"><stop offset="0" stop-color="#f6f8fb"/><stop offset=".55" stop-color="#a5afbc"/><stop offset="1" stop-color="#4d5868"/></radialGradient></defs>
+        <circle cx="80" cy="80" r="72" fill="${shades[item.id]}" stroke="#151b24" stroke-width="4"/>
+        <circle cx="80" cy="80" r="64" fill="none" stroke="#56606c" stroke-width="2" stroke-dasharray="3 5"/>
+        <circle cx="80" cy="80" r="55" fill="none" stroke="#151c25" stroke-width="9" stroke-dasharray="2 5"/>
+        <circle cx="80" cy="80" r="43" fill="url(#rim-${item.id})" stroke="#687585" stroke-width="2"/>
+        <circle cx="80" cy="80" r="33" fill="#303a48" stroke="#d1d7df" stroke-width="2"/>
+        <g fill="#b8c1cc" stroke="#717e8d" stroke-width="1">
+          <path d="M76 48h8l4 24-8 8-8-8Z"/><path d="M76 48h8l4 24-8 8-8-8Z" transform="rotate(72 80 80)"/><path d="M76 48h8l4 24-8 8-8-8Z" transform="rotate(144 80 80)"/><path d="M76 48h8l4 24-8 8-8-8Z" transform="rotate(216 80 80)"/><path d="M76 48h8l4 24-8 8-8-8Z" transform="rotate(288 80 80)"/>
+        </g>
+        <circle cx="80" cy="80" r="10" fill="#e2e6eb" stroke="#778391" stroke-width="2"/><circle cx="80" cy="80" r="4" fill="#4a5666"/>
+        <path d="M36 42a60 60 0 0 1 49-24" fill="none" stroke="#707b87" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+      </svg>`;
+    }
+
+    function initBrands() {
+      const brandSelect = document.getElementById('car-brand');
+      brandSelect.innerHTML += Object.keys(cars).map(brand => `<option${brand === state.brand ? ' selected' : ''}>${brand}</option>`).join('');
+      updateModels();
+    }
+    function updateModels() {
+      const modelSelect = document.getElementById('car-model');
+      modelSelect.innerHTML = cars[state.brand].models.map(model => `<option${model === state.model ? ' selected' : ''}>${model}</option>`).join('');
+      if (!cars[state.brand].models.includes(state.model)) state.model = cars[state.brand].models[0];
+    }
+    function renderDiameters() {
+      document.getElementById('diameters').innerHTML = cars[state.brand].sizes.map((size,index) => `
+        <button class="diameter-card${index === state.sizeIndex ? ' active' : ''}" type="button" data-size-index="${index}" aria-pressed="${index === state.sizeIndex}">
+          <span class="rim-icon" aria-hidden="true">R</span><span class="diameter-main"><strong>R${size.d}</strong><small>${size.w}/${size.p} R${size.d}</small></span>
+          ${size.recommended ? '<span class="recommended">Рекомендован</span>' : ''}<span class="diameter-check">${icon('check')}</span>
+        </button>`).join('');
+      document.querySelectorAll('[data-size-index]').forEach(button => button.addEventListener('click', () => {
+        state.sizeIndex = Number(button.dataset.sizeIndex);
+        renderAll();
+      }));
+    }
+    function renderSummary() {
+      document.getElementById('selection-summary').textContent = `${state.brand} ${state.model} · ${state.year} · ${sizeText()} · ${seasonNames[state.season]}`;
+    }
+    function visibleProducts() {
+      let list = products().filter(item => `${item.brand} ${item.model}`.toLowerCase().includes(state.query.toLowerCase()));
+      if (state.favoritesOnly) list = list.filter(item => state.favorites.has(item.id));
+      if (state.sort === 'price-asc') list.sort((a,b) => priceFor(a) - priceFor(b));
+      if (state.sort === 'price-desc') list.sort((a,b) => priceFor(b) - priceFor(a));
+      if (state.sort === 'rating') list.sort((a,b) => Number(b.rating.replace(',','.')) - Number(a.rating.replace(',','.')));
+      return list;
+    }
+    function renderProducts() {
+      const list = visibleProducts();
+      document.getElementById('result-count').textContent = `${list.length} ${list.length === 1 ? 'модель' : 'моделей'}`;
+      const container = document.getElementById('products');
+      if (!list.length) {
+        container.innerHTML = `<div class="empty-results">${icon('search')}<h3>Ничего не найдено</h3><p>Измените запрос или сбросьте фильтр избранного.</p></div>`;
+        return;
+      }
+      container.innerHTML = list.map(item => {
+        const expanded = state.expanded.has(item.id);
+        const compared = state.compare.has(item.id);
+        const favorite = state.favorites.has(item.id);
+        const price = priceFor(item);
+        return `<article class="product-card list-card${compared ? ' is-compared' : ''}${expanded ? ' is-expanded' : ''}" data-product="${item.id}">
+          <div class="list-row">
+            <button class="list-main" type="button" data-details="${item.id}" aria-expanded="${expanded}" aria-controls="details-${item.id}">
+              <span class="list-tire">${tireSvg(item)}</span>
+              <span class="list-identity"><span class="list-brand">${esc(item.brand)}</span><strong class="list-name">${esc(item.model)}</strong><span class="list-meta">${icon('star')}<b>${item.rating}</b> · ${item.reviews} отзывов</span></span>
+              <span class="list-cell list-size"><span class="list-label">Размер</span><strong>${sizeText()}</strong><span class="list-label">${item.load}${item.speed} · ${seasonAdjectives[state.season]}</span></span>
+              <span class="list-cell list-wet"><span class="list-label">Мокрая дорога</span><strong><b class="label-class">${item.wet}</b></strong></span>
+              <span class="list-cell list-noise"><span class="list-label">Шум</span><strong class="num">${item.noise} дБ</strong></span>
+              <span class="list-cell list-price"><strong class="num">${money(price)}</strong><small>за шину · ${money(price * 4)} комплект</small></span>
+              ${icon('chevron').replace('class="icon"','class="icon list-chevron"')}
+            </button>
+            <div class="list-actions">
+              <button class="favorite-button${favorite ? ' active' : ''}" type="button" data-favorite="${item.id}" aria-label="${favorite ? 'Удалить' : 'Добавить'} ${esc(item.brand)} ${esc(item.model)} ${favorite ? 'из' : 'в'} избранного" aria-pressed="${favorite}">${icon('heart')}</button>
+              <button class="button${compared ? ' compare-active' : ''}" type="button" data-compare="${item.id}" aria-pressed="${compared}">${icon(compared ? 'check' : 'compare')}${compared ? 'Добавлено' : 'Сравнить'}</button>
+              <button class="button primary" type="button" data-shop="${item.id}">Купить</button>
+            </div>
+          </div>
+          <div class="product-details${expanded ? '' : ' hidden'}" id="details-${item.id}">
+            <div class="expanded-content">
+              <section class="expanded-specs" aria-label="Характеристики ${esc(item.brand)} ${esc(item.model)}">
+                <div class="expanded-heading"><div><h3>Характеристики шины</h3><p>Конкретное исполнение ${sizeText()} ${item.load}${item.speed}</p></div><span class="expanded-badge">${esc(item.badge)}</span></div>
+                <dl class="spec-list"><div class="spec-row"><dt>Производитель</dt><dd>${esc(item.brand)}</dd></div><div class="spec-row"><dt>Сезонность</dt><dd>${seasonNames[state.season]}</dd></div><div class="spec-row"><dt>Тип автомобиля</dt><dd>Легковой</dd></div><div class="spec-row"><dt>Индекс нагрузки</dt><dd>${item.load} · до 615 кг</dd></div><div class="spec-row"><dt>Индекс скорости</dt><dd>${item.speed} · до ${item.speed === 'V' ? '240' : '210'} км/ч</dd></div><div class="spec-row"><dt>Класс экономичности</dt><dd>${item.fuel}</dd></div><div class="spec-row"><dt>Сцепление на мокрой дороге</dt><dd>${item.wet}</dd></div><div class="spec-row"><dt>Внешний шум</dt><dd>${item.noise} дБ</dd></div><div class="spec-row"><dt>Технология RunFlat</dt><dd>${item.runflat}</dd></div><div class="spec-row"><dt>Гарантия</dt><dd>${item.warranty}</dd></div></dl>
+              </section>
+              <section aria-label="Предложения ${esc(item.brand)} ${esc(item.model)}">
+                <div class="expanded-heading"><div><h3>Где купить</h3><p>4 предложения для ${sizeText()}</p></div><span class="expanded-badge">от ${money(Math.min(...sellers.map(seller => price + seller.delta)) * 4)} за 4 шт.</span></div>
+                <div class="inline-offers">${renderInlineOffers(item)}</div><p class="inline-note">Цены и наличие демонстрационные. Проверьте их на сайте продавца.</p>
+              </section>
+            </div>
+          </div>
+        </article>`;
+      }).join('');
+      container.querySelectorAll('[data-details]').forEach(button => button.addEventListener('click', () => {
+        const id = button.dataset.details;
+        state.expanded.has(id) ? state.expanded.delete(id) : state.expanded.add(id);
+        renderProducts();
+        document.querySelector(`[data-details="${id}"]`)?.focus();
+      }));
+      container.querySelectorAll('[data-compare]').forEach(button => button.addEventListener('click', () => toggleCompare(button.dataset.compare)));
+      container.querySelectorAll('[data-favorite]').forEach(button => button.addEventListener('click', () => toggleFavorite(button.dataset.favorite)));
+      container.querySelectorAll('[data-shop]').forEach(button => button.addEventListener('click', () => selectOffer(button.dataset.shop, true)));
+    }
+    function renderInlineOffers(item) {
+      const base = priceFor(item);
+      return sellers.map(seller => ({...seller,price:Math.max(1000,base + seller.delta)})).sort((a,b) => a.price - b.price).map(offer => `
+        <a class="inline-offer" href="${sellerUrl(offer,item)}" target="_blank" rel="noopener noreferrer" aria-label="Купить ${esc(item.brand)} ${esc(item.model)} в магазине ${offer.name}">
+          <span class="inline-seller"><span class="seller-logo" style="--seller-bg:${offer.bg};--seller-color:${offer.color}">${offer.short}</span><span><strong>${offer.name}</strong><small>${offer.delivery} · ${offer.stock}</small></span></span>
+          <span class="inline-price"><strong>${money(offer.price)}</strong><small>${money(offer.price * 4)} за 4 шт.</small></span>${icon('external')}
+        </a>`).join('');
+    }
+    function toggleFavorite(id) {
+      state.favorites.has(id) ? state.favorites.delete(id) : state.favorites.add(id);
+      try { localStorage.setItem('dakar-favorites', JSON.stringify([...state.favorites])); } catch {}
+      updateFavorites();
+      renderProducts();
+      showToast(state.favorites.has(id) ? 'Модель добавлена в избранное' : 'Модель удалена из избранного');
+    }
+    function updateFavorites() {
+      document.getElementById('favorites-count').textContent = state.favorites.size;
+      document.getElementById('favorites-filter').setAttribute('aria-pressed', String(state.favoritesOnly));
+      document.getElementById('clear-favorites').classList.toggle('hidden', !state.favoritesOnly);
+    }
+    function toggleCompare(id) {
+      if (state.compare.has(id)) state.compare.delete(id);
+      else if (state.compare.size >= 3) { showToast('Можно сравнить не более трёх моделей'); return; }
+      else state.compare.add(id);
+      renderProducts();
+      renderCompareRail();
+    }
+    function renderCompareRail() {
+      const selected = [...state.compare].map(productById).filter(Boolean);
+      document.querySelector('.compare-rail').classList.toggle('is-empty',selected.length === 0);
+      document.getElementById('compare-count').textContent = `${selected.length} из 3`;
+      document.getElementById('compare-slots').innerHTML = [0,1,2].map(index => `<span class="compare-slot${selected[index] ? ' filled' : ''}" title="${selected[index] ? esc(selected[index].brand + ' ' + selected[index].model) : 'Свободное место'}">${selected[index] ? esc(selected[index].brand.slice(0,1)) : index + 1}</span>`).join('');
+      document.getElementById('compare-open').disabled = selected.length < 2;
+      document.getElementById('compare-clear').classList.toggle('hidden', selected.length === 0);
+      document.getElementById('compare-hint').textContent = selected.length < 2 ? `Выберите ещё ${2 - selected.length}` : 'Можно сравнивать';
+    }
+    function renderOfferOptions() {
+      document.getElementById('offer-model').innerHTML = products().map(item => `<option value="${item.id}"${item.id === state.offerId ? ' selected' : ''}>${esc(item.brand)} ${esc(item.model)}</option>`).join('');
+    }
+    function selectOffer(id, scroll = false) {
+      state.offerId = id;
+      renderOfferOptions();
+      renderOffers();
+      if (scroll) document.getElementById('offers').scrollIntoView({behavior:'smooth',block:'start'});
+    }
+    function sellerUrl(seller, item) {
+      const query = encodeURIComponent(`${item.brand} ${item.model} ${sizeText()}`);
+      return seller.url.includes('=') ? `${seller.url}${query}` : seller.url;
+    }
+    function renderOffers() {
+      const item = productById(state.offerId) || products()[0];
+      const base = priceFor(item);
+      const offers = sellers.map(seller => ({...seller,price:Math.max(1000,base + seller.delta)})).sort((a,b) => a.price - b.price);
+      const best = offers[0].price;
+      document.getElementById('offer-product-name').textContent = `${item.brand} ${item.model}`;
+      document.getElementById('offer-product-size').textContent = `${sizeText()} · ${item.load}${item.speed} · ${seasonNames[state.season].toLowerCase()} · ${state.brand} ${state.model}`;
+      document.getElementById('best-total').textContent = money(best * 4);
+      document.getElementById('offer-list').innerHTML = offers.map(offer => `<div class="offer">
+        <div class="seller"><span class="seller-logo" style="--seller-bg:${offer.bg};--seller-color:${offer.color}">${offer.short}</span><div class="seller-name"><strong>${offer.name}</strong><span>${offer.type}</span></div></div>
+        <div class="offer-cell"><span>Доставка</span><strong>${offer.delivery}</strong></div>
+        <div class="offer-cell"><span>Наличие</span><strong class="in-stock">${offer.stock}</strong></div>
+        <div class="offer-price"><strong class="num">${money(offer.price)}${offer.price === best ? '<span class="best-price">Лучшая цена</span>' : ''}</strong><span>за шину · ${money(offer.price * 4)} комплект</span></div>
+        <a class="button offer-link" href="${sellerUrl(offer,item)}" target="_blank" rel="noopener noreferrer">В магазин ${icon('external')}<span class="sr-only">: ${offer.name}</span></a>
+      </div>`).join('');
+    }
+    function openComparison() {
+      const selected = [...state.compare].map(productById).filter(Boolean);
+      if (selected.length < 2) return;
+      state.differencesOnly = false;
+      document.getElementById('differences-toggle').setAttribute('aria-pressed','false');
+      document.getElementById('compare-subtitle').textContent = `${sizeText()} · ${seasonNames[state.season].toLowerCase()} · ${selected.length} модели`;
+      const rows = [
+        {label:'Цена за шину',values:selected.map(item => money(priceFor(item))),numbers:selected.map(priceFor),best:'min',different:true},
+        {label:'Цена комплекта из 4 шт.',values:selected.map(item => money(priceFor(item) * 4)),numbers:selected.map(priceFor),best:'min',different:true},
+        {label:'Сезонность',values:selected.map(() => seasonNames[state.season]),different:false},
+        {label:'Полный размер',values:selected.map(() => sizeText()),different:false},
+        {label:'Индекс нагрузки',values:selected.map(item => item.load),different:false},
+        {label:'Индекс скорости',values:selected.map(item => item.speed),different:new Set(selected.map(item => item.speed)).size > 1},
+        {label:'Сцепление на мокрой дороге',values:selected.map(item => item.wet),different:new Set(selected.map(item => item.wet)).size > 1},
+        {label:'Класс экономичности',values:selected.map(item => item.fuel),different:new Set(selected.map(item => item.fuel)).size > 1},
+        {label:'Внешний шум',values:selected.map(item => `${item.noise} дБ`),numbers:selected.map(item => item.noise),best:'min',different:new Set(selected.map(item => item.noise)).size > 1},
+        {label:'Технология RunFlat',values:selected.map(item => item.runflat),different:false},
+        {label:'Гарантия',values:selected.map(item => item.warranty),different:new Set(selected.map(item => item.warranty)).size > 1},
+        {label:'Рейтинг покупателей',values:selected.map(item => `${item.rating} · ${item.reviews} отзывов`),numbers:selected.map(item => Number(item.rating.replace(',','.'))),best:'max',different:new Set(selected.map(item => item.rating)).size > 1}
+      ];
+      document.getElementById('comparison-table').innerHTML = `<thead><tr><th scope="col">Характеристика</th>${selected.map(item => `<th scope="col"><span class="compare-product-brand">${esc(item.brand)}</span><strong class="compare-product-name">${esc(item.model)}</strong><span class="compare-product-size">${sizeText()} · ${item.load}${item.speed}</span><button class="button primary compare-shop" type="button" data-dialog-shop="${item.id}">Посмотреть цены</button></th>`).join('')}</tr></thead><tbody>${rows.map(row => {
+        const bestValue = row.numbers ? (row.best === 'min' ? Math.min(...row.numbers) : Math.max(...row.numbers)) : null;
+        return `<tr data-different="${row.different}" class="${row.different ? 'different' : ''}"><td>${row.label}</td>${row.values.map((value,index) => `<td class="${row.numbers && row.numbers[index] === bestValue && new Set(row.numbers).size > 1 ? 'best-value' : ''}">${value}</td>`).join('')}</tr>`;
+      }).join('')}</tbody>`;
+      document.querySelectorAll('[data-dialog-shop]').forEach(button => button.addEventListener('click', () => {
+        document.getElementById('compare-dialog').close();
+        selectOffer(button.dataset.dialogShop,true);
+      }));
+      document.getElementById('compare-dialog').showModal();
+    }
+    function toggleDifferences() {
+      state.differencesOnly = !state.differencesOnly;
+      document.getElementById('differences-toggle').setAttribute('aria-pressed',String(state.differencesOnly));
+      document.querySelectorAll('#comparison-table tbody tr').forEach(row => { row.hidden = state.differencesOnly && row.dataset.different !== 'true'; });
+    }
+    function renderAll() {
+      renderDiameters();
+      renderSummary();
+      renderProducts();
+      renderCompareRail();
+      renderOfferOptions();
+      renderOffers();
+    }
+
+    document.getElementById('car-brand').addEventListener('change', event => {
+      state.brand = event.target.value;
+      event.target.removeAttribute('aria-invalid');
+      document.getElementById('brand-error').textContent = '';
+      if (!state.brand) return;
+      state.model = cars[state.brand].models[0];
+      state.sizeIndex = cars[state.brand].sizes.findIndex(size => size.recommended);
+      if (state.sizeIndex < 0) state.sizeIndex = 0;
+      updateModels();
+      renderAll();
+    });
+    document.getElementById('car-model').addEventListener('change', event => { state.model = event.target.value; renderSummary(); });
+    document.getElementById('car-year').addEventListener('change', event => { state.year = event.target.value; renderSummary(); });
+    document.getElementById('fitment-form').addEventListener('submit', event => {
+      event.preventDefault();
+      const brand = document.getElementById('car-brand');
+      if (!state.brand) {
+        brand.setAttribute('aria-invalid','true');
+        document.getElementById('brand-error').textContent = 'Выберите марку машины — это обязательное поле.';
+        brand.focus();
+        return;
+      }
+      renderAll();
+      document.getElementById('catalog').scrollIntoView({behavior:'smooth',block:'start'});
+      showToast(`Найдено ${products().length} моделей для ${state.brand} ${state.model}`);
+    });
+    document.querySelectorAll('[data-season]').forEach(button => button.addEventListener('click', () => {
+      state.season = button.dataset.season;
+      state.compare.clear();
+      state.expanded.clear();
+      document.querySelectorAll('[data-season]').forEach(option => { const active = option === button; option.classList.toggle('active',active); option.setAttribute('aria-pressed',String(active)); });
+      renderAll();
+    }));
+    document.getElementById('model-search').addEventListener('input', event => { state.query = event.target.value.trim(); renderProducts(); });
+    document.getElementById('sort-products').addEventListener('change', event => { state.sort = event.target.value; renderProducts(); });
+    document.getElementById('offer-model').addEventListener('change', event => selectOffer(event.target.value));
+    document.getElementById('compare-open').addEventListener('click',openComparison);
+    document.getElementById('compare-clear').addEventListener('click',() => { state.compare.clear(); renderProducts(); renderCompareRail(); });
+    document.getElementById('differences-toggle').addEventListener('click',toggleDifferences);
+    document.getElementById('compare-close').addEventListener('click',() => document.getElementById('compare-dialog').close());
+    document.getElementById('compare-dialog').addEventListener('click',event => { if (event.target === event.currentTarget) event.currentTarget.close(); });
+    document.getElementById('favorites-filter').addEventListener('click',() => {
+      if (!state.favorites.size && !state.favoritesOnly) { showToast('Добавьте модель в избранное с помощью значка сердца'); return; }
+      state.favoritesOnly = !state.favoritesOnly;
+      updateFavorites();
+      renderProducts();
+      document.getElementById('catalog').scrollIntoView({behavior:'smooth'});
+    });
+    document.getElementById('clear-favorites').addEventListener('click',() => { state.favoritesOnly = false; updateFavorites(); renderProducts(); });
+    const markingText = {width:'205 — ширина шины в миллиметрах.',profile:'55 — высота профиля: 55% от ширины шины.',radius:'R16 — радиальная конструкция и посадочный диаметр 16 дюймов.',load:'91 — индекс нагрузки: в этом примере до 615 кг на шину.',speed:'V — индекс скорости: в этом примере до 240 км/ч.'};
+    document.querySelectorAll('[data-marking]').forEach(button => button.addEventListener('click',() => {
+      document.querySelectorAll('[data-marking]').forEach(item => item.classList.toggle('active',item === button));
+      document.getElementById('marking-explain').textContent = markingText[button.dataset.marking];
+    }));
+    document.querySelector('[data-marking="width"]').classList.add('active');
+    try { state.favorites = new Set(JSON.parse(localStorage.getItem('dakar-favorites') || '[]')); } catch {}
+    initBrands();
+    updateFavorites();
+    renderAll();
+  </script>
+</body>
+</html>
