@@ -76,6 +76,9 @@
       transition: .18s ease;
     }
     .variant-tab:hover { background: #1d3b48; border-color: #56717d; }
+    .variant-tab { text-decoration: none; }
+    .consumer-link { border-color: #657cc4; background: rgba(86, 110, 194, .14); }
+    .consumer-link:hover { border-color: #9badf0; background: rgba(86, 110, 194, .28); }
     .variant-tab.active { background: #f4fafb; color: #153543; border-color: #f4fafb; }
     .variant-number {
       width: 29px; height: 29px; border-radius: 7px; display: grid; place-items: center;
@@ -669,6 +672,9 @@
       <button class="variant-tab" data-variant="4" aria-pressed="false">
         <span class="variant-number">04</span><span><b>Кобальтовый акцент</b><small>Глубокий синий</small></span>
       </button>
+      <a class="variant-tab consumer-link" href="consumer-tire-selection.html">
+        <span class="variant-number">05</span><span><b>Подбор шин</b><small>Для покупателя</small></span>
+      </a>
     </nav>
     <button class="showcase-help" data-action="help"><svg><use href="#i-help"/></svg>Как смотреть</button>
   </header>
@@ -1002,7 +1008,7 @@
 
   <script>
     const concepts = [...document.querySelectorAll('.concept')];
-    const variantTabs = [...document.querySelectorAll('.variant-tab')];
+    const variantTabs = [...document.querySelectorAll('.variant-tab[data-variant]')];
     const toast = document.querySelector('.toast');
     let activeConcept = 1;
     let toastTimer;
