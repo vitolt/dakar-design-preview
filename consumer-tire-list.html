@@ -29,8 +29,8 @@
       --radius: 16px;
     }
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 24px; }
-    body { margin: 0; background: var(--canvas); color: var(--ink); font: 14px/1.5 "Segoe UI", Arial, sans-serif; }
+    html { scroll-behavior: smooth; scroll-padding-top: 24px; background: #eef2fb; }
+    body { margin: 0; background: radial-gradient(circle at 8% 0%, rgba(101, 126, 218, .13), transparent 32%), radial-gradient(circle at 94% 22%, rgba(35, 164, 166, .08), transparent 27%), linear-gradient(145deg, #eef2fb 0%, #f7f9fd 48%, #f2f6fb 100%); color: var(--ink); font: 14px/1.5 "Segoe UI", Arial, sans-serif; }
     body, button, input, select { font-family: "Segoe UI", Arial, sans-serif; }
     button, input, select { font: inherit; }
     button, a, input, select, summary { -webkit-tap-highlight-color: transparent; }
@@ -72,10 +72,10 @@
     .hero-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; }
     h1 { max-width: 690px; margin: 0; font-size: clamp(28px, 3vw, 39px); line-height: 1.16; letter-spacing: -.035em; }
     .hero-text { max-width: 680px; margin: 11px 0 0; color: var(--muted); font-size: 15px; }
-    .demo-note { max-width: 310px; display: flex; align-items: flex-start; gap: 9px; padding: 10px 12px; border: 1px solid #dce3f5; border-radius: 10px; background: #f0f3fb; color: #53617e; font-size: 11px; line-height: 1.45; }
+    .demo-note { max-width: 340px; display: flex; align-items: flex-start; gap: 9px; padding: 11px 13px; border: 1px solid #cdd9f1; border-radius: 10px; background: linear-gradient(135deg, #edf2ff, #eef9f8); color: #53617e; font-size: 11px; line-height: 1.45; box-shadow: 0 5px 16px rgba(49, 75, 139, .05); }
     .demo-note .icon { width: 16px; height: 16px; margin-top: 1px; color: var(--cobalt); }
 
-    .selector { overflow: hidden; border: 1px solid #d9e0ef; border-radius: var(--radius); background: var(--paper); box-shadow: var(--shadow); }
+    .selector { overflow: hidden; border: 1px solid #cbd7ef; border-radius: var(--radius); background: var(--paper); box-shadow: 0 15px 40px rgba(40, 61, 112, .11); }
     .selector-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 22px 0; }
     .step-title { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 16px; }
     .step-number { width: 25px; height: 25px; display: inline-grid; place-items: center; flex: 0 0 auto; border-radius: 7px; background: var(--cobalt); color: #fff; font-size: 12px; font-weight: 800; }
@@ -97,7 +97,7 @@
     .search-button { height: 43px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 20px; border: 1px solid var(--cobalt); border-radius: 9px; background: var(--cobalt); color: #fff; font-weight: 700; white-space: nowrap; }
     .search-button:hover { border-color: var(--cobalt-dark); background: var(--cobalt-dark); }
     .form-error { min-height: 18px; margin: 6px 0 -9px; color: var(--red); font-size: 11px; }
-    .diameter-area { padding: 17px 22px 20px; border-top: 1px solid #e7ebf2; background: #fafbfe; }
+    .diameter-area { padding: 17px 22px 20px; border-top: 1px solid #dde5f4; background: linear-gradient(100deg, #f3f6ff, #f5fafb); }
     .diameter-heading { display: flex; align-items: center; gap: 9px; margin-bottom: 12px; }
     .diameter-heading h3 { margin: 0; font-size: 13px; }
     .diameter-heading span { color: var(--muted); font-size: 11px; }
@@ -186,7 +186,7 @@
     .empty-results p { margin: 0; color: var(--muted); font-size: 12px; }
 
     .compare-rail { position: sticky; top: 20px; overflow: hidden; border: 1px solid #d4ddef; border-radius: 13px; background: #fff; box-shadow: 0 8px 24px rgba(29, 46, 91, .07); }
-    .compare-rail-head { padding: 12px 7px 9px; background: var(--cobalt-deep); color: #fff; text-align: center; }
+    .compare-rail-head { padding: 12px 7px 9px; background: linear-gradient(145deg, var(--cobalt-deep), #254b9c); color: #fff; text-align: center; }
     .compare-rail-head .icon { width: 22px; height: 22px; }
     .compare-rail-head strong { display: block; margin-top: 5px; font-size: 10px; }
     .compare-count { display: block; margin-top: 2px; color: #bfcaf0; font-size: 9px; }
@@ -198,7 +198,7 @@
     .compare-clear:hover { color: var(--red); }
     .compare-hint { margin: 0; padding: 0 6px 10px; color: var(--muted); font-size: 8px; line-height: 1.35; text-align: center; }
 
-    .buying-guide { margin-top: 30px; padding: 24px; border-radius: var(--radius); background: var(--cobalt-deep); color: #fff; }
+    .buying-guide { margin-top: 30px; padding: 24px; border: 1px solid #294385; border-radius: var(--radius); background: linear-gradient(120deg, #10265f, #173b83 65%, #145c70); color: #fff; box-shadow: 0 12px 28px rgba(16, 38, 95, .13); }
     .guide-content { display: grid; grid-template-columns: 1.05fr 1.4fr; gap: 34px; align-items: center; }
     .guide-content h2 { margin: 0 0 8px; font-size: 21px; }
     .guide-content p { margin: 0; color: #bdc9ec; font-size: 12px; }
@@ -366,8 +366,9 @@
       .dialog-head, .dialog-body { padding-left: 14px; padding-right: 14px; }
     }
     .products { grid-template-columns: 1fr; gap: 10px; }
-    .product-card.list-card { overflow: hidden; }
-    .product-card.list-card.is-expanded { border-color: #9daee5; box-shadow: 0 8px 24px rgba(36, 72, 199, .08); }
+    .product-card.list-card { overflow: hidden; border-color: #d5def0; box-shadow: 0 5px 16px rgba(42, 61, 108, .035); }
+    .product-card.list-card:nth-child(even) .list-main { background: #f9fbff; }
+    .product-card.list-card.is-expanded { border-color: #91a8e6; box-shadow: 0 10px 28px rgba(36, 72, 199, .1); }
     .list-row { display: grid; grid-template-columns: minmax(0, 1fr) 240px; }
     .list-main { min-width: 0; display: grid; grid-template-columns: 62px minmax(150px, 1.1fr) minmax(180px, 1fr) 112px 58px 62px 116px 18px; gap: 13px; align-items: center; padding: 13px 14px; border: 0; background: #fff; text-align: left; }
     .list-main:hover { background: #f8faff; }
@@ -379,7 +380,7 @@
     .list-name { display: block; overflow: hidden; margin: 3px 0 4px; font-size: 15px; line-height: 1.25; text-overflow: ellipsis; white-space: nowrap; }
     .list-meta { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 9px; }
     .list-meta .icon { width: 11px; height: 11px; fill: #f1b645; stroke: #d99a28; }
-    .list-recommendation { min-width: 0; padding-left: 14px; border-left: 1px solid #e5eaf3; }
+    .list-recommendation { min-width: 0; padding: 7px 9px; border: 1px solid #e1e8f7; border-radius: 8px; background: linear-gradient(120deg, #f2f5ff, #f3f9fa); }
     .list-use-case { display: block; overflow: hidden; color: #3e4c67; font-size: 10px; font-weight: 650; text-overflow: ellipsis; white-space: nowrap; }
     .list-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
     .list-tag { padding: 2px 5px; border-radius: 4px; background: var(--cobalt-soft); color: var(--cobalt); font-size: 8px; font-weight: 700; white-space: nowrap; }
@@ -387,15 +388,17 @@
     .list-cell { min-width: 0; }
     .list-label { display: block; margin-bottom: 4px; color: var(--muted); font-size: 9px; font-weight: 400; }
     .list-cell strong { display: block; font-size: 11px; white-space: nowrap; }
-    .list-price strong { font-size: 16px; letter-spacing: -.02em; }
+    .list-price strong { font-size: 13px; letter-spacing: -.01em; }
     .list-price small { display: block; margin-top: 3px; color: var(--muted); font-size: 8px; white-space: nowrap; }
+    .list-price .list-label { margin-bottom: 3px; }
+    .list-price small:last-child { white-space: normal; }
     .list-chevron { color: var(--cobalt); transition: transform .18s; }
     .list-main[aria-expanded="true"] .list-chevron { transform: rotate(180deg); }
     .list-actions { display: flex; align-items: center; justify-content: flex-end; gap: 7px; padding: 13px; border-left: 1px solid #e7ebf2; }
     .list-actions .button { min-height: 34px; padding: 6px 9px; font-size: 10px; }
     .list-actions .favorite-button { position: static; width: 32px; height: 32px; flex: 0 0 auto; }
     .product-card .product-details { padding: 0; }
-    .expanded-content { display: grid; grid-template-columns: minmax(0, .95fr) minmax(360px, 1.05fr); gap: 24px; padding: 20px 22px 22px; border-top: 1px solid #dbe3f3; background: #f8faff; }
+    .expanded-content { display: grid; grid-template-columns: minmax(0, .95fr) minmax(360px, 1.05fr); gap: 24px; padding: 20px 22px 22px; border-top: 1px solid #d2def4; background: linear-gradient(115deg, #f1f5ff, #f4fafb); }
     .expanded-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
     .expanded-heading h3 { margin: 0; font-size: 14px; }
     .expanded-heading p { margin: 3px 0 0; color: var(--muted); font-size: 10px; }
@@ -494,17 +497,17 @@
       <div class="breadcrumbs"><a href="#top">Главная</a><span>/</span><span>Легковые шины</span></div>
       <div class="hero-heading">
         <div>
-          <p class="eyebrow">Подбор по автомобилю</p>
-          <h1 id="page-title">Шины, которые подходят вашему автомобилю</h1>
-          <p class="hero-text">Сравните модели по понятным характеристикам и выберите, где заказать.</p>
+          <p class="eyebrow">Подбор по характеристикам</p>
+          <h1 id="page-title">Шины по данным каталога проекта</h1>
+          <p class="hero-text">Сравните реальные позиции Dakar и проверьте, где выбранную модель можно заказать.</p>
         </div>
-        <div class="demo-note"><svg class="icon"><use href="#i-info"></use></svg><span>Интерактивный макет. Характеристики, цены, остатки и сроки доставки показаны для демонстрации.</span></div>
+        <div class="demo-note"><svg class="icon"><use href="#i-info"></use></svg><span><b>Источник данных:</b> Dakar, 44 965 позиций<br>catalog-2026-12-14-003 · rules-1.4.0 · dict-1.4.0<br>Автомобильная применяемость и наличие у продавцов отдельно не подтверждаются.</span></div>
       </div>
     </section>
 
     <section class="page selector" id="selection" aria-labelledby="selector-title">
       <div class="selector-top">
-        <h2 class="step-title" id="selector-title"><span class="step-number">1</span>Расскажите об автомобиле</h2>
+        <h2 class="step-title" id="selector-title"><span class="step-number">1</span>Укажите автомобиль и сезон</h2>
         <span class="selector-hint">Заполнение займёт меньше минуты</span>
       </div>
       <form class="selector-form" id="fitment-form" novalidate>
@@ -534,15 +537,15 @@
         <p class="form-error" id="brand-error" role="alert"></p>
       </form>
       <div class="diameter-area">
-        <div class="diameter-heading"><h3>Подходящие размеры колёс</h3><span>Выберите диаметр и полный размер шины</span></div>
+        <div class="diameter-heading"><h3>Размеры из каталога проекта</h3><span>Выберите полный размер шины</span></div>
         <div class="diameters" id="diameters"></div>
-        <p class="fitment-note"><svg class="icon"><use href="#i-info"></use></svg>Перед заказом сверьте размер и индексы с руководством автомобиля или табличкой на кузове.</p>
+        <p class="fitment-note"><svg class="icon"><use href="#i-info"></use></svg>Размеры не рассчитываются по марке автомобиля. Выберите допустимый размер и индексы по руководству автомобиля или табличке на кузове.</p>
       </div>
     </section>
 
     <section class="page catalog-section" id="catalog" aria-labelledby="catalog-title">
       <div class="section-heading">
-        <div><p class="eyebrow">Шаг 2 · Выберите модель</p><h2 id="catalog-title">Подходящие шины списком</h2><p>Нажмите на строку, чтобы увидеть характеристики и предложения магазинов.</p></div>
+        <div><p class="eyebrow">Шаг 2 · Выберите модель</p><h2 id="catalog-title">Шины из каталога списком</h2><p>Нажмите на строку, чтобы увидеть подтверждённые характеристики и варианты внешнего поиска.</p></div>
         <div class="selection-summary"><svg class="icon"><use href="#i-car"></use></svg><span id="selection-summary"></span></div>
       </div>
       <div class="catalog-layout">
@@ -550,7 +553,7 @@
           <div class="toolbar">
             <div class="model-search"><svg class="icon"><use href="#i-search"></use></svg><label class="sr-only" for="model-search">Найти бренд или модель</label><input id="model-search" type="search" placeholder="Бренд или модель"></div>
             <label class="sr-only" for="sort-products">Сортировка товаров</label>
-            <div class="select-wrap"><select id="sort-products"><option value="recommended">Сначала рекомендуемые</option><option value="price-asc">Сначала дешевле</option><option value="price-desc">Сначала дороже</option><option value="rating">По рейтингу</option></select></div>
+            <div class="select-wrap"><select id="sort-products"><option value="recommended">По бренду</option><option value="model">По модели</option><option value="load-desc">По индексу нагрузки</option><option value="article">По артикулу</option></select></div>
             <span class="result-count" id="result-count"></span>
             <button class="active-filter hidden" id="clear-favorites" type="button">Только избранное ×</button>
           </div>
@@ -585,31 +588,31 @@
 
     <section class="page offers-section" id="offers" aria-labelledby="offers-title">
       <div class="offers-head">
-        <div><p class="eyebrow">Шаг 3 · Выберите продавца</p><h2 id="offers-title">Где купить выбранную модель</h2><p>Маркетплейсы и специализированные поставщики в одном списке.</p></div>
+        <div><p class="eyebrow">Шаг 3 · Проверьте покупку</p><h2 id="offers-title">Где искать выбранную модель</h2><p>Перейдите к внешнему поиску и проверьте актуальные предложения продавцов.</p></div>
         <div class="offer-model-control"><label for="offer-model">Модель для покупки</label><div class="select-wrap"><select id="offer-model"></select></div></div>
       </div>
       <div class="offers-panel">
         <div class="offers-summary">
           <div class="offer-tire-icon"><svg class="icon"><use href="#i-tire"></use></svg></div>
           <div class="offers-summary-main"><h3 id="offer-product-name"></h3><p id="offer-product-size"></p></div>
-          <div class="best-total"><span>Лучшая цена комплекта из 4 шт.</span><strong class="num" id="best-total"></strong></div>
+          <div class="best-total"><span>Источник позиции в проекте</span><strong class="num" id="best-total"></strong></div>
         </div>
         <div class="offer-list" id="offer-list"></div>
       </div>
-      <p class="offers-footnote"><svg class="icon"><use href="#i-info"></use></svg>Ссылки ведут на поиск выбранной модели или сайт продавца. Итоговую цену, совместимость и наличие проверьте на странице магазина.</p>
+      <p class="offers-footnote"><svg class="icon"><use href="#i-info"></use></svg>В проекте нет актуальных цен, остатков и сроков доставки. Внешние ссылки помогают найти модель; условия покупки проверяются у продавца.</p>
     </section>
 
     <section class="page faq-section" aria-labelledby="faq-title">
       <div class="faq-intro"><h2 id="faq-title">Перед покупкой</h2><p>Короткие ответы помогут принять решение без специальных знаний.</p></div>
       <div class="faq-list">
         <details><summary>Можно ли выбрать только диаметр диска?</summary><p>Диаметра недостаточно: у шины также есть ширина, высота профиля, индексы нагрузки и скорости. Поэтому в подборе показан полный размер, например 195/55 R16.</p></details>
-        <details><summary>Что важнее: бренд или характеристики?</summary><p>Начните с совместимого размера и сезона. Затем сравните конкретные модели по сцеплению на мокрой дороге, шуму, индексам и стоимости комплекта.</p></details>
+        <details><summary>Что важнее: бренд или характеристики?</summary><p>Начните с допустимого размера и сезона. Затем сравните индексы, исполнение и исходное наименование конкретной позиции. Неизвестные значения отмечены отдельно и не заменяются предположениями.</p></details>
         <details><summary>Как сравнить несколько понравившихся моделей?</summary><p>Нажмите «Сравнить» в двух или трёх карточках. В боковой панели откроется общая таблица; переключатель «Только различия» скроет одинаковые параметры.</p></details>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer"><div class="page footer-inner"><strong>DAKAR</strong><span>Концепт пользовательского сценария</span><span>Данные для демонстрации интерфейса</span></div></footer>
+  <footer class="site-footer"><div class="page footer-inner"><strong>DAKAR</strong><span>Концепт пользовательского сценария</span><span>Данные: catalog-2026-12-14-003 · rules-1.4.0 · dict-1.4.0</span></div></footer>
 
   <dialog class="compare-dialog" id="compare-dialog" aria-labelledby="compare-title">
     <div class="dialog-head">
@@ -617,46 +620,44 @@
       <button class="differences-toggle" id="differences-toggle" type="button" aria-pressed="false"><span class="switch-track" aria-hidden="true"></span>Только различия</button>
       <button class="dialog-close" id="compare-close" type="button" aria-label="Закрыть сравнение"><svg class="icon"><use href="#i-close"></use></svg></button>
     </div>
-    <div class="dialog-body"><div class="comparison-wrap"><table class="comparison-table" id="comparison-table"></table></div><p class="comparison-legend"><svg class="icon"><use href="#i-check"></use></svg>Зелёным отмечены более выгодные значения среди выбранных моделей.</p></div>
+    <div class="dialog-body"><div class="comparison-wrap"><table class="comparison-table" id="comparison-table"></table></div><p class="comparison-legend"><svg class="icon"><use href="#i-check"></use></svg>Сравнение использует нормализованные значения и исходные записи одной версии каталога.</p></div>
   </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <script src="consumer-tire-data.js"></script>
   <script>
     const icon = name => `<svg class="icon" aria-hidden="true"><use href="#i-${name}"></use></svg>`;
-    const money = value => `${new Intl.NumberFormat('ru-RU').format(value)} ₽`;
     const esc = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 
+    const projectSizes = [{d:15,w:195,p:65},{d:16,w:205,p:55,recommended:true},{d:17,w:235,p:65}];
     const cars = {
-      'Kia': { models: ['Rio', 'Ceed', 'Sportage'], sizes: [{d:15,w:185,p:65},{d:16,w:195,p:55,recommended:true},{d:17,w:205,p:45}] },
-      'Hyundai': { models: ['Solaris', 'Elantra', 'Tucson'], sizes: [{d:15,w:185,p:65},{d:16,w:195,p:55,recommended:true},{d:17,w:215,p:45}] },
-      'Volkswagen': { models: ['Polo', 'Golf', 'Tiguan'], sizes: [{d:15,w:185,p:65},{d:16,w:205,p:55,recommended:true},{d:17,w:215,p:45}] },
-      'Toyota': { models: ['Corolla', 'Camry', 'RAV4'], sizes: [{d:16,w:205,p:55,recommended:true},{d:17,w:215,p:55},{d:18,w:225,p:45}] },
-      'LADA': { models: ['Vesta', 'Granta', 'Niva Travel'], sizes: [{d:15,w:185,p:65,recommended:true},{d:16,w:195,p:55},{d:17,w:205,p:50}] }
+      'Kia': { models: ['Rio', 'Ceed', 'Sportage'], sizes: projectSizes },
+      'Hyundai': { models: ['Solaris', 'Elantra', 'Tucson'], sizes: projectSizes },
+      'Volkswagen': { models: ['Polo', 'Golf', 'Tiguan'], sizes: projectSizes },
+      'Toyota': { models: ['Corolla', 'Camry', 'RAV4'], sizes: projectSizes },
+      'LADA': { models: ['Vesta', 'Granta', 'Niva Travel'], sizes: projectSizes }
     };
     const seasonNames = {summer:'Летние',winter:'Зимние',all:'Всесезонные'};
     const seasonAdjectives = {summer:'летняя',winter:'зимняя',all:'всесезонная'};
-    const baseProducts = [
-      {id:'michelin',brand:'Michelin',price:12840,rating:'4,8',reviews:126,badge:'Для спокойной езды',tagline:'Уверенное сцепление и акустический комфорт',wet:'A',fuel:'B',noise:69,load:'91',speed:'V',runflat:'Нет',warranty:'5 лет',names:{summer:'Primacy 4+',winter:'Alpin 6',all:'CrossClimate 2'}},
-      {id:'continental',brand:'Continental',price:11990,rating:'4,9',reviews:98,badge:'Для мокрой дороги',tagline:'Короткий тормозной путь и точное управление',wet:'A',fuel:'B',noise:68,load:'91',speed:'V',runflat:'Нет',warranty:'5 лет',names:{summer:'PremiumContact 7',winter:'WinterContact TS 870',all:'AllSeasonContact'}},
-      {id:'pirelli',brand:'Pirelli',price:10450,rating:'4,7',reviews:84,badge:'Для дальних поездок',tagline:'Стабильность на трассе и плавность хода',wet:'A',fuel:'C',noise:70,load:'91',speed:'V',runflat:'Нет',warranty:'5 лет',names:{summer:'Cinturato P7',winter:'Cinturato Winter 2',all:'Cinturato All Season SF3'}},
-      {id:'nokian',brand:'Nokian Tyres',price:9360,rating:'4,7',reviews:73,badge:'Баланс качеств',tagline:'Практичный вариант для города и трассы',wet:'B',fuel:'C',noise:68,load:'91',speed:'H',runflat:'Нет',warranty:'4 года',names:{summer:'Hakka Blue 3',winter:'Hakkapeliitta R5',all:'Seasonproof 1'}},
-      {id:'hankook',brand:'Hankook',price:8970,rating:'4,6',reviews:112,badge:'Разумный выбор',tagline:'Комфорт и предсказуемость на каждый день',wet:'A',fuel:'B',noise:67,load:'91',speed:'V',runflat:'Нет',warranty:'5 лет',names:{summer:'Ventus Prime 4',winter:'Winter i*cept RS3',all:'Kinergy 4S2'}},
-      {id:'cordiant',brand:'Cordiant',price:5680,rating:'4,5',reviews:156,badge:'Доступная цена',tagline:'Основные характеристики для ежедневных поездок',wet:'B',fuel:'C',noise:70,load:'91',speed:'H',runflat:'Нет',warranty:'4 года',names:{summer:'Comfort 2',winter:'Winter Drive 2',all:'All Season'}}
-    ];
+    const seasonDataValues = {summer:'summer',winter:'winter',all:'all_season'};
+    const baseProducts = CATALOG_PRODUCTS;
     const sellers = [
-      {name:'Мосавтошина',short:'МА',type:'Специализированный магазин',delta:-650,delivery:'Сегодня при заказе до 16:00',stock:'В наличии · более 4 шт.',url:'https://www.mosautoshina.ru/',bg:'#eaf3ff',color:'#1767ad'},
-      {name:'Ozon',short:'OZ',type:'Маркетплейс',delta:-200,delivery:'Завтра',stock:'В наличии · более 4 шт.',url:'https://www.ozon.ru/search/?text=',bg:'#edf1ff',color:'#245be7'},
-      {name:'Яндекс Маркет',short:'ЯМ',type:'Маркетплейс',delta:180,delivery:'2–3 дня',stock:'В наличии · более 4 шт.',url:'https://market.yandex.ru/search?text=',bg:'#fff4dd',color:'#9a6200'},
-      {name:'Колёса Даром',short:'КД',type:'Шинный поставщик',delta:420,delivery:'1–2 дня',stock:'Под заказ · 4 шт.',url:'https://www.kolesa-darom.ru/',bg:'#eaf6ef',color:'#16734f'}
+      {name:'Мосавтошина',short:'МА',type:'Сайт поставщика',url:'https://www.mosautoshina.ru/',bg:'#eaf3ff',color:'#1767ad'},
+      {name:'Ozon',short:'OZ',type:'Поиск по модели',url:'https://www.ozon.ru/search/?text=',bg:'#edf1ff',color:'#245be7'},
+      {name:'Яндекс Маркет',short:'ЯМ',type:'Поиск по модели',url:'https://market.yandex.ru/search?text=',bg:'#fff4dd',color:'#9a6200'},
+      {name:'Колёса Даром',short:'КД',type:'Сайт поставщика',url:'https://www.kolesa-darom.ru/',bg:'#eaf6ef',color:'#16734f'}
     ];
-    const state = {brand:'Kia',model:'Rio',year:'2021',season:'summer',sizeIndex:1,query:'',sort:'recommended',compare:new Set(),expanded:new Set(),favorites:new Set(),favoritesOnly:false,offerId:'michelin',differencesOnly:false};
+    const state = {brand:'Kia',model:'Rio',year:'2021',season:'summer',sizeIndex:1,query:'',sort:'recommended',compare:new Set(),expanded:new Set(),favorites:new Set(),favoritesOnly:false,offerId:'dakar-18384',differencesOnly:false};
     let toastTimer;
 
     function currentSize() { return cars[state.brand].sizes[state.sizeIndex]; }
     function sizeText(size = currentSize()) { return `${size.w}/${size.p} R${size.d}`; }
-    function products() { return baseProducts.map(item => ({...item,model:item.names[state.season]})); }
+    function products() {
+      const size = currentSize();
+      return baseProducts.filter(item => item.width === size.w && item.aspect === size.p && item.rim === String(size.d) && item.season === seasonDataValues[state.season]);
+    }
     function productById(id) { return products().find(item => item.id === id); }
-    function priceFor(item) { return Math.round(item.price * (1 + (currentSize().d - 16) * .075) / 10) * 10; }
+    function sizeVerificationText(item) { return item.sizeVerification === 'verified' ? 'Размер найден в GB/T' : 'Нет подтверждения в GB/T'; }
     function showToast(message) {
       const toast = document.getElementById('toast');
       toast.textContent = message;
@@ -665,10 +666,11 @@
       toastTimer = setTimeout(() => toast.classList.remove('visible'), 2600);
     }
     function tireSvg(item) {
-      const shades = {michelin:'#303946',continental:'#272f3a',pirelli:'#35353b',nokian:'#263b3f',hankook:'#2e3544',cordiant:'#353b3b'};
+      const shades = {Michelin:'#303946',Continental:'#272f3a',Pirelli:'#35353b','Nokian Tyres':'#263b3f',Hankook:'#2e3544',Cordiant:'#353b3b',ATTAR:'#39423c',BARS:'#35394a',Bridgestone:'#403438'};
+      const tireColor = shades[item.brand] || '#303946';
       return `<svg class="tire" viewBox="0 0 160 160" role="img" aria-label="Иллюстрация шины ${esc(item.brand)} ${esc(item.model)}">
         <defs><radialGradient id="rim-${item.id}" cx="38%" cy="30%"><stop offset="0" stop-color="#f6f8fb"/><stop offset=".55" stop-color="#a5afbc"/><stop offset="1" stop-color="#4d5868"/></radialGradient></defs>
-        <circle cx="80" cy="80" r="72" fill="${shades[item.id]}" stroke="#151b24" stroke-width="4"/>
+        <circle cx="80" cy="80" r="72" fill="${tireColor}" stroke="#151b24" stroke-width="4"/>
         <circle cx="80" cy="80" r="64" fill="none" stroke="#56606c" stroke-width="2" stroke-dasharray="3 5"/>
         <circle cx="80" cy="80" r="55" fill="none" stroke="#151c25" stroke-width="9" stroke-dasharray="2 5"/>
         <circle cx="80" cy="80" r="43" fill="url(#rim-${item.id})" stroke="#687585" stroke-width="2"/>
@@ -695,10 +697,12 @@
       document.getElementById('diameters').innerHTML = cars[state.brand].sizes.map((size,index) => `
         <button class="diameter-card${index === state.sizeIndex ? ' active' : ''}" type="button" data-size-index="${index}" aria-pressed="${index === state.sizeIndex}">
           <span class="rim-icon" aria-hidden="true">R</span><span class="diameter-main"><strong>R${size.d}</strong><small>${size.w}/${size.p} R${size.d}</small></span>
-          ${size.recommended ? '<span class="recommended">Рекомендован</span>' : ''}<span class="diameter-check">${icon('check')}</span>
+          ${size.recommended ? '<span class="recommended">По умолчанию</span>' : ''}<span class="diameter-check">${icon('check')}</span>
         </button>`).join('');
       document.querySelectorAll('[data-size-index]').forEach(button => button.addEventListener('click', () => {
         state.sizeIndex = Number(button.dataset.sizeIndex);
+        state.compare.clear();
+        state.expanded.clear();
         renderAll();
       }));
     }
@@ -708,9 +712,10 @@
     function visibleProducts() {
       let list = products().filter(item => `${item.brand} ${item.model}`.toLowerCase().includes(state.query.toLowerCase()));
       if (state.favoritesOnly) list = list.filter(item => state.favorites.has(item.id));
-      if (state.sort === 'price-asc') list.sort((a,b) => priceFor(a) - priceFor(b));
-      if (state.sort === 'price-desc') list.sort((a,b) => priceFor(b) - priceFor(a));
-      if (state.sort === 'rating') list.sort((a,b) => Number(b.rating.replace(',','.')) - Number(a.rating.replace(',','.')));
+      if (state.sort === 'recommended') list.sort((a,b) => a.brand.localeCompare(b.brand,'ru') || a.model.localeCompare(b.model,'ru'));
+      if (state.sort === 'model') list.sort((a,b) => a.model.localeCompare(b.model,'ru') || a.brand.localeCompare(b.brand,'ru'));
+      if (state.sort === 'load-desc') list.sort((a,b) => Number(b.load) - Number(a.load) || a.brand.localeCompare(b.brand,'ru'));
+      if (state.sort === 'article') list.sort((a,b) => a.article.localeCompare(b.article,'ru',{numeric:true}));
       return list;
     }
     function renderProducts() {
@@ -718,41 +723,41 @@
       document.getElementById('result-count').textContent = `${list.length} ${list.length === 1 ? 'модель' : 'моделей'}`;
       const container = document.getElementById('products');
       if (!list.length) {
-        container.innerHTML = `<div class="empty-results">${icon('search')}<h3>Ничего не найдено</h3><p>Измените запрос или сбросьте фильтр избранного.</p></div>`;
+        container.innerHTML = `<div class="empty-results">${icon('search')}<h3>В каталоге нет таких позиций</h3><p>Измените размер, сезон или поисковый запрос.</p></div>`;
         return;
       }
       container.innerHTML = list.map(item => {
         const expanded = state.expanded.has(item.id);
         const compared = state.compare.has(item.id);
         const favorite = state.favorites.has(item.id);
-        const price = priceFor(item);
         return `<article class="product-card list-card${compared ? ' is-compared' : ''}${expanded ? ' is-expanded' : ''}" data-product="${item.id}">
           <div class="list-row">
             <button class="list-main" type="button" data-details="${item.id}" aria-expanded="${expanded}" aria-controls="details-${item.id}">
               <span class="list-tire">${tireSvg(item)}</span>
-              <span class="list-identity"><span class="list-brand">${esc(item.brand)}</span><strong class="list-name">${esc(item.model)}</strong><span class="list-meta">${icon('star')}<b>${item.rating}</b> · ${item.reviews} отзывов</span></span>
-              <span class="list-recommendation"><span class="list-label">Для какой езды</span><span class="list-use-case" title="${esc(item.tagline)}">${esc(item.tagline)}</span><span class="list-tags"><span class="list-tag">${esc(item.badge)}</span><span class="list-tag secondary">Гарантия ${esc(item.warranty)}</span></span></span>
-              <span class="list-cell list-size"><span class="list-label">Размер</span><strong>${sizeText()}</strong><span class="list-label">${item.load}${item.speed} · ${seasonAdjectives[state.season]}</span></span>
-              <span class="list-cell list-wet"><span class="list-label">Мокрая дорога</span><strong><b class="label-class">${item.wet}</b></strong></span>
-              <span class="list-cell list-noise"><span class="list-label">Шум</span><strong class="num">${item.noise} дБ</strong></span>
-              <span class="list-cell list-price"><strong class="num">${money(price)}</strong><small>за шину · ${money(price * 4)} комплект</small></span>
+              <span class="list-identity"><span class="list-brand">${esc(item.brand)}</span><strong class="list-name">${esc(item.model)}</strong><span class="list-meta">${icon('check')}Официальная модель · ID ${item.sourceItemId}</span></span>
+              <span class="list-recommendation"><span class="list-label">Подтверждённые данные</span><span class="list-use-case" title="${esc(item.officialSource)}">${esc(item.officialSource)}</span><span class="list-tags"><span class="list-tag">Официальная модель</span><span class="list-tag secondary">${sizeVerificationText(item)}</span></span></span>
+              <span class="list-cell list-size"><span class="list-label">Размер</span><strong>${sizeText()}</strong><span class="list-label">${seasonAdjectives[state.season]}</span></span>
+              <span class="list-cell list-wet"><span class="list-label">Индексы</span><strong>${item.load}${item.speed}</strong></span>
+              <span class="list-cell list-noise"><span class="list-label">Исполнение</span><strong>${esc(item.execution || 'Не указано')}</strong></span>
+              <span class="list-cell list-price"><span class="list-label">Артикул</span><strong class="num">${esc(item.article)}</strong><small>Dakar · ID ${item.sourceItemId}</small></span>
               ${icon('chevron').replace('class="icon"','class="icon list-chevron"')}
             </button>
             <div class="list-actions">
               <button class="favorite-button${favorite ? ' active' : ''}" type="button" data-favorite="${item.id}" aria-label="${favorite ? 'Удалить' : 'Добавить'} ${esc(item.brand)} ${esc(item.model)} ${favorite ? 'из' : 'в'} избранного" aria-pressed="${favorite}">${icon('heart')}</button>
               <button class="button${compared ? ' compare-active' : ''}" type="button" data-compare="${item.id}" aria-pressed="${compared}">${icon(compared ? 'check' : 'compare')}${compared ? 'Добавлено' : 'Сравнить'}</button>
-              <button class="button primary" type="button" data-shop="${item.id}">Купить</button>
+              <button class="button primary" type="button" data-shop="${item.id}">Найти</button>
             </div>
           </div>
           <div class="product-details${expanded ? '' : ' hidden'}" id="details-${item.id}">
             <div class="expanded-content">
               <section class="expanded-specs" aria-label="Характеристики ${esc(item.brand)} ${esc(item.model)}">
-                <div class="expanded-heading"><div><h3>Характеристики шины</h3><p>Конкретное исполнение ${sizeText()} ${item.load}${item.speed}</p></div><span class="expanded-badge">${esc(item.badge)}</span></div>
-                <dl class="spec-list"><div class="spec-row"><dt>Производитель</dt><dd>${esc(item.brand)}</dd></div><div class="spec-row"><dt>Сезонность</dt><dd>${seasonNames[state.season]}</dd></div><div class="spec-row"><dt>Тип автомобиля</dt><dd>Легковой</dd></div><div class="spec-row"><dt>Индекс нагрузки</dt><dd>${item.load} · до 615 кг</dd></div><div class="spec-row"><dt>Индекс скорости</dt><dd>${item.speed} · до ${item.speed === 'V' ? '240' : '210'} км/ч</dd></div><div class="spec-row"><dt>Класс экономичности</dt><dd>${item.fuel}</dd></div><div class="spec-row"><dt>Сцепление на мокрой дороге</dt><dd>${item.wet}</dd></div><div class="spec-row"><dt>Внешний шум</dt><dd>${item.noise} дБ</dd></div><div class="spec-row"><dt>Технология RunFlat</dt><dd>${item.runflat}</dd></div><div class="spec-row"><dt>Гарантия</dt><dd>${item.warranty}</dd></div></dl>
+                <div class="expanded-heading"><div><h3>Данные позиции</h3><p>${sizeText()} ${item.load}${item.speed} · ${esc(item.officialSource)}</p></div><span class="expanded-badge">Официальная модель</span></div>
+                <p class="inline-note"><b>Исходное наименование:</b> ${esc(item.sourceName)}</p>
+                <dl class="spec-list"><div class="spec-row"><dt>Производитель</dt><dd>${esc(item.brand)}</dd></div><div class="spec-row"><dt>Модель</dt><dd>${esc(item.model)}</dd></div><div class="spec-row"><dt>Сезонность</dt><dd>${seasonNames[state.season]}</dd></div><div class="spec-row"><dt>Полный размер</dt><dd>${sizeText()}</dd></div><div class="spec-row"><dt>Индекс нагрузки</dt><dd>${item.load}${item.loadKg ? ` · ${item.loadKg} кг` : ''}</dd></div><div class="spec-row"><dt>Индекс скорости</dt><dd>${item.speed}${item.speedKmH ? ` · до ${item.speedKmH} км/ч` : ''}</dd></div><div class="spec-row"><dt>Усиление / XL</dt><dd>${esc(item.execution || 'Не указано')}</dd></div><div class="spec-row"><dt>RunFlat</dt><dd>${esc(item.runflat || 'Не указано')}</dd></div><div class="spec-row"><dt>Конструкция</dt><dd>${esc(item.construction || 'Не указано')}</dd></div><div class="spec-row"><dt>Проверка размера</dt><dd>${sizeVerificationText(item)}</dd></div><div class="spec-row"><dt>Артикул</dt><dd>${esc(item.article)}</dd></div><div class="spec-row"><dt>ID позиции</dt><dd>${item.sourceItemId}</dd></div><div class="spec-row"><dt>Модель из источника</dt><dd>${esc(item.sourceModel)}</dd></div><div class="spec-row"><dt>Версия каталога</dt><dd>${CATALOG_META.catalogVersion}</dd></div></dl>
               </section>
-              <section aria-label="Предложения ${esc(item.brand)} ${esc(item.model)}">
-                <div class="expanded-heading"><div><h3>Где купить</h3><p>4 предложения для ${sizeText()}</p></div><span class="expanded-badge">от ${money(Math.min(...sellers.map(seller => price + seller.delta)) * 4)} за 4 шт.</span></div>
-                <div class="inline-offers">${renderInlineOffers(item)}</div><p class="inline-note">Цены и наличие демонстрационные. Проверьте их на сайте продавца.</p>
+              <section aria-label="Внешний поиск ${esc(item.brand)} ${esc(item.model)}">
+                <div class="expanded-heading"><div><h3>Проверить покупку</h3><p>Внешний поиск по ${sizeText()} ${item.load}${item.speed}</p></div><span class="expanded-badge">Dakar · запись в прайсе</span></div>
+                <div class="inline-offers">${renderInlineOffers(item)}</div><p class="inline-note">Цены, остатки и доставка в проекте не подключены. Проверьте условия у продавца.</p>
               </section>
             </div>
           </div>
@@ -769,11 +774,10 @@
       container.querySelectorAll('[data-shop]').forEach(button => button.addEventListener('click', () => selectOffer(button.dataset.shop, true)));
     }
     function renderInlineOffers(item) {
-      const base = priceFor(item);
-      return sellers.map(seller => ({...seller,price:Math.max(1000,base + seller.delta)})).sort((a,b) => a.price - b.price).map(offer => `
-        <a class="inline-offer" href="${sellerUrl(offer,item)}" target="_blank" rel="noopener noreferrer" aria-label="Купить ${esc(item.brand)} ${esc(item.model)} в магазине ${offer.name}">
-          <span class="inline-seller"><span class="seller-logo" style="--seller-bg:${offer.bg};--seller-color:${offer.color}">${offer.short}</span><span><strong>${offer.name}</strong><small>${offer.delivery} · ${offer.stock}</small></span></span>
-          <span class="inline-price"><strong>${money(offer.price)}</strong><small>${money(offer.price * 4)} за 4 шт.</small></span>${icon('external')}
+      return sellers.map(offer => `
+        <a class="inline-offer" href="${sellerUrl(offer,item)}" target="_blank" rel="noopener noreferrer" aria-label="Проверить ${esc(item.brand)} ${esc(item.model)} на сайте ${offer.name}">
+          <span class="inline-seller"><span class="seller-logo" style="--seller-bg:${offer.bg};--seller-color:${offer.color}">${offer.short}</span><span><strong>${offer.name}</strong><small>${offer.type} · ${sizeText()}</small></span></span>
+          <span class="inline-price"><strong>Проверить</strong><small>цену и наличие</small></span>${icon('external')}
         </a>`).join('');
     }
     function toggleFavorite(id) {
@@ -805,7 +809,9 @@
       document.getElementById('compare-hint').textContent = selected.length < 2 ? `Выберите ещё ${2 - selected.length}` : 'Можно сравнивать';
     }
     function renderOfferOptions() {
-      document.getElementById('offer-model').innerHTML = products().map(item => `<option value="${item.id}"${item.id === state.offerId ? ' selected' : ''}>${esc(item.brand)} ${esc(item.model)}</option>`).join('');
+      const items = products();
+      if (!productById(state.offerId)) state.offerId = items[0]?.id || '';
+      document.getElementById('offer-model').innerHTML = items.map(item => `<option value="${item.id}"${item.id === state.offerId ? ' selected' : ''}>${esc(item.brand)} ${esc(item.model)}</option>`).join('');
     }
     function selectOffer(id, scroll = false) {
       state.offerId = id;
@@ -819,18 +825,22 @@
     }
     function renderOffers() {
       const item = productById(state.offerId) || products()[0];
-      const base = priceFor(item);
-      const offers = sellers.map(seller => ({...seller,price:Math.max(1000,base + seller.delta)})).sort((a,b) => a.price - b.price);
-      const best = offers[0].price;
+      if (!item) {
+        document.getElementById('offer-product-name').textContent = 'Позиция не выбрана';
+        document.getElementById('offer-product-size').textContent = 'Измените размер или сезон';
+        document.getElementById('best-total').textContent = CATALOG_META.supplier;
+        document.getElementById('offer-list').innerHTML = '';
+        return;
+      }
       document.getElementById('offer-product-name').textContent = `${item.brand} ${item.model}`;
-      document.getElementById('offer-product-size').textContent = `${sizeText()} · ${item.load}${item.speed} · ${seasonNames[state.season].toLowerCase()} · ${state.brand} ${state.model}`;
-      document.getElementById('best-total').textContent = money(best * 4);
-      document.getElementById('offer-list').innerHTML = offers.map(offer => `<div class="offer">
+      document.getElementById('offer-product-size').textContent = `${sizeText()} · ${item.load}${item.speed} · артикул ${item.article} · ID ${item.sourceItemId}`;
+      document.getElementById('best-total').textContent = CATALOG_META.supplier;
+      document.getElementById('offer-list').innerHTML = sellers.map(offer => `<div class="offer">
         <div class="seller"><span class="seller-logo" style="--seller-bg:${offer.bg};--seller-color:${offer.color}">${offer.short}</span><div class="seller-name"><strong>${offer.name}</strong><span>${offer.type}</span></div></div>
-        <div class="offer-cell"><span>Доставка</span><strong>${offer.delivery}</strong></div>
-        <div class="offer-cell"><span>Наличие</span><strong class="in-stock">${offer.stock}</strong></div>
-        <div class="offer-price"><strong class="num">${money(offer.price)}${offer.price === best ? '<span class="best-price">Лучшая цена</span>' : ''}</strong><span>за шину · ${money(offer.price * 4)} комплект</span></div>
-        <a class="button offer-link" href="${sellerUrl(offer,item)}" target="_blank" rel="noopener noreferrer">В магазин ${icon('external')}<span class="sr-only">: ${offer.name}</span></a>
+        <div class="offer-cell"><span>Модель и размер</span><strong>${esc(item.model)} · ${sizeText()}</strong></div>
+        <div class="offer-cell"><span>Что проверить</span><strong>Цену и наличие у продавца</strong></div>
+        <div class="offer-price"><strong class="num">${item.load}${item.speed}</strong><span>Артикул ${esc(item.article)}</span></div>
+        <a class="button offer-link" href="${sellerUrl(offer,item)}" target="_blank" rel="noopener noreferrer">Открыть ${icon('external')}<span class="sr-only">: ${offer.name}</span></a>
       </div>`).join('');
     }
     function openComparison() {
@@ -839,24 +849,23 @@
       state.differencesOnly = false;
       document.getElementById('differences-toggle').setAttribute('aria-pressed','false');
       document.getElementById('compare-subtitle').textContent = `${sizeText()} · ${seasonNames[state.season].toLowerCase()} · ${selected.length} модели`;
-      const rows = [
-        {label:'Цена за шину',values:selected.map(item => money(priceFor(item))),numbers:selected.map(priceFor),best:'min',different:true},
-        {label:'Цена комплекта из 4 шт.',values:selected.map(item => money(priceFor(item) * 4)),numbers:selected.map(priceFor),best:'min',different:true},
-        {label:'Сезонность',values:selected.map(() => seasonNames[state.season]),different:false},
-        {label:'Полный размер',values:selected.map(() => sizeText()),different:false},
-        {label:'Индекс нагрузки',values:selected.map(item => item.load),different:false},
-        {label:'Индекс скорости',values:selected.map(item => item.speed),different:new Set(selected.map(item => item.speed)).size > 1},
-        {label:'Сцепление на мокрой дороге',values:selected.map(item => item.wet),different:new Set(selected.map(item => item.wet)).size > 1},
-        {label:'Класс экономичности',values:selected.map(item => item.fuel),different:new Set(selected.map(item => item.fuel)).size > 1},
-        {label:'Внешний шум',values:selected.map(item => `${item.noise} дБ`),numbers:selected.map(item => item.noise),best:'min',different:new Set(selected.map(item => item.noise)).size > 1},
-        {label:'Технология RunFlat',values:selected.map(item => item.runflat),different:false},
-        {label:'Гарантия',values:selected.map(item => item.warranty),different:new Set(selected.map(item => item.warranty)).size > 1},
-        {label:'Рейтинг покупателей',values:selected.map(item => `${item.rating} · ${item.reviews} отзывов`),numbers:selected.map(item => Number(item.rating.replace(',','.'))),best:'max',different:new Set(selected.map(item => item.rating)).size > 1}
+      const specs = [
+        ['Производитель',selected.map(item => item.brand)],
+        ['Сезонность',selected.map(() => seasonNames[state.season])],
+        ['Полный размер',selected.map(() => sizeText())],
+        ['Индекс нагрузки',selected.map(item => `${item.load}${item.loadKg ? ` · ${item.loadKg} кг` : ''}`)],
+        ['Индекс скорости',selected.map(item => `${item.speed}${item.speedKmH ? ` · до ${item.speedKmH} км/ч` : ''}`)],
+        ['Усиление / XL',selected.map(item => item.execution || 'Не указано')],
+        ['RunFlat',selected.map(item => item.runflat || 'Не указано')],
+        ['Конструкция',selected.map(item => item.construction || 'Не указано')],
+        ['Проверка размера',selected.map(sizeVerificationText)],
+        ['Артикул',selected.map(item => item.article)],
+        ['ID позиции',selected.map(item => item.sourceItemId)],
+        ['Исходное наименование',selected.map(item => item.sourceName)],
+        ['Версия каталога',selected.map(() => CATALOG_META.catalogVersion)]
       ];
-      document.getElementById('comparison-table').innerHTML = `<thead><tr><th scope="col">Характеристика</th>${selected.map(item => `<th scope="col"><span class="compare-product-brand">${esc(item.brand)}</span><strong class="compare-product-name">${esc(item.model)}</strong><span class="compare-product-size">${sizeText()} · ${item.load}${item.speed}</span><button class="button primary compare-shop" type="button" data-dialog-shop="${item.id}">Посмотреть цены</button></th>`).join('')}</tr></thead><tbody>${rows.map(row => {
-        const bestValue = row.numbers ? (row.best === 'min' ? Math.min(...row.numbers) : Math.max(...row.numbers)) : null;
-        return `<tr data-different="${row.different}" class="${row.different ? 'different' : ''}"><td>${row.label}</td>${row.values.map((value,index) => `<td class="${row.numbers && row.numbers[index] === bestValue && new Set(row.numbers).size > 1 ? 'best-value' : ''}">${value}</td>`).join('')}</tr>`;
-      }).join('')}</tbody>`;
+      const rows = specs.map(([label,values]) => ({label,values,different:new Set(values).size > 1}));
+      document.getElementById('comparison-table').innerHTML = `<thead><tr><th scope="col">Характеристика</th>${selected.map(item => `<th scope="col"><span class="compare-product-brand">${esc(item.brand)}</span><strong class="compare-product-name">${esc(item.model)}</strong><span class="compare-product-size">${sizeText()} · ${item.load}${item.speed}</span><button class="button primary compare-shop" type="button" data-dialog-shop="${item.id}">Найти модель</button></th>`).join('')}</tr></thead><tbody>${rows.map(row => `<tr data-different="${row.different}" class="${row.different ? 'different' : ''}"><td>${row.label}</td>${row.values.map(value => `<td>${esc(value)}</td>`).join('')}</tr>`).join('')}</tbody>`;
       document.querySelectorAll('[data-dialog-shop]').forEach(button => button.addEventListener('click', () => {
         document.getElementById('compare-dialog').close();
         selectOffer(button.dataset.dialogShop,true);
@@ -901,7 +910,7 @@
       }
       renderAll();
       document.getElementById('catalog').scrollIntoView({behavior:'smooth',block:'start'});
-      showToast(`Найдено ${products().length} моделей для ${state.brand} ${state.model}`);
+      showToast(`В каталоге: ${products().length} позиций размера ${sizeText()}`);
     });
     document.querySelectorAll('[data-season]').forEach(button => button.addEventListener('click', () => {
       state.season = button.dataset.season;
