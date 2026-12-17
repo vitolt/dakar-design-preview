@@ -624,7 +624,7 @@
   </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="consumer-tire-data.js"></script>
+  <script src="consumer-tire-data.js?v=2026-12-17-2"></script>
   <script>
     const icon = name => `<svg class="icon" aria-hidden="true"><use href="#i-${name}"></use></svg>`;
     const esc = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
@@ -658,6 +658,7 @@
     }
     function productById(id) { return products().find(item => item.id === id); }
     function sizeVerificationText(item) { return item.sizeVerification === 'verified' ? 'Размер найден в GB/T' : 'Нет подтверждения в GB/T'; }
+    function serviceDescription(item) { return item.load && item.speed ? `${item.load}${item.speed}` : [item.load,item.speed].filter(Boolean).join('') || 'Не указано'; }
     function showToast(message) {
       const toast = document.getElementById('toast');
       toast.textContent = message;
@@ -737,7 +738,7 @@
               <span class="list-identity"><span class="list-brand">${esc(item.brand)}</span><strong class="list-name">${esc(item.model)}</strong><span class="list-meta">${icon('check')}Официальная модель · ID ${item.sourceItemId}</span></span>
               <span class="list-recommendation"><span class="list-label">Подтверждённые данные</span><span class="list-use-case" title="${esc(item.officialSource)}">${esc(item.officialSource)}</span><span class="list-tags"><span class="list-tag">Официальная модель</span><span class="list-tag secondary">${sizeVerificationText(item)}</span></span></span>
               <span class="list-cell list-size"><span class="list-label">Размер</span><strong>${sizeText()}</strong><span class="list-label">${seasonAdjectives[state.season]}</span></span>
-              <span class="list-cell list-wet"><span class="list-label">Индексы</span><strong>${item.load}${item.speed}</strong></span>
+              <span class="list-cell list-wet"><span class="list-label">Индексы</span><strong>${serviceDescription(item)}</strong></span>
               <span class="list-cell list-noise"><span class="list-label">Исполнение</span><strong>${esc(item.execution || 'Не указано')}</strong></span>
               <span class="list-cell list-price"><span class="list-label">Артикул</span><strong class="num">${esc(item.article)}</strong><small>Dakar · ID ${item.sourceItemId}</small></span>
               ${icon('chevron').replace('class="icon"','class="icon list-chevron"')}
@@ -751,12 +752,12 @@
           <div class="product-details${expanded ? '' : ' hidden'}" id="details-${item.id}">
             <div class="expanded-content">
               <section class="expanded-specs" aria-label="Характеристики ${esc(item.brand)} ${esc(item.model)}">
-                <div class="expanded-heading"><div><h3>Данные позиции</h3><p>${sizeText()} ${item.load}${item.speed} · ${esc(item.officialSource)}</p></div><span class="expanded-badge">Официальная модель</span></div>
+                <div class="expanded-heading"><div><h3>Данные позиции</h3><p>${sizeText()} ${serviceDescription(item)} · ${esc(item.officialSource)}</p></div><span class="expanded-badge">Официальная модель</span></div>
                 <p class="inline-note"><b>Исходное наименование:</b> ${esc(item.sourceName)}</p>
-                <dl class="spec-list"><div class="spec-row"><dt>Производитель</dt><dd>${esc(item.brand)}</dd></div><div class="spec-row"><dt>Модель</dt><dd>${esc(item.model)}</dd></div><div class="spec-row"><dt>Сезонность</dt><dd>${seasonNames[state.season]}</dd></div><div class="spec-row"><dt>Полный размер</dt><dd>${sizeText()}</dd></div><div class="spec-row"><dt>Индекс нагрузки</dt><dd>${item.load}${item.loadKg ? ` · ${item.loadKg} кг` : ''}</dd></div><div class="spec-row"><dt>Индекс скорости</dt><dd>${item.speed}${item.speedKmH ? ` · до ${item.speedKmH} км/ч` : ''}</dd></div><div class="spec-row"><dt>Усиление / XL</dt><dd>${esc(item.execution || 'Не указано')}</dd></div><div class="spec-row"><dt>RunFlat</dt><dd>${esc(item.runflat || 'Не указано')}</dd></div><div class="spec-row"><dt>Конструкция</dt><dd>${esc(item.construction || 'Не указано')}</dd></div><div class="spec-row"><dt>Проверка размера</dt><dd>${sizeVerificationText(item)}</dd></div><div class="spec-row"><dt>Артикул</dt><dd>${esc(item.article)}</dd></div><div class="spec-row"><dt>ID позиции</dt><dd>${item.sourceItemId}</dd></div><div class="spec-row"><dt>Модель из источника</dt><dd>${esc(item.sourceModel)}</dd></div><div class="spec-row"><dt>Версия каталога</dt><dd>${CATALOG_META.catalogVersion}</dd></div></dl>
+                <dl class="spec-list"><div class="spec-row"><dt>Производитель</dt><dd>${esc(item.brand)}</dd></div><div class="spec-row"><dt>Модель</dt><dd>${esc(item.model)}</dd></div><div class="spec-row"><dt>Сезонность</dt><dd>${seasonNames[state.season]}</dd></div><div class="spec-row"><dt>Полный размер</dt><dd>${sizeText()}</dd></div><div class="spec-row"><dt>Индекс нагрузки</dt><dd>${item.load || 'Не указано'}${item.load && item.loadKg ? ` · ${item.loadKg} кг` : ''}</dd></div><div class="spec-row"><dt>Индекс скорости</dt><dd>${item.speed || 'Не указано'}${item.speed && item.speedKmH ? ` · до ${item.speedKmH} км/ч` : ''}</dd></div><div class="spec-row"><dt>Усиление / XL</dt><dd>${esc(item.execution || 'Не указано')}</dd></div><div class="spec-row"><dt>RunFlat</dt><dd>${esc(item.runflat || 'Не указано')}</dd></div><div class="spec-row"><dt>Конструкция</dt><dd>${esc(item.construction || 'Не указано')}</dd></div><div class="spec-row"><dt>Проверка размера</dt><dd>${sizeVerificationText(item)}</dd></div><div class="spec-row"><dt>Артикул</dt><dd>${esc(item.article)}</dd></div><div class="spec-row"><dt>ID позиции</dt><dd>${item.sourceItemId}</dd></div><div class="spec-row"><dt>Модель из источника</dt><dd>${esc(item.sourceModel)}</dd></div><div class="spec-row"><dt>Версия каталога</dt><dd>${CATALOG_META.catalogVersion}</dd></div></dl>
               </section>
               <section aria-label="Внешний поиск ${esc(item.brand)} ${esc(item.model)}">
-                <div class="expanded-heading"><div><h3>Проверить покупку</h3><p>Внешний поиск по ${sizeText()} ${item.load}${item.speed}</p></div><span class="expanded-badge">Dakar · запись в прайсе</span></div>
+                <div class="expanded-heading"><div><h3>Проверить покупку</h3><p>Внешний поиск по ${sizeText()} ${serviceDescription(item)}</p></div><span class="expanded-badge">Dakar · запись в прайсе</span></div>
                 <div class="inline-offers">${renderInlineOffers(item)}</div><p class="inline-note">Цены, остатки и доставка в проекте не подключены. Проверьте условия у продавца.</p>
               </section>
             </div>
@@ -833,13 +834,13 @@
         return;
       }
       document.getElementById('offer-product-name').textContent = `${item.brand} ${item.model}`;
-      document.getElementById('offer-product-size').textContent = `${sizeText()} · ${item.load}${item.speed} · артикул ${item.article} · ID ${item.sourceItemId}`;
+      document.getElementById('offer-product-size').textContent = `${sizeText()} · ${serviceDescription(item)} · артикул ${item.article} · ID ${item.sourceItemId}`;
       document.getElementById('best-total').textContent = CATALOG_META.supplier;
       document.getElementById('offer-list').innerHTML = sellers.map(offer => `<div class="offer">
         <div class="seller"><span class="seller-logo" style="--seller-bg:${offer.bg};--seller-color:${offer.color}">${offer.short}</span><div class="seller-name"><strong>${offer.name}</strong><span>${offer.type}</span></div></div>
         <div class="offer-cell"><span>Модель и размер</span><strong>${esc(item.model)} · ${sizeText()}</strong></div>
         <div class="offer-cell"><span>Что проверить</span><strong>Цену и наличие у продавца</strong></div>
-        <div class="offer-price"><strong class="num">${item.load}${item.speed}</strong><span>Артикул ${esc(item.article)}</span></div>
+        <div class="offer-price"><strong class="num">${serviceDescription(item)}</strong><span>Артикул ${esc(item.article)}</span></div>
         <a class="button offer-link" href="${sellerUrl(offer,item)}" target="_blank" rel="noopener noreferrer">Открыть ${icon('external')}<span class="sr-only">: ${offer.name}</span></a>
       </div>`).join('');
     }
@@ -853,8 +854,8 @@
         ['Производитель',selected.map(item => item.brand)],
         ['Сезонность',selected.map(() => seasonNames[state.season])],
         ['Полный размер',selected.map(() => sizeText())],
-        ['Индекс нагрузки',selected.map(item => `${item.load}${item.loadKg ? ` · ${item.loadKg} кг` : ''}`)],
-        ['Индекс скорости',selected.map(item => `${item.speed}${item.speedKmH ? ` · до ${item.speedKmH} км/ч` : ''}`)],
+        ['Индекс нагрузки',selected.map(item => `${item.load || 'Не указано'}${item.load && item.loadKg ? ` · ${item.loadKg} кг` : ''}`)],
+        ['Индекс скорости',selected.map(item => `${item.speed || 'Не указано'}${item.speed && item.speedKmH ? ` · до ${item.speedKmH} км/ч` : ''}`)],
         ['Усиление / XL',selected.map(item => item.execution || 'Не указано')],
         ['RunFlat',selected.map(item => item.runflat || 'Не указано')],
         ['Конструкция',selected.map(item => item.construction || 'Не указано')],
@@ -865,7 +866,7 @@
         ['Версия каталога',selected.map(() => CATALOG_META.catalogVersion)]
       ];
       const rows = specs.map(([label,values]) => ({label,values,different:new Set(values).size > 1}));
-      document.getElementById('comparison-table').innerHTML = `<thead><tr><th scope="col">Характеристика</th>${selected.map(item => `<th scope="col"><span class="compare-product-brand">${esc(item.brand)}</span><strong class="compare-product-name">${esc(item.model)}</strong><span class="compare-product-size">${sizeText()} · ${item.load}${item.speed}</span><button class="button primary compare-shop" type="button" data-dialog-shop="${item.id}">Найти модель</button></th>`).join('')}</tr></thead><tbody>${rows.map(row => `<tr data-different="${row.different}" class="${row.different ? 'different' : ''}"><td>${row.label}</td>${row.values.map(value => `<td>${esc(value)}</td>`).join('')}</tr>`).join('')}</tbody>`;
+      document.getElementById('comparison-table').innerHTML = `<thead><tr><th scope="col">Характеристика</th>${selected.map(item => `<th scope="col"><span class="compare-product-brand">${esc(item.brand)}</span><strong class="compare-product-name">${esc(item.model)}</strong><span class="compare-product-size">${sizeText()} · ${serviceDescription(item)}</span><button class="button primary compare-shop" type="button" data-dialog-shop="${item.id}">Найти модель</button></th>`).join('')}</tr></thead><tbody>${rows.map(row => `<tr data-different="${row.different}" class="${row.different ? 'different' : ''}"><td>${row.label}</td>${row.values.map(value => `<td>${esc(value)}</td>`).join('')}</tr>`).join('')}</tbody>`;
       document.querySelectorAll('[data-dialog-shop]').forEach(button => button.addEventListener('click', () => {
         document.getElementById('compare-dialog').close();
         selectOffer(button.dataset.dialogShop,true);
