@@ -500,7 +500,7 @@ const CATALOG_PRODUCTS = [
     "width": 205,
     "aspect": 55,
     "rim": "16",
-    "load": "None",
+    "load": null,
     "speed": "V",
     "execution": null,
     "runflat": null,
