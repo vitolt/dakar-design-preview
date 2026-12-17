@@ -369,7 +369,7 @@
     .product-card.list-card { overflow: hidden; }
     .product-card.list-card.is-expanded { border-color: #9daee5; box-shadow: 0 8px 24px rgba(36, 72, 199, .08); }
     .list-row { display: grid; grid-template-columns: minmax(0, 1fr) 240px; }
-    .list-main { min-width: 0; display: grid; grid-template-columns: 62px minmax(150px, 1.45fr) 112px 58px 62px 116px 18px; gap: 13px; align-items: center; padding: 13px 14px; border: 0; background: #fff; text-align: left; }
+    .list-main { min-width: 0; display: grid; grid-template-columns: 62px minmax(150px, 1.1fr) minmax(180px, 1fr) 112px 58px 62px 116px 18px; gap: 13px; align-items: center; padding: 13px 14px; border: 0; background: #fff; text-align: left; }
     .list-main:hover { background: #f8faff; }
     .list-main[aria-expanded="true"] { background: var(--cobalt-soft); }
     .list-tire { width: 58px; height: 58px; display: grid; place-items: center; border-radius: 10px; background: linear-gradient(145deg, #f4f6fa, #e8edf5); }
@@ -379,6 +379,11 @@
     .list-name { display: block; overflow: hidden; margin: 3px 0 4px; font-size: 15px; line-height: 1.25; text-overflow: ellipsis; white-space: nowrap; }
     .list-meta { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 9px; }
     .list-meta .icon { width: 11px; height: 11px; fill: #f1b645; stroke: #d99a28; }
+    .list-recommendation { min-width: 0; padding-left: 14px; border-left: 1px solid #e5eaf3; }
+    .list-use-case { display: block; overflow: hidden; color: #3e4c67; font-size: 10px; font-weight: 650; text-overflow: ellipsis; white-space: nowrap; }
+    .list-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+    .list-tag { padding: 2px 5px; border-radius: 4px; background: var(--cobalt-soft); color: var(--cobalt); font-size: 8px; font-weight: 700; white-space: nowrap; }
+    .list-tag.secondary { background: #f0f2f6; color: var(--muted); }
     .list-cell { min-width: 0; }
     .list-label { display: block; margin-bottom: 4px; color: var(--muted); font-size: 9px; font-weight: 400; }
     .list-cell strong { display: block; font-size: 11px; white-space: nowrap; }
@@ -413,7 +418,7 @@
     @media (max-width: 1160px) {
       .list-row { grid-template-columns: minmax(0, 1fr) 200px; }
       .list-main { grid-template-columns: 58px minmax(140px, 1fr) 105px 56px 110px 18px; gap: 10px; }
-      .list-noise { display: none; }
+      .list-noise, .list-recommendation { display: none; }
       .list-actions { padding: 10px; }
       .list-actions .button { padding: 6px 8px; }
       .expanded-content { grid-template-columns: 1fr 1fr; gap: 18px; }
@@ -726,6 +731,7 @@
             <button class="list-main" type="button" data-details="${item.id}" aria-expanded="${expanded}" aria-controls="details-${item.id}">
               <span class="list-tire">${tireSvg(item)}</span>
               <span class="list-identity"><span class="list-brand">${esc(item.brand)}</span><strong class="list-name">${esc(item.model)}</strong><span class="list-meta">${icon('star')}<b>${item.rating}</b> · ${item.reviews} отзывов</span></span>
+              <span class="list-recommendation"><span class="list-label">Для какой езды</span><span class="list-use-case" title="${esc(item.tagline)}">${esc(item.tagline)}</span><span class="list-tags"><span class="list-tag">${esc(item.badge)}</span><span class="list-tag secondary">Гарантия ${esc(item.warranty)}</span></span></span>
               <span class="list-cell list-size"><span class="list-label">Размер</span><strong>${sizeText()}</strong><span class="list-label">${item.load}${item.speed} · ${seasonAdjectives[state.season]}</span></span>
               <span class="list-cell list-wet"><span class="list-label">Мокрая дорога</span><strong><b class="label-class">${item.wet}</b></strong></span>
               <span class="list-cell list-noise"><span class="list-label">Шум</span><strong class="num">${item.noise} дБ</strong></span>
