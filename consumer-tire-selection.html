@@ -403,6 +403,7 @@
         <a class="active" href="#selection">Подбор шин</a>
         <a href="#guide">Как выбрать</a>
         <a href="#offers">Где купить</a>
+        <a href="vehicle-fitment-catalog.html">Автомобили</a>
         <a href="https://vitolt.github.io/dakar-design-preview/">Другие концепты</a>
       </nav>
       <div class="header-actions">
@@ -423,7 +424,7 @@
           <h1 id="page-title">Шины, которые подходят вашему автомобилю</h1>
           <p class="hero-text">Сравните модели по понятным характеристикам и выберите, где заказать.</p>
         </div>
-        <div class="demo-note"><svg class="icon"><use href="#i-info"></use></svg><span>Интерактивный макет. Характеристики, цены, остатки и сроки доставки показаны для демонстрации.</span></div>
+        <div class="demo-note"><svg class="icon"><use href="#i-info"></use></svg><span>174 марки и диаметры OE: <a href="https://ankusiwheels.com/wheel-fitment-dataset/" target="_blank" rel="noopener noreferrer">ANKUSI, CC BY 4.0</a>. Полные размеры шин, характеристики, цены и наличие демонстрационные.</span></div>
       </div>
     </section>
 
@@ -444,7 +445,7 @@
           </div>
           <div class="field">
             <label for="car-year">Год выпуска</label>
-            <div class="select-wrap"><select id="car-year"><option>2024</option><option>2023</option><option>2022</option><option selected>2021</option><option>2020</option><option>2019</option><option>2018</option></select></div>
+            <div class="select-wrap"><select id="car-year"></select></div>
           </div>
           <div class="field season-field">
             <span class="field-label" id="season-label">Сезонность резины</span>
@@ -459,9 +460,9 @@
         <p class="form-error" id="brand-error" role="alert"></p>
       </form>
       <div class="diameter-area">
-        <div class="diameter-heading"><h3>Подходящие размеры колёс</h3><span>Выберите диаметр и полный размер шины</span></div>
+        <div class="diameter-heading"><h3>Заводские диаметры колёс</h3><span>Данные OE для выбранной модели и года</span></div>
         <div class="diameters" id="diameters"></div>
-        <p class="fitment-note"><svg class="icon"><use href="#i-info"></use></svg>Перед заказом сверьте размер и индексы с руководством автомобиля или табличкой на кузове.</p>
+        <p class="fitment-note"><svg class="icon"><use href="#i-info"></use></svg>Диаметр подтверждён справочником ANKUSI. Полный размер шины в товарах демонстрационный; перед заказом сверьте его и индексы с руководством автомобиля.</p>
       </div>
     </section>
 
@@ -527,14 +528,14 @@
     <section class="page faq-section" aria-labelledby="faq-title">
       <div class="faq-intro"><h2 id="faq-title">Перед покупкой</h2><p>Короткие ответы помогут принять решение без специальных знаний.</p></div>
       <div class="faq-list">
-        <details><summary>Можно ли выбрать только диаметр диска?</summary><p>Диаметра недостаточно: у шины также есть ширина, высота профиля, индексы нагрузки и скорости. Поэтому в подборе показан полный размер, например 195/55 R16.</p></details>
+        <details><summary>Можно ли выбрать только диаметр диска?</summary><p>Диаметра недостаточно: у шины также есть ширина, высота профиля, индексы нагрузки и скорости. Источник подтверждает заводской диаметр; полный размер в демонстрационных товарах нужно проверить по руководству автомобиля.</p></details>
         <details><summary>Что важнее: бренд или характеристики?</summary><p>Начните с совместимого размера и сезона. Затем сравните конкретные модели по сцеплению на мокрой дороге, шуму, индексам и стоимости комплекта.</p></details>
         <details><summary>Как сравнить несколько понравившихся моделей?</summary><p>Нажмите «Сравнить» в двух или трёх карточках. В боковой панели откроется общая таблица; переключатель «Только различия» скроет одинаковые параметры.</p></details>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer"><div class="page footer-inner"><strong>DAKAR</strong><span>Концепт пользовательского сценария</span><span>Данные для демонстрации интерфейса</span></div></footer>
+  <footer class="site-footer"><div class="page footer-inner"><strong>DAKAR</strong><span>Концепт пользовательского сценария</span><span>Wheel fitment data: <a href="https://ankusiwheels.com/wheel-fitment-dataset/" target="_blank" rel="noopener noreferrer">ANKUSI Wheel Fitment Dataset</a> · CC BY 4.0 · 2026.12.08</span></div></footer>
 
   <dialog class="compare-dialog" id="compare-dialog" aria-labelledby="compare-title">
     <div class="dialog-head">
@@ -546,18 +547,20 @@
   </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <script src="vehicle-fitment-data.js?v=2026-12-18-1"></script>
+  <script src="vehicle-selector.js?v=2026-12-18-1"></script>
   <script>
     const icon = name => `<svg class="icon" aria-hidden="true"><use href="#i-${name}"></use></svg>`;
     const money = value => `${new Intl.NumberFormat('ru-RU').format(value)} ₽`;
     const esc = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 
-    const cars = {
-      'Kia': { models: ['Rio', 'Ceed', 'Sportage'], sizes: [{d:15,w:185,p:65},{d:16,w:195,p:55,recommended:true},{d:17,w:205,p:45}] },
-      'Hyundai': { models: ['Solaris', 'Elantra', 'Tucson'], sizes: [{d:15,w:185,p:65},{d:16,w:195,p:55,recommended:true},{d:17,w:215,p:45}] },
-      'Volkswagen': { models: ['Polo', 'Golf', 'Tiguan'], sizes: [{d:15,w:185,p:65},{d:16,w:205,p:55,recommended:true},{d:17,w:215,p:45}] },
-      'Toyota': { models: ['Corolla', 'Camry', 'RAV4'], sizes: [{d:16,w:205,p:55,recommended:true},{d:17,w:215,p:55},{d:18,w:225,p:45}] },
-      'LADA': { models: ['Vesta', 'Granta', 'Niva Travel'], sizes: [{d:15,w:185,p:65,recommended:true},{d:16,w:195,p:55},{d:17,w:205,p:50}] }
-    };
+    const demoSizeProfiles = {12:[145,80],13:[155,65],14:[175,65],15:[195,65],16:[205,55],17:[225,45],18:[225,40],19:[235,35],20:[245,35],21:[265,35],22:[275,30],23:[285,30],24:[295,30]};
+    function availableSizes() {
+      return VehicleFitment.diameters(state.brand,state.model,state.year).map(diameter => {
+        const [width,aspect] = demoSizeProfiles[diameter] || [205,55];
+        return {d:diameter,w:width,p:aspect};
+      });
+    }
     const seasonNames = {summer:'Летние',winter:'Зимние',all:'Всесезонные'};
     const seasonAdjectives = {summer:'летняя',winter:'зимняя',all:'всесезонная'};
     const baseProducts = [
@@ -574,14 +577,17 @@
       {name:'Яндекс Маркет',short:'ЯМ',type:'Маркетплейс',delta:180,delivery:'2–3 дня',stock:'В наличии · более 4 шт.',url:'https://market.yandex.ru/search?text=',bg:'#fff4dd',color:'#9a6200'},
       {name:'Колёса Даром',short:'КД',type:'Шинный поставщик',delta:420,delivery:'1–2 дня',stock:'Под заказ · 4 шт.',url:'https://www.kolesa-darom.ru/',bg:'#eaf6ef',color:'#16734f'}
     ];
-    const state = {brand:'Kia',model:'Rio',year:'2021',season:'summer',sizeIndex:1,query:'',sort:'recommended',compare:new Set(),expanded:new Set(),favorites:new Set(),favoritesOnly:false,offerId:'michelin',differencesOnly:false};
+    const state = {brand:'Kia',model:'Kia Rio',year:2021,season:'summer',sizeIndex:0,query:'',sort:'recommended',compare:new Set(),expanded:new Set(),favorites:new Set(),favoritesOnly:false,offerId:'michelin',differencesOnly:false};
     let toastTimer;
 
-    function currentSize() { return cars[state.brand].sizes[state.sizeIndex]; }
-    function sizeText(size = currentSize()) { return `${size.w}/${size.p} R${size.d}`; }
+    function currentSize() { return availableSizes()[state.sizeIndex] || {d:null,w:null,p:null}; }
+    function sizeText(size = currentSize()) {
+      if (size.d === null) return 'Диаметр не указан';
+      return size.w === null ? `R${size.d}` : `${size.w}/${size.p} R${size.d}`;
+    }
     function products() { return baseProducts.map(item => ({...item,model:item.names[state.season]})); }
     function productById(id) { return products().find(item => item.id === id); }
-    function priceFor(item) { return Math.round(item.price * (1 + (currentSize().d - 16) * .075) / 10) * 10; }
+    function priceFor(item) { return Math.round(item.price * (1 + ((currentSize().d || 16) - 16) * .075) / 10) * 10; }
     function showToast(message) {
       const toast = document.getElementById('toast');
       toast.textContent = message;
@@ -608,21 +614,35 @@
 
     function initBrands() {
       const brandSelect = document.getElementById('car-brand');
-      brandSelect.innerHTML += Object.keys(cars).map(brand => `<option${brand === state.brand ? ' selected' : ''}>${brand}</option>`).join('');
+      brandSelect.innerHTML += VehicleFitment.brands().map(brand => `<option value="${esc(brand)}"${brand === state.brand ? ' selected' : ''}>${esc(brand)}</option>`).join('');
       updateModels();
     }
     function updateModels() {
+      const models = VehicleFitment.models(state.brand);
+      if (!models.some(item => item.model === state.model)) state.model = models[0]?.model || '';
       const modelSelect = document.getElementById('car-model');
-      modelSelect.innerHTML = cars[state.brand].models.map(model => `<option${model === state.model ? ' selected' : ''}>${model}</option>`).join('');
-      if (!cars[state.brand].models.includes(state.model)) state.model = cars[state.brand].models[0];
+      modelSelect.innerHTML = models.map(item => `<option value="${esc(item.model)}"${item.model === state.model ? ' selected' : ''}>${esc(item.display)}</option>`).join('');
+      updateYears();
+    }
+    function updateYears() {
+      const years = VehicleFitment.years(state.brand,state.model);
+      if (!years.includes(state.year)) state.year = years[0] || null;
+      document.getElementById('car-year').innerHTML = years.map(year => `<option value="${year}"${year === state.year ? ' selected' : ''}>${year}</option>`).join('');
+      state.sizeIndex = 0;
     }
     function renderDiameters() {
-      document.getElementById('diameters').innerHTML = cars[state.brand].sizes.map((size,index) => `
+      const sizes = availableSizes();
+      const container = document.getElementById('diameters');
+      if (!sizes.length) {
+        container.innerHTML = '<div class="empty-results"><h3>Заводской диаметр не указан</h3><p>Для выбранной записи в источнике нет OE-размера. Сверьте руководство автомобиля.</p></div>';
+        return;
+      }
+      container.innerHTML = sizes.map((size,index) => `
         <button class="diameter-card${index === state.sizeIndex ? ' active' : ''}" type="button" data-size-index="${index}" aria-pressed="${index === state.sizeIndex}">
-          <span class="rim-icon" aria-hidden="true">R</span><span class="diameter-main"><strong>R${size.d}</strong><small>${size.w}/${size.p} R${size.d}</small></span>
-          ${size.recommended ? '<span class="recommended">Рекомендован</span>' : ''}<span class="diameter-check">${icon('check')}</span>
+          <span class="rim-icon" aria-hidden="true">R</span><span class="diameter-main"><strong>R${size.d}</strong><small>Заводской диаметр OE</small></span>
+          <span class="diameter-check">${icon('check')}</span>
         </button>`).join('');
-      document.querySelectorAll('[data-size-index]').forEach(button => button.addEventListener('click', () => {
+      container.querySelectorAll('[data-size-index]').forEach(button => button.addEventListener('click', () => {
         state.sizeIndex = Number(button.dataset.sizeIndex);
         renderAll();
       }));
@@ -784,14 +804,12 @@
       event.target.removeAttribute('aria-invalid');
       document.getElementById('brand-error').textContent = '';
       if (!state.brand) return;
-      state.model = cars[state.brand].models[0];
-      state.sizeIndex = cars[state.brand].sizes.findIndex(size => size.recommended);
-      if (state.sizeIndex < 0) state.sizeIndex = 0;
+      state.model = VehicleFitment.models(state.brand)[0]?.model || '';
       updateModels();
       renderAll();
     });
-    document.getElementById('car-model').addEventListener('change', event => { state.model = event.target.value; renderSummary(); });
-    document.getElementById('car-year').addEventListener('change', event => { state.year = event.target.value; renderSummary(); });
+    document.getElementById('car-model').addEventListener('change', event => { state.model = event.target.value; updateYears(); renderAll(); });
+    document.getElementById('car-year').addEventListener('change', event => { state.year = Number(event.target.value); state.sizeIndex = 0; renderAll(); });
     document.getElementById('fitment-form').addEventListener('submit', event => {
       event.preventDefault();
       const brand = document.getElementById('car-brand');

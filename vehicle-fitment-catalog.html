@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Каталог отечественных и иностранных автомобилей с заводскими диаметрами колёс по годам">
+  <title>Dakar — автомобили и диаметры колёс</title>
+  <style>
+    :root {
+      --cobalt: #2448c7; --cobalt-dark: #17358f; --cobalt-deep: #10265f;
+      --cobalt-soft: #edf1ff; --teal: #087f83; --teal-soft: #e8f7f5;
+      --ink: #17223b; --muted: #647089; --line: #dfe4ee; --line-strong: #c9d2e3;
+      --canvas: #f5f7fb; --paper: #fff; --green: #16734f; --green-soft: #e9f6ef;
+      --amber: #875006; --amber-soft: #fff5df; --red: #b33c4a;
+      --shadow: 0 12px 36px rgba(28, 43, 82, .08); --radius: 16px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: radial-gradient(circle at 5% 0%, rgba(101,126,218,.12), transparent 30%), var(--canvas); color: var(--ink); font: 14px/1.5 "Segoe UI", Arial, sans-serif; }
+    body, button, input, select { font-family: "Segoe UI", Arial, sans-serif; }
+    button, input, select { font: inherit; }
+    button { color: inherit; cursor: pointer; }
+    button:disabled { cursor: default; opacity: .45; }
+    a { color: inherit; }
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid rgba(36,72,199,.3); outline-offset: 3px; }
+    .hidden { display: none !important; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    .icon { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: 0 0 auto; }
+    .page { width: min(1320px, calc(100% - 48px)); margin: 0 auto; }
+    .num { font-variant-numeric: tabular-nums; }
+    .site-header { background: var(--cobalt-deep); color: #fff; }
+    .header-inner { min-height: 68px; display: flex; align-items: center; gap: 28px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; }
+    .brand-mark { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 10px; background: #fff; color: var(--cobalt); font-size: 21px; font-weight: 900; font-style: italic; }
+    .brand-name { font-size: 17px; font-weight: 800; letter-spacing: .12em; line-height: 1.1; }
+    .brand-caption { display: block; margin-top: 3px; color: #afbce7; font-size: 10px; }
+    .main-nav { display: flex; align-items: center; gap: 24px; margin-left: 18px; }
+    .main-nav a { position: relative; padding: 23px 0 21px; color: #cbd4f2; font-size: 12px; text-decoration: none; }
+    .main-nav a:hover, .main-nav a.active { color: #fff; }
+    .main-nav a.active::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: #78d9d4; }
+    .version-pill { margin-left: auto; padding: 5px 9px; border: 1px solid #40528a; border-radius: 7px; color: #cbd4f2; font-size: 10px; white-space: nowrap; }
+    .hero { padding: 32px 0 24px; }
+    .breadcrumbs { display: flex; gap: 8px; margin-bottom: 18px; color: var(--muted); font-size: 12px; }
+    .breadcrumbs a { text-decoration: none; }
+    .breadcrumbs a:hover { color: var(--cobalt); }
+    .hero-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; }
+    .eyebrow { margin: 0 0 6px; color: var(--cobalt); font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    h1 { max-width: 800px; margin: 0; font-size: clamp(28px, 3vw, 39px); line-height: 1.16; letter-spacing: -.035em; }
+    .hero-text { max-width: 760px; margin: 11px 0 0; color: var(--muted); font-size: 15px; }
+    .source-card { max-width: 355px; padding: 13px 15px; border: 1px solid #cdd9f1; border-radius: 11px; background: linear-gradient(135deg,#edf2ff,#eef9f8); color: #53617e; font-size: 11px; }
+    .source-card strong { display: block; margin-bottom: 4px; color: var(--ink); font-size: 12px; }
+    .source-card a { color: var(--cobalt); font-weight: 700; }
+    .stats { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; margin-top: 23px; }
+    .stat { padding: 15px 17px; border: 1px solid var(--line); border-radius: 11px; background: rgba(255,255,255,.88); box-shadow: 0 5px 18px rgba(40,61,112,.04); }
+    .stat strong { display: block; color: var(--cobalt-deep); font-size: 24px; line-height: 1.15; letter-spacing: -.025em; }
+    .stat span { display: block; margin-top: 4px; color: var(--muted); font-size: 11px; }
+    .catalog { overflow: hidden; border: 1px solid #cbd7ef; border-radius: var(--radius); background: var(--paper); box-shadow: var(--shadow); }
+    .catalog-head { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 19px 22px; border-bottom: 1px solid var(--line); }
+    .catalog-head h2 { margin: 0; font-size: 18px; }
+    .catalog-head p { margin: 4px 0 0; color: var(--muted); font-size: 11px; }
+    .download-links { display: flex; gap: 8px; flex-wrap: wrap; }
+    .button { min-height: 36px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 7px 11px; border: 1px solid var(--line-strong); border-radius: 8px; background: #fff; color: #34415c; font-size: 11px; font-weight: 700; text-decoration: none; }
+    .button:hover { border-color: #94a6d5; background: #f7f9fd; }
+    .button.primary { border-color: var(--cobalt); background: var(--cobalt); color: #fff; }
+    .button.primary:hover { background: var(--cobalt-dark); }
+    .filters { display: grid; grid-template-columns: minmax(220px,1.45fr) minmax(170px,1fr) repeat(3,minmax(120px,.65fr)); gap: 12px; padding: 17px 22px 13px; background: #fafbfe; }
+    .field { min-width: 0; }
+    .field label, .field-label { display: block; margin-bottom: 6px; color: #4f5c76; font-size: 11px; font-weight: 650; }
+    input, select { width: 100%; height: 41px; border: 1px solid var(--line-strong); border-radius: 8px; background: #fff; color: var(--ink); }
+    input { padding: 0 12px; }
+    select { appearance: none; padding: 0 32px 0 11px; background-image: linear-gradient(45deg,transparent 50%,#66738a 50%),linear-gradient(135deg,#66738a 50%,transparent 50%); background-position: calc(100% - 16px) 17px,calc(100% - 11px) 17px; background-size: 5px 5px,5px 5px; background-repeat: no-repeat; }
+    .search-wrap { position: relative; }
+    .search-wrap .icon { position: absolute; left: 11px; top: 12px; width: 16px; color: #7a869c; }
+    .search-wrap input { padding-left: 35px; }
+    .origin-row { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .origin-switch { display: inline-flex; gap: 3px; padding: 3px; border: 1px solid var(--line-strong); border-radius: 9px; background: #f0f3f8; }
+    .origin-option { min-height: 32px; padding: 5px 12px; border: 0; border-radius: 6px; background: transparent; color: #536079; font-size: 11px; }
+    .origin-option.active { background: #fff; color: var(--cobalt); font-weight: 700; box-shadow: 0 1px 4px rgba(28,43,82,.12); }
+    .filter-note { color: var(--muted); font-size: 10px; }
+    .reset-button { margin-left: auto; border: 0; background: transparent; color: var(--cobalt); font-size: 11px; font-weight: 700; }
+    .result-toolbar { display: flex; align-items: center; gap: 12px; padding: 12px 22px; border-top: 1px solid #e7ebf2; border-bottom: 1px solid var(--line); }
+    .result-count { flex: 1; color: #45536f; font-size: 12px; font-weight: 650; }
+    .result-count span { color: var(--muted); font-weight: 400; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+    th, td { padding: 11px 13px; border-bottom: 1px solid #e9edf3; text-align: left; vertical-align: middle; }
+    th { background: #f7f9fc; color: #5b687e; font-size: 10px; font-weight: 700; }
+    td { font-size: 11px; }
+    tbody tr:hover { background: #fafbfe; }
+    tbody tr:last-child td { border-bottom: 0; }
+    .make-cell { width: 12%; }
+    .model-cell { width: 24%; }
+    .year-cell { width: 9%; }
+    .diameter-cell { width: 16%; }
+    .oe-cell { width: 19%; }
+    .pcd-cell { width: 9%; }
+    .source-cell { width: 11%; }
+    .make-name { display: block; font-size: 12px; font-weight: 750; }
+    .origin-badge { display: inline-block; margin-top: 4px; padding: 2px 5px; border-radius: 4px; background: var(--teal-soft); color: var(--teal); font-size: 8px; font-weight: 700; }
+    .origin-badge.foreign { background: var(--cobalt-soft); color: var(--cobalt); }
+    .model-name { display: block; font-size: 12px; font-weight: 700; overflow-wrap: anywhere; }
+    .record-meta { display: block; margin-top: 3px; color: var(--muted); font-size: 9px; overflow-wrap: anywhere; }
+    .diameters { display: flex; gap: 4px; flex-wrap: wrap; }
+    .diameter { display: inline-grid; min-width: 33px; height: 25px; place-items: center; padding: 0 5px; border: 1px solid #b9c7ee; border-radius: 6px; background: var(--cobalt-soft); color: var(--cobalt); font-size: 10px; font-weight: 800; }
+    .unknown { color: var(--amber); font-size: 10px; }
+    .oe-value { overflow-wrap: anywhere; color: #3e4b64; }
+    .source-link { display: inline-flex; align-items: center; gap: 4px; color: var(--cobalt); font-size: 10px; font-weight: 700; text-decoration: none; }
+    .source-link:hover { text-decoration: underline; }
+    .source-link .icon { width: 13px; height: 13px; }
+    .empty { padding: 42px 20px; text-align: center; }
+    .empty h3 { margin: 0 0 5px; }
+    .empty p { margin: 0; color: var(--muted); font-size: 12px; }
+    .pagination { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 13px 22px; border-top: 1px solid var(--line); background: #fafbfe; }
+    .page-status { color: var(--muted); font-size: 11px; }
+    .page-actions { display: flex; gap: 7px; }
+    .notes { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 14px; padding: 24px 0 34px; }
+    .note { padding: 16px 18px; border: 1px solid var(--line); border-radius: 11px; background: rgba(255,255,255,.78); }
+    .note h2 { margin: 0 0 7px; font-size: 13px; }
+    .note p { margin: 0; color: var(--muted); font-size: 11px; }
+    .note a { color: var(--cobalt); }
+    .site-footer { border-top: 1px solid #dfe4ee; background: #edf0f6; }
+    .footer-inner { min-height: 76px; display: flex; align-items: center; gap: 20px; flex-wrap: wrap; color: var(--muted); font-size: 10px; }
+    .footer-inner a { color: var(--cobalt); font-weight: 700; }
+    .footer-inner span:last-child { margin-left: auto; }
+    @media (max-width: 1080px) {
+      .main-nav { gap: 16px; margin-left: 0; }
+      .version-pill { display: none; }
+      .hero-heading { align-items: flex-start; }
+      .filters { grid-template-columns: 1.3fr 1fr 1fr; }
+      .filters .field:first-child { grid-column: span 2; }
+      .make-cell { width: 13%; } .model-cell { width: 23%; } .oe-cell { display: none; } .oe-cell + th, .oe-cell + td { }
+      th.oe-cell, td.oe-cell { display: none; }
+      .diameter-cell { width: 18%; }
+    }
+    @media (max-width: 760px) {
+      .page { width: min(100% - 28px, 620px); }
+      .header-inner { min-height: 60px; gap: 12px; }
+      .brand-caption { display: none; }
+      .brand-name { font-size: 14px; }
+      .brand-mark { width: 31px; height: 31px; }
+      .main-nav { gap: 12px; overflow-x: auto; }
+      .main-nav a { padding: 21px 0 18px; font-size: 10px; white-space: nowrap; }
+      .main-nav a:nth-child(2), .main-nav a:nth-child(3) { display: none; }
+      .hero { padding-top: 23px; }
+      .hero-heading { display: block; }
+      .source-card { max-width: none; margin-top: 16px; }
+      .stats { grid-template-columns: 1fr 1fr; gap: 8px; }
+      .stat { padding: 12px; } .stat strong { font-size: 21px; }
+      .catalog-head { align-items: flex-start; padding: 15px; }
+      .catalog-head p { max-width: 230px; }
+      .download-links { justify-content: flex-end; }
+      .download-links .button { width: 36px; padding: 0; font-size: 0; }
+      .filters { grid-template-columns: 1fr 1fr; padding: 14px 15px 11px; gap: 10px; }
+      .filters .field:first-child { grid-column: 1 / -1; }
+      .origin-row { gap: 8px; }
+      .origin-switch { width: 100%; }
+      .origin-option { flex: 1; padding-left: 5px; padding-right: 5px; }
+      .filter-note { display: none; }
+      .reset-button { margin-left: 0; }
+      .result-toolbar { padding: 11px 15px; }
+      .result-count span { display: block; margin-top: 2px; }
+      table, tbody { display: block; }
+      thead { display: none; }
+      tbody tr { display: grid; grid-template-columns: 1fr 1fr; gap: 11px 14px; padding: 14px 15px; border-bottom: 1px solid var(--line); }
+      tbody tr:last-child { border-bottom: 0; }
+      td { display: block; width: auto !important; padding: 0; border: 0; }
+      td::before { content: attr(data-label); display: block; margin-bottom: 3px; color: var(--muted); font-size: 9px; }
+      .model-cell { grid-column: 1 / -1; }
+      .make-cell, .model-cell, .year-cell, .diameter-cell, .oe-cell, .pcd-cell, .source-cell { display: block; }
+      .source-cell { align-self: end; }
+      .oe-value { font-size: 10px; }
+      .pagination { padding: 12px 15px; }
+      .notes { grid-template-columns: 1fr; gap: 9px; padding-top: 18px; }
+      .footer-inner { padding: 15px 0; gap: 7px 14px; }
+      .footer-inner span:last-child { margin-left: 0; }
+    }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v3h16v-3"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 5h5v5M19 5l-8 8M18 13v5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+    <symbol id="i-car" viewBox="0 0 24 24"><path d="m5 11 1.5-4.5A2 2 0 0 1 8.4 5h7.2a2 2 0 0 1 1.9 1.5L19 11M3 11h18v7H3zM5 18v2m14-2v2M7 14h.01M17 14h.01"/></symbol>
+  </svg>
+  <header class="site-header">
+    <div class="page header-inner">
+      <a class="brand" href="index.html"><span class="brand-mark">D</span><span><span class="brand-name">DAKAR</span><span class="brand-caption">Справочник применяемости</span></span></a>
+      <nav class="main-nav" aria-label="Основная навигация">
+        <a href="index.html">Шесть вариантов дизайна</a>
+        <a href="consumer-tire-selection.html">Карточный подбор</a>
+        <a href="consumer-tire-list.html">Списочный подбор</a>
+        <a class="active" href="vehicle-fitment-catalog.html" aria-current="page">Автомобили</a>
+      </nav>
+      <span class="version-pill" id="source-version"></span>
+    </div>
+  </header>
+
+  <main>
+    <section class="page hero" aria-labelledby="page-title">
+      <div class="breadcrumbs"><a href="index.html">Главная</a><span>/</span><span>Справочники</span><span>/</span><span>Автомобили</span></div>
+      <div class="hero-heading">
+        <div>
+          <p class="eyebrow">Марка · модель · год · диаметр</p>
+          <h1 id="page-title">Автомобили и заводские диаметры колёс</h1>
+          <p class="hero-text">Полный снимок открытого набора данных: отечественные и иностранные марки, поколения и исполнения с указанием заводских OE-колёс.</p>
+        </div>
+        <div class="source-card"><strong>Проверяемый источник и лицензия</strong><a href="https://ankusiwheels.com/wheel-fitment-dataset/" target="_blank" rel="noopener noreferrer">ANKUSI Wheel Fitment Dataset</a> · CC BY 4.0<br>Снимок от <span id="retrieved-at"></span>. Каждая строка ссылается на исходную запись.</div>
+      </div>
+      <div class="stats" aria-label="Покрытие справочника">
+        <div class="stat"><strong class="num" id="stat-makes"></strong><span>марок автомобилей</span></div>
+        <div class="stat"><strong class="num" id="stat-models"></strong><span>уникальных пар марка / модель</span></div>
+        <div class="stat"><strong class="num" id="stat-records"></strong><span>записей по годам и исполнениям</span></div>
+        <div class="stat"><strong class="num" id="stat-with-oe"></strong><span>записей с заводским размером</span></div>
+      </div>
+    </section>
+
+    <section class="page catalog" aria-labelledby="catalog-title">
+      <div class="catalog-head">
+        <div><h2 id="catalog-title">Каталог автомобилей</h2><p>Фильтры применяются ко всем 10 093 записям одновременно.</p></div>
+        <div class="download-links">
+          <a class="button" href="vehicle-fitment.csv" download><svg class="icon"><use href="#i-download"></use></svg>Полный CSV</a>
+          <a class="button" href="vehicle-fitment.json" download><svg class="icon"><use href="#i-download"></use></svg>JSON</a>
+        </div>
+      </div>
+      <div class="filters">
+        <div class="field"><label for="query">Поиск по марке, модели или OE-размеру</label><div class="search-wrap"><svg class="icon"><use href="#i-search"></use></svg><input id="query" type="search" placeholder="Например, Lada Vesta или 5x114.3"></div></div>
+        <div class="field"><label for="make">Марка</label><select id="make"><option value="">Все марки</option></select></div>
+        <div class="field"><label for="year">Год выпуска</label><select id="year"><option value="">Все годы</option></select></div>
+        <div class="field"><label for="diameter">Диаметр</label><select id="diameter"><option value="">Все диаметры</option></select></div>
+        <div class="field"><label for="language">Язык исходной записи</label><select id="language"><option value="">Любой язык</option></select></div>
+        <div class="origin-row">
+          <span class="field-label" id="origin-label">Происхождение марки</span>
+          <div class="origin-switch" role="group" aria-labelledby="origin-label">
+            <button class="origin-option active" type="button" data-origin="all" aria-pressed="true">Все</button>
+            <button class="origin-option" type="button" data-origin="domestic" aria-pressed="false">Отечественные · 106</button>
+            <button class="origin-option" type="button" data-origin="foreign" aria-pressed="false">Иностранные · 9 987</button>
+          </div>
+          <span class="filter-note">Российские марки: Lada, UAZ, Moskvich, Evolute, Tenet, Sollers, GAZ, Knewstar, Solaris</span>
+          <button class="reset-button" id="reset" type="button">Сбросить фильтры</button>
+        </div>
+      </div>
+      <div class="result-toolbar">
+        <div class="result-count" id="result-count" aria-live="polite"></div>
+        <button class="button primary" id="export" type="button"><svg class="icon"><use href="#i-download"></use></svg>Выгрузить отфильтрованный CSV</button>
+      </div>
+      <div class="table-wrap" id="table-wrap">
+        <table>
+          <thead><tr><th class="make-cell" scope="col">Марка</th><th class="model-cell" scope="col">Модель / исполнение</th><th class="year-cell" scope="col">Год</th><th class="diameter-cell" scope="col">Диаметры OE</th><th class="oe-cell" scope="col">Заводское колесо</th><th class="pcd-cell" scope="col">PCD / ЦО</th><th class="source-cell" scope="col">Источник</th></tr></thead>
+          <tbody id="records"></tbody>
+        </table>
+      </div>
+      <div class="empty hidden" id="empty"><h3>Автомобили не найдены</h3><p>Измените запрос или сбросьте часть фильтров. Отсутствие записи означает только ограничение текущего источника.</p></div>
+      <div class="pagination" id="pagination">
+        <span class="page-status" id="page-status"></span>
+        <div class="page-actions"><button class="button" id="previous" type="button">Назад</button><button class="button" id="next" type="button">Далее</button></div>
+      </div>
+    </section>
+
+    <section class="page notes" aria-label="Как пользоваться данными">
+      <article class="note"><h2>Что означает OE</h2><p>OE — заводской размер колеса и вылет в записи источника. Это ориентир для подбора, а не список всех разрешённых замен. Перед покупкой сверяйте полный размер шины, индексы, тормозной пакет и комплектацию с руководством автомобиля или табличкой на кузове.</p></article>
+      <article class="note"><h2>Неизвестные значения</h2><p>В 210 записях OE-размер не опубликован. Они сохранены в каталоге с пометкой «Не указан»: пропуск не заменяется типовым диаметром марки. Диаметра недостаточно для выбора диска — нужны также ширина, PCD, вылет и ЦО.</p></article>
+      <article class="note"><h2>Машиночитаемые форматы</h2><p>CSV удобен для Excel и 1С, JSON — для приложений, JS — для локальных макетов без сервера. Все форматы содержат одинаковые 19 полей. <a href="vehicle-fitment-data.js" download>Скачать JS-файл</a>.</p></article>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="page footer-inner"><strong>DAKAR</strong><span>Wheel fitment data: <a href="https://ankusiwheels.com/wheel-fitment-dataset/" target="_blank" rel="noopener noreferrer">ANKUSI Wheel Fitment Dataset</a> (CC BY 4.0)</span><span id="footer-version"></span></div></footer>
+
+  <script src="vehicle-fitment-data.js?v=2026-12-18-1"></script>
+  <script>
+    const records = VEHICLE_FITMENT_RECORDS;
+    const meta = VEHICLE_FITMENT_META;
+    const state = {query:'',make:'',year:'',diameter:'',language:'',origin:'all',page:1};
+    const pageSize = 50;
+    const number = new Intl.NumberFormat('ru-RU');
+    const esc = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+    const normalized = value => String(value).toLocaleLowerCase('ru-RU');
+    const sortedRecords = [...records].sort((a,b) => a.make.localeCompare(b.make,'ru') || a.model_display.localeCompare(b.model_display,'ru') || a.year_start - b.year_start || a.id.localeCompare(b.id));
+
+    function fillSelect(id, values, label) {
+      const select = document.getElementById(id);
+      const current = select.value;
+      select.innerHTML = `<option value="">${label}</option>` + values.map(value => `<option value="${esc(value)}">${esc(value)}</option>`).join('');
+      select.value = values.includes(current) ? current : '';
+    }
+    function initializeFilters() {
+      updateMakes();
+      const years = Array.from({length:meta.coverage.year_end-meta.coverage.year_start+1},(_,index) => meta.coverage.year_end-index);
+      fillSelect('year',years,'Все годы');
+      const diameters = [...new Set(records.flatMap(record => record.wheel_diameters_inches))].sort((a,b) => a-b);
+      fillSelect('diameter',diameters,'Все диаметры');
+      const languages = [...new Set(records.map(record => record.source_lang))].sort();
+      fillSelect('language',languages,'Любой язык');
+    }
+    function updateMakes() {
+      const available = records.filter(record => state.origin === 'all' || record.origin_group === state.origin);
+      const counts = new Map();
+      available.forEach(record => counts.set(record.make,(counts.get(record.make) || 0)+1));
+      const makeSelect = document.getElementById('make');
+      makeSelect.innerHTML = '<option value="">Все марки</option>' + [...counts].sort((a,b) => a[0].localeCompare(b[0],'ru')).map(([make,count]) => `<option value="${esc(make)}">${esc(make)} · ${number.format(count)}</option>`).join('');
+      if (!counts.has(state.make)) state.make = '';
+      makeSelect.value = state.make;
+    }
+    function filteredRecords() {
+      const query = normalized(state.query);
+      return sortedRecords.filter(record => {
+        if (state.origin !== 'all' && record.origin_group !== state.origin) return false;
+        if (state.make && record.make !== state.make) return false;
+        if (state.year && (Number(state.year) < record.year_start || Number(state.year) > record.year_end)) return false;
+        if (state.diameter && !record.wheel_diameters_inches.includes(Number(state.diameter))) return false;
+        if (state.language && record.source_lang !== state.language) return false;
+        if (query && !normalized(`${record.make} ${record.model} ${record.model_display} ${record.oe_wheel} ${record.bolt_pattern} ${record.chassis_code}`).includes(query)) return false;
+        return true;
+      });
+    }
+    function diameterText(value) { return `R${String(value).replace('.',',')}`; }
+    function render() {
+      const filtered = filteredRecords();
+      const pages = Math.max(1,Math.ceil(filtered.length/pageSize));
+      state.page = Math.min(Math.max(1,state.page),pages);
+      const start = (state.page-1)*pageSize;
+      const visible = filtered.slice(start,start+pageSize);
+      document.getElementById('records').innerHTML = visible.map(record => {
+        const diameters = record.wheel_diameters_inches.length ? `<span class="diameters">${record.wheel_diameters_inches.map(value => `<span class="diameter">${diameterText(value)}</span>`).join('')}</span>` : '<span class="unknown">Не указан</span>';
+        const origin = record.origin_group === 'domestic' ? 'Отечественная' : 'Иностранная';
+        const details = [record.chassis_code,record.id,record.source_lang.toUpperCase()].filter(Boolean).join(' · ');
+        const bore = [record.center_bore_mm,record.center_bore_rear_mm].filter(Boolean).join(' / ');
+        return `<tr>
+          <td class="make-cell" data-label="Марка"><strong class="make-name">${esc(record.make)}</strong><span class="origin-badge${record.origin_group === 'foreign' ? ' foreign' : ''}">${origin}</span></td>
+          <td class="model-cell" data-label="Модель / исполнение"><strong class="model-name">${esc(record.model_display)}</strong><span class="record-meta">${esc(details)}</span></td>
+          <td class="year-cell num" data-label="Год">${esc(record.year)}</td>
+          <td class="diameter-cell" data-label="Диаметры OE">${diameters}</td>
+          <td class="oe-cell" data-label="Заводское колесо"><span class="oe-value">${esc(record.oe_wheel || 'Не указано')}</span></td>
+          <td class="pcd-cell num" data-label="PCD / ЦО">${esc(record.bolt_pattern || '—')}<span class="record-meta">${esc(bore ? `${bore} мм` : 'ЦО не указано')}</span></td>
+          <td class="source-cell" data-label="Источник"><a class="source-link" href="${esc(record.source_url)}" target="_blank" rel="noopener noreferrer">Открыть<svg class="icon"><use href="#i-external"></use></svg></a></td>
+        </tr>`;
+      }).join('');
+      document.getElementById('table-wrap').classList.toggle('hidden',filtered.length === 0);
+      document.getElementById('empty').classList.toggle('hidden',filtered.length !== 0);
+      document.getElementById('pagination').classList.toggle('hidden',filtered.length === 0);
+      const end = Math.min(start+pageSize,filtered.length);
+      document.getElementById('result-count').innerHTML = `${number.format(filtered.length)} записей <span>· показаны ${filtered.length ? number.format(start+1) : 0}–${number.format(end)}</span>`;
+      document.getElementById('page-status').textContent = `Страница ${state.page} из ${pages} · по ${pageSize} записей`;
+      document.getElementById('previous').disabled = state.page <= 1;
+      document.getElementById('next').disabled = state.page >= pages;
+      document.getElementById('export').disabled = filtered.length === 0;
+    }
+    function resetPage() { state.page = 1; render(); }
+    function csvCell(value) {
+      let text = Array.isArray(value) ? value.join('|') : String(value);
+      if (/^[=+\-@]/.test(text)) text = `'${text}`;
+      return `"${text.replace(/"/g,'""')}"`;
+    }
+    function exportFiltered() {
+      const filtered = filteredRecords();
+      if (!filtered.length) return;
+      const lines = [meta.columns.map(csvCell).join(',')];
+      filtered.forEach(record => lines.push(meta.columns.map(column => csvCell(record[column])).join(',')));
+      const blob = new Blob(['\ufeff' + lines.join('\r\n')],{type:'text/csv;charset=utf-8'});
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `dakar-vehicle-fitment-${state.origin}-${filtered.length}.csv`;
+      document.body.appendChild(link); link.click(); link.remove();
+      setTimeout(() => URL.revokeObjectURL(url),1000);
+    }
+    function resetFilters() {
+      Object.assign(state,{query:'',make:'',year:'',diameter:'',language:'',origin:'all',page:1});
+      ['query','make','year','diameter','language'].forEach(id => { document.getElementById(id).value = ''; });
+      document.querySelectorAll('[data-origin]').forEach(button => { const active = button.dataset.origin === 'all'; button.classList.toggle('active',active); button.setAttribute('aria-pressed',String(active)); });
+      updateMakes(); render();
+    }
+
+    ['query','make','year','diameter','language'].forEach(id => document.getElementById(id).addEventListener(id === 'query' ? 'input' : 'change',event => { state[id] = event.target.value.trim(); resetPage(); }));
+    document.querySelectorAll('[data-origin]').forEach(button => button.addEventListener('click',() => {
+      state.origin = button.dataset.origin; state.page = 1;
+      document.querySelectorAll('[data-origin]').forEach(option => { const active = option === button; option.classList.toggle('active',active); option.setAttribute('aria-pressed',String(active)); });
+      updateMakes(); document.getElementById('make').value = state.make; render();
+    }));
+    document.getElementById('previous').addEventListener('click',() => { state.page--; render(); document.getElementById('catalog-title').scrollIntoView({behavior:'smooth'}); });
+    document.getElementById('next').addEventListener('click',() => { state.page++; render(); document.getElementById('catalog-title').scrollIntoView({behavior:'smooth'}); });
+    document.getElementById('reset').addEventListener('click',resetFilters);
+    document.getElementById('export').addEventListener('click',exportFiltered);
+
+    document.getElementById('stat-makes').textContent = number.format(meta.coverage.makes);
+    document.getElementById('stat-models').textContent = number.format(meta.coverage.models);
+    document.getElementById('stat-records').textContent = number.format(meta.coverage.records);
+    document.getElementById('stat-with-oe').textContent = number.format(meta.coverage.with_oe_wheel);
+    document.getElementById('source-version').textContent = `Источник ${meta.source.version}`;
+    document.getElementById('retrieved-at').textContent = meta.source.retrieved_at.split('-').reverse().join('.');
+    document.getElementById('footer-version').textContent = `Версия каталога ${meta.version} · источник ${meta.source.version}`;
+    initializeFilters();
+    render();
+  </script>
+</body>
+</html>
