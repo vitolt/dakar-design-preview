@@ -100,6 +100,7 @@
     .origin-badge { display: inline-block; margin-top: 4px; padding: 2px 5px; border-radius: 4px; background: var(--teal-soft); color: var(--teal); font-size: 8px; font-weight: 700; }
     .origin-badge.foreign { background: var(--cobalt-soft); color: var(--cobalt); }
     .model-name { display: block; font-size: 12px; font-weight: 700; overflow-wrap: anywhere; }
+    .model-alias { display: block; margin-top: 2px; color: #4f5c76; font-size: 10px; overflow-wrap: anywhere; }
     .record-meta { display: block; margin-top: 3px; color: var(--muted); font-size: 9px; overflow-wrap: anywhere; }
     .diameters { display: flex; gap: 4px; flex-wrap: wrap; }
     .diameter { display: inline-grid; min-width: 33px; height: 25px; place-items: center; padding: 0 5px; border: 1px solid #b9c7ee; border-radius: 6px; background: var(--cobalt-soft); color: var(--cobalt); font-size: 10px; font-weight: 800; }
@@ -225,7 +226,7 @@
         </div>
       </div>
       <div class="filters">
-        <div class="field"><label for="query">Поиск по-русски или по-английски</label><div class="search-wrap"><svg class="icon"><use href="#i-search"></use></svg><input id="query" type="search" placeholder="Например, мазда, Mazda, Lada Vesta или 5x114.3"></div></div>
+        <div class="field"><label for="query">Поиск марки и модели на русском или английском</label><div class="search-wrap"><svg class="icon"><use href="#i-search"></use></svg><input id="query" type="search" placeholder="Например, тойота камри, гольф, Mazda или 5x114.3"></div></div>
         <div class="field"><label for="make">Марка</label><select id="make"><option value="">Все марки</option></select></div>
         <div class="field"><label for="year">Год выпуска</label><select id="year"><option value="">Все годы</option></select></div>
         <div class="field"><label for="diameter">Диаметр</label><select id="diameter"><option value="">Все диаметры</option></select></div>
@@ -261,12 +262,13 @@
     <section class="page notes" aria-label="Как пользоваться данными">
       <article class="note"><h2>Что означает OE</h2><p>OE — заводской размер колеса и вылет в записи источника. Это ориентир для подбора, а не список всех разрешённых замен. Перед покупкой сверяйте полный размер шины, индексы, тормозной пакет и комплектацию с руководством автомобиля или табличкой на кузове.</p></article>
       <article class="note"><h2>Неизвестные значения</h2><p>В 210 записях OE-размер не опубликован. Они сохранены в каталоге с пометкой «Не указан»: пропуск не заменяется типовым диаметром марки. Диаметра недостаточно для выбора диска — нужны также ширина, PCD, вылет и ЦО.</p></article>
-      <article class="note"><h2>Поиск по-русски</h2><p>Можно вводить русское название марки: «мазда» найдёт Mazda, «тойота» — Toyota, «мерседес» — Mercedes-Benz. Русское название также отображается рядом с исходным. <a href="vehicle-make-aliases.csv" download>Скачать словарь из 214 вариантов</a>.</p></article>
+      <article class="note"><h2>Поиск марок и моделей по-русски</h2><p>Можно вводить «тойота камри», «королла», «гольф» или исходные Toyota Camry, Corolla, Golf. Русские названия отображаются рядом с исходными. Скачать словари: <a href="vehicle-make-aliases.csv" download>марки</a> · <a href="vehicle-model-aliases.csv" download>модели</a>.</p></article>
     </section>
   </main>
 
   <footer class="site-footer"><div class="page footer-inner"><strong>DAKAR</strong><span>Wheel fitment data: <a href="https://ankusiwheels.com/wheel-fitment-dataset/" target="_blank" rel="noopener noreferrer">ANKUSI Wheel Fitment Dataset</a> (CC BY 4.0)</span><span id="footer-version"></span></div></footer>
 
+  <script src="vehicle-model-aliases.js?v=2026-12-21-1"></script>
   <script src="vehicle-make-aliases.js?v=2026-12-21-1"></script>
   <script src="vehicle-fitment-data.js?v=2026-12-18-1"></script>
   <script>
@@ -278,7 +280,8 @@
     const esc = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
     const normalized = value => String(value).toLocaleLowerCase('ru-RU').replace(/ё/g,'е').replace(/[‐‑‒–—-]/g,' ').replace(/\s+/g,' ').trim();
     const makeLabel = make => VEHICLE_MAKE_ALIASES[make]?.length ? `${make} / ${VEHICLE_MAKE_ALIASES[make][0]}` : make;
-    const searchTextById = new Map(records.map(record => [record.id,normalized(`${record.make} ${record.model} ${record.model_display} ${record.oe_wheel} ${record.bolt_pattern} ${record.chassis_code} ${(VEHICLE_MAKE_ALIASES[record.make] || []).join(' ')}`)]));
+    const modelAliases = record => VEHICLE_MODEL_ALIASES[record.make]?.[record.model] || [];
+    const searchTextById = new Map(records.map(record => [record.id,normalized(`${record.make} ${record.model} ${record.model_display} ${record.oe_wheel} ${record.bolt_pattern} ${record.chassis_code} ${(VEHICLE_MAKE_ALIASES[record.make] || []).join(' ')} ${modelAliases(record).join(' ')}`)]));
     const sortedRecords = [...records].sort((a,b) => a.make.localeCompare(b.make,'ru') || a.model_display.localeCompare(b.model_display,'ru') || a.year_start - b.year_start || a.id.localeCompare(b.id));
 
     function fillSelect(id, values, label) {
@@ -306,14 +309,14 @@
       makeSelect.value = state.make;
     }
     function filteredRecords() {
-      const query = normalized(state.query);
+      const queryTerms = normalized(state.query).split(' ').filter(Boolean);
       return sortedRecords.filter(record => {
         if (state.origin !== 'all' && record.origin_group !== state.origin) return false;
         if (state.make && record.make !== state.make) return false;
         if (state.year && (Number(state.year) < record.year_start || Number(state.year) > record.year_end)) return false;
         if (state.diameter && !record.wheel_diameters_inches.includes(Number(state.diameter))) return false;
         if (state.language && record.source_lang !== state.language) return false;
-        if (query && !searchTextById.get(record.id).includes(query)) return false;
+        if (queryTerms.some(term => !searchTextById.get(record.id).includes(term))) return false;
         return true;
       });
     }
@@ -328,11 +331,12 @@
         const diameters = record.wheel_diameters_inches.length ? `<span class="diameters">${record.wheel_diameters_inches.map(value => `<span class="diameter">${diameterText(value)}</span>`).join('')}</span>` : '<span class="unknown">Не указан</span>';
         const origin = record.origin_group === 'domestic' ? 'Отечественная' : 'Иностранная';
         const russianName = VEHICLE_MAKE_ALIASES[record.make]?.[0] || '';
+        const russianModel = modelAliases(record)[0] || '';
         const details = [record.chassis_code,record.id,record.source_lang.toUpperCase()].filter(Boolean).join(' · ');
         const bore = [record.center_bore_mm,record.center_bore_rear_mm].filter(Boolean).join(' / ');
         return `<tr>
           <td class="make-cell" data-label="Марка"><strong class="make-name">${esc(record.make)}</strong>${russianName ? `<span class="make-alias">${esc(russianName)}</span>` : ''}<span class="origin-badge${record.origin_group === 'foreign' ? ' foreign' : ''}">${origin}</span></td>
-          <td class="model-cell" data-label="Модель / исполнение"><strong class="model-name">${esc(record.model_display)}</strong><span class="record-meta">${esc(details)}</span></td>
+          <td class="model-cell" data-label="Модель / исполнение"><strong class="model-name">${esc(record.model_display)}</strong>${russianModel ? `<span class="model-alias">${esc(russianModel)}</span>` : ''}<span class="record-meta">${esc(details)}</span></td>
           <td class="year-cell num" data-label="Год">${esc(record.year)}</td>
           <td class="diameter-cell" data-label="Диаметры OE">${diameters}</td>
           <td class="oe-cell" data-label="Заводское колесо"><span class="oe-value">${esc(record.oe_wheel || 'Не указано')}</span></td>
