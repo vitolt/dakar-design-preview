@@ -63,7 +63,7 @@
     .button:hover { border-color: #94a6d5; background: #f7f9fd; }
     .button.primary { border-color: var(--cobalt); background: var(--cobalt); color: #fff; }
     .button.primary:hover { background: var(--cobalt-dark); }
-    .filters { display: grid; grid-template-columns: minmax(220px,1.45fr) minmax(170px,1fr) repeat(3,minmax(120px,.65fr)); gap: 12px; padding: 17px 22px 13px; background: #fafbfe; }
+    .filters { display: grid; grid-template-columns: minmax(200px,1.3fr) repeat(2,minmax(150px,1fr)) repeat(3,minmax(105px,.65fr)); gap: 12px; padding: 17px 22px 13px; background: #fafbfe; }
     .field { min-width: 0; }
     .field label, .field-label { display: block; margin-bottom: 6px; color: #4f5c76; font-size: 11px; font-weight: 650; }
     input, select { width: 100%; height: 41px; border: 1px solid var(--line-strong); border-radius: 8px; background: #fff; color: var(--ink); }
@@ -227,7 +227,8 @@
       </div>
       <div class="filters">
         <div class="field"><label for="query">Поиск марки и модели на русском или английском</label><div class="search-wrap"><svg class="icon"><use href="#i-search"></use></svg><input id="query" type="search" placeholder="Например, тойота камри, гольф, Mazda или 5x114.3"></div></div>
-        <div class="field"><label for="make">Марка</label><select id="make"><option value="">Все марки</option></select></div>
+        <div class="field"><label for="make">Марка</label><input id="make" type="search" list="make-suggestions" placeholder="Все: Мазда или Mazda" autocomplete="off"><datalist id="make-suggestions"></datalist></div>
+        <div class="field"><label for="model">Модель</label><input id="model" type="search" list="model-suggestions" placeholder="Все: Камри или Camry" autocomplete="off"><datalist id="model-suggestions"></datalist></div>
         <div class="field"><label for="year">Год выпуска</label><select id="year"><option value="">Все годы</option></select></div>
         <div class="field"><label for="diameter">Диаметр</label><select id="diameter"><option value="">Все диаметры</option></select></div>
         <div class="field"><label for="language">Язык исходной записи</label><select id="language"><option value="">Любой язык</option></select></div>
@@ -262,7 +263,7 @@
     <section class="page notes" aria-label="Как пользоваться данными">
       <article class="note"><h2>Что означает OE</h2><p>OE — заводской размер колеса и вылет в записи источника. Это ориентир для подбора, а не список всех разрешённых замен. Перед покупкой сверяйте полный размер шины, индексы, тормозной пакет и комплектацию с руководством автомобиля или табличкой на кузове.</p></article>
       <article class="note"><h2>Неизвестные значения</h2><p>В 210 записях OE-размер не опубликован. Они сохранены в каталоге с пометкой «Не указан»: пропуск не заменяется типовым диаметром марки. Диаметра недостаточно для выбора диска — нужны также ширина, PCD, вылет и ЦО.</p></article>
-      <article class="note"><h2>Поиск марок и моделей по-русски</h2><p>Можно вводить «тойота камри», «королла», «гольф» или исходные Toyota Camry, Corolla, Golf. Русские названия отображаются рядом с исходными. Скачать словари: <a href="vehicle-make-aliases.csv" download>марки</a> · <a href="vehicle-model-aliases.csv" download>модели</a>.</p></article>
+      <article class="note"><h2>Поиск марок и моделей по-русски</h2><p>Поля «Марка» и «Модель» принимают ручной ввод: «мазда» или Mazda, «камри» или Camry. Подсказки показывают оба языка, а часть названия фильтрует каталог. Скачать словари: <a href="vehicle-make-aliases.csv" download>марки</a> · <a href="vehicle-model-aliases.csv" download>модели</a>.</p></article>
     </section>
   </main>
 
@@ -271,14 +272,15 @@
   <script src="vehicle-model-aliases.js?v=2026-12-21-1"></script>
   <script src="vehicle-make-aliases.js?v=2026-12-21-1"></script>
   <script src="vehicle-fitment-data.js?v=2026-12-18-1"></script>
+  <script src="vehicle-selector.js?v=2026-12-24-1"></script>
   <script>
     const records = VEHICLE_FITMENT_RECORDS;
     const meta = VEHICLE_FITMENT_META;
-    const state = {query:'',make:'',year:'',diameter:'',language:'',origin:'all',page:1};
+    const state = {query:'',make:'',model:'',year:'',diameter:'',language:'',origin:'all',page:1};
     const pageSize = 50;
     const number = new Intl.NumberFormat('ru-RU');
     const esc = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
-    const normalized = value => String(value).toLocaleLowerCase('ru-RU').replace(/ё/g,'е').replace(/[‐‑‒–—-]/g,' ').replace(/\s+/g,' ').trim();
+    const normalized = VehicleFitment.normalize;
     const makeLabel = make => VEHICLE_MAKE_ALIASES[make]?.length ? `${make} / ${VEHICLE_MAKE_ALIASES[make][0]}` : make;
     const modelAliases = record => VEHICLE_MODEL_ALIASES[record.make]?.[record.model] || [];
     const searchTextById = new Map(records.map(record => [record.id,normalized(`${record.make} ${record.model} ${record.model_display} ${record.oe_wheel} ${record.bolt_pattern} ${record.chassis_code} ${(VEHICLE_MAKE_ALIASES[record.make] || []).join(' ')} ${modelAliases(record).join(' ')}`)]));
@@ -292,6 +294,7 @@
     }
     function initializeFilters() {
       updateMakes();
+      updateModels();
       const years = Array.from({length:meta.coverage.year_end-meta.coverage.year_start+1},(_,index) => meta.coverage.year_end-index);
       fillSelect('year',years,'Все годы');
       const diameters = [...new Set(records.flatMap(record => record.wheel_diameters_inches))].sort((a,b) => a-b);
@@ -303,16 +306,18 @@
       const available = records.filter(record => state.origin === 'all' || record.origin_group === state.origin);
       const counts = new Map();
       available.forEach(record => counts.set(record.make,(counts.get(record.make) || 0)+1));
-      const makeSelect = document.getElementById('make');
-      makeSelect.innerHTML = '<option value="">Все марки</option>' + [...counts].sort((a,b) => a[0].localeCompare(b[0],'ru')).map(([make,count]) => `<option value="${esc(make)}">${esc(makeLabel(make))} · ${number.format(count)}</option>`).join('');
-      if (!counts.has(state.make)) state.make = '';
-      makeSelect.value = state.make;
+      VehicleFitment.fillSuggestions(document.getElementById('make-suggestions'),VehicleFitment.makeSuggestions(state.make,counts.keys()));
+    }
+    function updateModels() {
+      const make = VehicleFitment.resolveMake(state.make);
+      VehicleFitment.fillSuggestions(document.getElementById('model-suggestions'),VehicleFitment.modelSuggestions(make,state.model));
     }
     function filteredRecords() {
       const queryTerms = normalized(state.query).split(' ').filter(Boolean);
       return sortedRecords.filter(record => {
         if (state.origin !== 'all' && record.origin_group !== state.origin) return false;
-        if (state.make && record.make !== state.make) return false;
+        if (state.make && !VehicleFitment.matchesMake(record.make,state.make)) return false;
+        if (state.model && !VehicleFitment.matchesModel(record.make,record.model,state.model)) return false;
         if (state.year && (Number(state.year) < record.year_start || Number(state.year) > record.year_end)) return false;
         if (state.diameter && !record.wheel_diameters_inches.includes(Number(state.diameter))) return false;
         if (state.language && record.source_lang !== state.language) return false;
@@ -374,17 +379,20 @@
       setTimeout(() => URL.revokeObjectURL(url),1000);
     }
     function resetFilters() {
-      Object.assign(state,{query:'',make:'',year:'',diameter:'',language:'',origin:'all',page:1});
-      ['query','make','year','diameter','language'].forEach(id => { document.getElementById(id).value = ''; });
+      Object.assign(state,{query:'',make:'',model:'',year:'',diameter:'',language:'',origin:'all',page:1});
+      ['query','make','model','year','diameter','language'].forEach(id => { document.getElementById(id).value = ''; });
       document.querySelectorAll('[data-origin]').forEach(button => { const active = button.dataset.origin === 'all'; button.classList.toggle('active',active); button.setAttribute('aria-pressed',String(active)); });
-      updateMakes(); render();
+      updateMakes(); updateModels(); render();
     }
 
-    ['query','make','year','diameter','language'].forEach(id => document.getElementById(id).addEventListener(id === 'query' ? 'input' : 'change',event => { state[id] = event.target.value.trim(); resetPage(); }));
+    document.getElementById('query').addEventListener('input',event => { state.query = event.target.value.trim(); resetPage(); });
+    document.getElementById('make').addEventListener('input',event => { state.make = event.target.value.trim(); updateMakes(); updateModels(); resetPage(); });
+    document.getElementById('model').addEventListener('input',event => { state.model = event.target.value.trim(); updateModels(); resetPage(); });
+    ['year','diameter','language'].forEach(id => document.getElementById(id).addEventListener('change',event => { state[id] = event.target.value.trim(); resetPage(); }));
     document.querySelectorAll('[data-origin]').forEach(button => button.addEventListener('click',() => {
       state.origin = button.dataset.origin; state.page = 1;
       document.querySelectorAll('[data-origin]').forEach(option => { const active = option === button; option.classList.toggle('active',active); option.setAttribute('aria-pressed',String(active)); });
-      updateMakes(); document.getElementById('make').value = state.make; render();
+      updateMakes(); updateModels(); render();
     }));
     document.getElementById('previous').addEventListener('click',() => { state.page--; render(); document.getElementById('catalog-title').scrollIntoView({behavior:'smooth'}); });
     document.getElementById('next').addEventListener('click',() => { state.page++; render(); document.getElementById('catalog-title').scrollIntoView({behavior:'smooth'}); });

@@ -90,6 +90,9 @@
     select { width: 100%; height: 43px; appearance: none; padding: 0 34px 0 12px; border: 1px solid var(--line-strong); border-radius: 9px; background: #fff; color: var(--ink); }
     select:hover { border-color: #9daac2; }
     select[aria-invalid="true"] { border-color: var(--red); background: #fff8f8; }
+    .vehicle-input { width: 100%; height: 43px; padding: 0 34px 0 12px; border: 1px solid var(--line-strong); border-radius: 9px; background: #fff; color: var(--ink); }
+    .vehicle-input:hover { border-color: #9daac2; }
+    .vehicle-input[aria-invalid="true"] { border-color: var(--red); background: #fff8f8; }
     .season-switch { height: 43px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; padding: 3px; border: 1px solid var(--line-strong); border-radius: 9px; background: #f3f5f9; }
     .season-option { min-width: 0; display: flex; align-items: center; justify-content: center; gap: 5px; padding: 0 8px; border: 0; border-radius: 6px; background: transparent; color: #536079; font-size: 12px; white-space: nowrap; }
     .season-option .icon { width: 15px; height: 15px; }
@@ -515,11 +518,11 @@
         <div class="fields">
           <div class="field">
             <label for="car-brand">Марка машины <span class="required" aria-hidden="true">*</span></label>
-            <div class="select-wrap"><select id="car-brand" required aria-describedby="brand-error"><option value="">Выберите марку</option></select></div>
+            <div class="select-wrap"><input class="vehicle-input" id="car-brand" type="search" list="car-brand-suggestions" placeholder="Мазда или Mazda" autocomplete="off" required aria-describedby="brand-error"><datalist id="car-brand-suggestions"></datalist></div>
           </div>
           <div class="field">
             <label for="car-model">Модель</label>
-            <div class="select-wrap"><select id="car-model"></select></div>
+            <div class="select-wrap"><input class="vehicle-input" id="car-model" type="search" list="car-model-suggestions" placeholder="Камри или Camry" autocomplete="off" aria-describedby="brand-error"><datalist id="car-model-suggestions"></datalist></div>
           </div>
           <div class="field">
             <label for="car-year">Год выпуска</label>
@@ -627,7 +630,9 @@
 
   <script src="consumer-tire-data.js?v=2026-12-17-2"></script>
   <script src="vehicle-fitment-data.js?v=2026-12-18-1"></script>
-  <script src="vehicle-selector.js?v=2026-12-18-1"></script>
+  <script src="vehicle-model-aliases.js?v=2026-12-21-1"></script>
+  <script src="vehicle-make-aliases.js?v=2026-12-21-1"></script>
+  <script src="vehicle-selector.js?v=2026-12-24-1"></script>
   <script>
     const icon = name => `<svg class="icon" aria-hidden="true"><use href="#i-${name}"></use></svg>`;
     const esc = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
@@ -689,16 +694,23 @@
       </svg>`;
     }
 
+    function setFitmentError(message,input = null) {
+      document.getElementById('brand-error').textContent = message;
+      document.querySelectorAll('.vehicle-input').forEach(field => field.removeAttribute('aria-invalid'));
+      if (message && input) input.setAttribute('aria-invalid','true');
+    }
     function initBrands() {
-      const brandSelect = document.getElementById('car-brand');
-      brandSelect.innerHTML += VehicleFitment.brands().map(brand => `<option value="${esc(brand)}"${brand === state.brand ? ' selected' : ''}>${esc(brand)}</option>`).join('');
+      const brandInput = document.getElementById('car-brand');
+      brandInput.value = VehicleFitment.makeLabel(state.brand);
+      VehicleFitment.fillSuggestions(document.getElementById('car-brand-suggestions'),VehicleFitment.makeSuggestions(brandInput.value));
       updateModels();
     }
     function updateModels() {
       const models = VehicleFitment.models(state.brand);
       if (!models.some(item => item.model === state.model)) state.model = models[0]?.model || '';
-      const modelSelect = document.getElementById('car-model');
-      modelSelect.innerHTML = models.map(item => `<option value="${esc(item.model)}"${item.model === state.model ? ' selected' : ''}>${esc(item.display)}</option>`).join('');
+      const modelInput = document.getElementById('car-model');
+      modelInput.value = state.model ? VehicleFitment.modelLabel(state.brand,state.model) : '';
+      VehicleFitment.fillSuggestions(document.getElementById('car-model-suggestions'),VehicleFitment.modelSuggestions(state.brand,modelInput.value));
       updateYears();
     }
     function updateYears() {
@@ -710,6 +722,10 @@
     function renderDiameters() {
       const sizes = availableSizes();
       const container = document.getElementById('diameters');
+      if (!state.brand || !state.model) {
+        container.innerHTML = '<div class="empty-results"><h3>Укажите автомобиль</h3><p>Введите марку и модель на русском или английском языке и выберите подходящую подсказку.</p></div>';
+        return;
+      }
       if (!sizes.length) {
         container.innerHTML = '<div class="empty-results"><h3>Заводской диаметр не указан</h3><p>Для выбранной записи в источнике нет OE-размера. Сверьте руководство автомобиля.</p></div>';
         return;
@@ -727,7 +743,8 @@
       }));
     }
     function renderSummary() {
-      document.getElementById('selection-summary').textContent = `${state.brand} ${state.model} · ${state.year} · ${sizeText()} · ${seasonNames[state.season]}`;
+      const vehicle = state.brand && state.model ? `${state.brand} ${state.model} · ${state.year} · ${sizeText()}` : 'Марка и модель не выбраны';
+      document.getElementById('selection-summary').textContent = `${vehicle} · ${seasonNames[state.season]}`;
     }
     function visibleProducts() {
       let list = products().filter(item => `${item.brand} ${item.model}`.toLowerCase().includes(state.query.toLowerCase()));
@@ -906,26 +923,44 @@
       renderOffers();
     }
 
-    document.getElementById('car-brand').addEventListener('change', event => {
-      state.brand = event.target.value;
-      event.target.removeAttribute('aria-invalid');
-      document.getElementById('brand-error').textContent = '';
-      if (!state.brand) return;
-      state.model = VehicleFitment.models(state.brand)[0]?.model || '';
+    document.getElementById('car-brand').addEventListener('input', event => {
+      const value = event.target.value;
+      VehicleFitment.fillSuggestions(document.getElementById('car-brand-suggestions'),VehicleFitment.makeSuggestions(value));
+      const brand = VehicleFitment.resolveMake(value);
+      if (brand === state.brand) { setFitmentError(''); return; }
+      state.brand = brand;
+      state.model = brand ? VehicleFitment.models(brand)[0]?.model || '' : '';
       updateModels();
       renderAll();
+      setFitmentError(value.trim() && !brand ? 'Марка не найдена. Выберите подходящую подсказку или проверьте написание.' : '',brand ? null : event.target);
     });
-    document.getElementById('car-model').addEventListener('change', event => { state.model = event.target.value; updateYears(); renderAll(); });
+    document.getElementById('car-model').addEventListener('input', event => {
+      const value = event.target.value;
+      VehicleFitment.fillSuggestions(document.getElementById('car-model-suggestions'),VehicleFitment.modelSuggestions(state.brand,value));
+      const model = VehicleFitment.resolveModel(state.brand,value);
+      if (model === state.model) { setFitmentError(''); return; }
+      state.model = model;
+      updateYears();
+      renderAll();
+      const message = !state.brand && value.trim() ? 'Сначала выберите марку автомобиля.' : value.trim() && !model ? 'Модель не найдена у выбранной марки. Выберите подсказку или проверьте написание.' : '';
+      setFitmentError(message,value.trim() && !model ? event.target : null);
+    });
     document.getElementById('car-year').addEventListener('change', event => { state.year = Number(event.target.value); state.sizeIndex = 0; renderAll(); });
     document.getElementById('fitment-form').addEventListener('submit', event => {
       event.preventDefault();
       const brand = document.getElementById('car-brand');
       if (!state.brand) {
-        brand.setAttribute('aria-invalid','true');
-        document.getElementById('brand-error').textContent = 'Выберите марку машины — это обязательное поле.';
+        setFitmentError(brand.value.trim() ? 'Марка не найдена. Выберите подходящую подсказку или проверьте написание.' : 'Введите марку машины — это обязательное поле.',brand);
         brand.focus();
         return;
       }
+      const model = document.getElementById('car-model');
+      if (!state.model) {
+        setFitmentError(model.value.trim() ? 'Модель не найдена у выбранной марки. Выберите подсказку или проверьте написание.' : 'Введите модель автомобиля.',model);
+        model.focus();
+        return;
+      }
+      setFitmentError('');
       renderAll();
       document.getElementById('catalog').scrollIntoView({behavior:'smooth',block:'start'});
       showToast(`В каталоге: ${products().length} позиций размера ${sizeText()}`);
