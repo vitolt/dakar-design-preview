@@ -77,6 +77,13 @@
     .origin-option { min-height: 32px; padding: 5px 12px; border: 0; border-radius: 6px; background: transparent; color: #536079; font-size: 11px; }
     .origin-option.active { background: #fff; color: var(--cobalt); font-weight: 700; box-shadow: 0 1px 4px rgba(28,43,82,.12); }
     .filter-note { color: var(--muted); font-size: 10px; }
+    .advanced-filters { grid-column: 1 / -1; padding-top: 11px; border-top: 1px solid var(--line); }
+    .advanced-filters summary { width: fit-content; color: var(--cobalt); font-size: 11px; font-weight: 750; cursor: pointer; }
+    .advanced-filters summary::marker { color: #7182ae; }
+    #advanced-count { display: inline-block; min-width: 18px; margin-left: 5px; padding: 1px 5px; border-radius: 8px; background: var(--cobalt-soft); text-align: center; }
+    #advanced-count:empty { display: none; }
+    .advanced-description { margin: 7px 0 0; color: var(--muted); font-size: 10px; }
+    .advanced-grid { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 12px; padding-top: 14px; }
     .reset-button { margin-left: auto; border: 0; background: transparent; color: var(--cobalt); font-size: 11px; font-weight: 700; }
     .result-toolbar { display: flex; align-items: center; gap: 12px; padding: 12px 22px; border-top: 1px solid #e7ebf2; border-bottom: 1px solid var(--line); }
     .result-count { flex: 1; color: #45536f; font-size: 12px; font-weight: 650; }
@@ -129,6 +136,7 @@
       .version-pill { display: none; }
       .hero-heading { align-items: flex-start; }
       .filters { grid-template-columns: 1.3fr 1fr 1fr; }
+      .advanced-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
       .filters .field:first-child { grid-column: span 2; }
       .make-cell { width: 13%; } .model-cell { width: 23%; } .oe-cell { display: none; } .oe-cell + th, .oe-cell + td { }
       th.oe-cell, td.oe-cell { display: none; }
@@ -153,6 +161,7 @@
       .download-links { justify-content: flex-end; }
       .download-links .button { width: 36px; padding: 0; font-size: 0; }
       .filters { grid-template-columns: 1fr 1fr; padding: 14px 15px 11px; gap: 10px; }
+      .advanced-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
       .filters .field:first-child { grid-column: 1 / -1; }
       .origin-row { gap: 8px; }
       .origin-switch { width: 100%; }
@@ -242,6 +251,22 @@
           <span class="filter-note">Российские марки: Lada, UAZ, Moskvich, Evolute, Tenet, Sollers, GAZ, Knewstar, Solaris</span>
           <button class="reset-button" id="reset" type="button">Сбросить фильтры</button>
         </div>
+        <details class="advanced-filters" id="advanced-filters">
+          <summary>Все характеристики и параметры <span id="advanced-count"></span></summary>
+          <p class="advanced-description">Текстовые поля принимают часть значения. Запрос «пусто» находит отсутствующие данные; в списках для этого выберите «Не указано». Aftermarket — справочные значения источника, не заводское разрешение.</p>
+          <div class="advanced-grid">
+            <div class="field"><label for="record-id">ID записи</label><input id="record-id" type="search" placeholder="Например, vf-09383" autocomplete="off"></div>
+            <div class="field"><label for="chassis">Шасси / платформа</label><input id="chassis" type="search" placeholder="Например, XV70 или пусто" autocomplete="off"></div>
+            <div class="field"><label for="oe-wheel">Заводское колесо OE</label><input id="oe-wheel" type="search" placeholder="Например, 17x7.5 ET40" autocomplete="off"></div>
+            <div class="field"><label for="bolt-pattern">PCD / разболтовка</label><select id="bolt-pattern"><option value="">Все значения PCD</option></select></div>
+            <div class="field"><label for="lug-count">Число креплений</label><select id="lug-count"><option value="">Любое число</option></select></div>
+            <div class="field"><label for="center-bore">ЦО передней ступицы, мм</label><select id="center-bore"><option value="">Все значения ЦО</option></select></div>
+            <div class="field"><label for="center-bore-rear">ЦО задней ступицы, мм</label><select id="center-bore-rear"><option value="">Все значения ЦО</option></select></div>
+            <div class="field"><label for="flush-wheel">Flush wheel, aftermarket</label><input id="flush-wheel" type="search" placeholder="Часть размера или пусто" autocomplete="off"></div>
+            <div class="field"><label for="max-wheel">Max wheel, aftermarket</label><input id="max-wheel" type="search" placeholder="Часть размера или пусто" autocomplete="off"></div>
+            <div class="field"><label for="source-url">URL источника</label><input id="source-url" type="search" placeholder="Часть адреса записи ANKUSI" autocomplete="off"></div>
+          </div>
+        </details>
       </div>
       <div class="result-toolbar">
         <div class="result-count" id="result-count" aria-live="polite"></div>
@@ -276,21 +301,38 @@
   <script>
     const records = VEHICLE_FITMENT_RECORDS;
     const meta = VEHICLE_FITMENT_META;
-    const state = {query:'',make:'',model:'',year:'',diameter:'',language:'',origin:'all',page:1};
+    const defaultFilters = {query:'',make:'',model:'',year:'',diameter:'',language:'',recordId:'',chassis:'',oeWheel:'',boltPattern:'',centerBore:'',centerBoreRear:'',lugCount:'',flushWheel:'',maxWheel:'',sourceUrl:''};
+    const state = {...defaultFilters,origin:'all',page:1};
     const pageSize = 50;
     const number = new Intl.NumberFormat('ru-RU');
     const esc = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
     const normalized = VehicleFitment.normalize;
-    const makeLabel = make => VEHICLE_MAKE_ALIASES[make]?.length ? `${make} / ${VEHICLE_MAKE_ALIASES[make][0]}` : make;
     const modelAliases = record => VEHICLE_MODEL_ALIASES[record.make]?.[record.model] || [];
-    const searchTextById = new Map(records.map(record => [record.id,normalized(`${record.make} ${record.model} ${record.model_display} ${record.oe_wheel} ${record.bolt_pattern} ${record.chassis_code} ${(VEHICLE_MAKE_ALIASES[record.make] || []).join(' ')} ${modelAliases(record).join(' ')}`)]));
+    const searchTextById = new Map(records.map(record => {
+      const parameters = meta.columns.map(column => Array.isArray(record[column]) ? record[column].join(' ') : record[column]).join(' ');
+      return [record.id,normalized(`${parameters} ${(VEHICLE_MAKE_ALIASES[record.make] || []).join(' ')} ${modelAliases(record).join(' ')}`)];
+    }));
+    const textFilters = [
+      ['recordId','id'],['chassis','chassis_code'],['oeWheel','oe_wheel'],
+      ['flushWheel','flush_wheel'],['maxWheel','max_wheel'],['sourceUrl','source_url']
+    ];
+    const exactFilters = [
+      ['boltPattern','bolt_pattern'],['centerBore','center_bore_mm'],
+      ['centerBoreRear','center_bore_rear_mm'],['lugCount','lug_count']
+    ];
+    const textInputBindings = {recordId:'record-id',chassis:'chassis',oeWheel:'oe-wheel',flushWheel:'flush-wheel',maxWheel:'max-wheel',sourceUrl:'source-url'};
+    const selectBindings = {year:'year',diameter:'diameter',language:'language',boltPattern:'bolt-pattern',centerBore:'center-bore',centerBoreRear:'center-bore-rear',lugCount:'lug-count'};
     const sortedRecords = [...records].sort((a,b) => a.make.localeCompare(b.make,'ru') || a.model_display.localeCompare(b.model_display,'ru') || a.year_start - b.year_start || a.id.localeCompare(b.id));
 
-    function fillSelect(id, values, label) {
+    function fillSelect(id, values, label, includeBlank = false) {
       const select = document.getElementById(id);
       const current = select.value;
-      select.innerHTML = `<option value="">${label}</option>` + values.map(value => `<option value="${esc(value)}">${esc(value)}</option>`).join('');
-      select.value = values.includes(current) ? current : '';
+      const blankOption = includeBlank ? '<option value="__blank__">Не указано</option>' : '';
+      select.innerHTML = `<option value="">${label}</option>${blankOption}` + values.map(value => `<option value="${esc(value)}">${esc(value)}</option>`).join('');
+      select.value = values.map(String).includes(current) || (includeBlank && current === '__blank__') ? current : '';
+    }
+    function uniqueValues(field) {
+      return [...new Set(records.map(record => String(record[field] ?? '')).filter(Boolean))].sort((a,b) => a.localeCompare(b,'ru',{numeric:true}));
     }
     function initializeFilters() {
       updateMakes();
@@ -298,9 +340,13 @@
       const years = Array.from({length:meta.coverage.year_end-meta.coverage.year_start+1},(_,index) => meta.coverage.year_end-index);
       fillSelect('year',years,'Все годы');
       const diameters = [...new Set(records.flatMap(record => record.wheel_diameters_inches))].sort((a,b) => a-b);
-      fillSelect('diameter',diameters,'Все диаметры');
-      const languages = [...new Set(records.map(record => record.source_lang))].sort();
-      fillSelect('language',languages,'Любой язык');
+      fillSelect('diameter',diameters,'Все диаметры',true);
+      fillSelect('language',uniqueValues('source_lang'),'Любой язык');
+      fillSelect('bolt-pattern',uniqueValues('bolt_pattern'),'Все значения PCD',true);
+      fillSelect('center-bore',uniqueValues('center_bore_mm'),'Все значения ЦО',true);
+      fillSelect('center-bore-rear',uniqueValues('center_bore_rear_mm'),'Все значения ЦО',true);
+      fillSelect('lug-count',uniqueValues('lug_count'),'Любое число',true);
+      updateAdvancedCount();
     }
     function updateMakes() {
       const available = records.filter(record => state.origin === 'all' || record.origin_group === state.origin);
@@ -312,6 +358,21 @@
       const make = VehicleFitment.resolveMake(state.make);
       VehicleFitment.fillSuggestions(document.getElementById('model-suggestions'),VehicleFitment.modelSuggestions(make,state.model));
     }
+    function matchesText(value,query) {
+      const request = normalized(query);
+      if (request === 'пусто' || request === 'не указано') return !normalized(value);
+      const terms = request.split(' ').filter(Boolean);
+      const text = normalized(value);
+      return terms.every(term => text.includes(term));
+    }
+    function matchesExact(value,query) {
+      const text = String(value ?? '');
+      return query === '__blank__' ? !text : text === query;
+    }
+    function updateAdvancedCount() {
+      const count = [...textFilters,...exactFilters].filter(([key]) => state[key]).length;
+      document.getElementById('advanced-count').textContent = count ? String(count) : '';
+    }
     function filteredRecords() {
       const queryTerms = normalized(state.query).split(' ').filter(Boolean);
       return sortedRecords.filter(record => {
@@ -319,13 +380,22 @@
         if (state.make && !VehicleFitment.matchesMake(record.make,state.make)) return false;
         if (state.model && !VehicleFitment.matchesModel(record.make,record.model,state.model)) return false;
         if (state.year && (Number(state.year) < record.year_start || Number(state.year) > record.year_end)) return false;
-        if (state.diameter && !record.wheel_diameters_inches.includes(Number(state.diameter))) return false;
+        if (state.diameter === '__blank__' && record.wheel_diameters_inches.length) return false;
+        if (state.diameter && state.diameter !== '__blank__' && !record.wheel_diameters_inches.includes(Number(state.diameter))) return false;
         if (state.language && record.source_lang !== state.language) return false;
+        if (textFilters.some(([key,field]) => state[key] && !matchesText(record[field],state[key]))) return false;
+        if (exactFilters.some(([key,field]) => state[key] && !matchesExact(record[field],state[key]))) return false;
         if (queryTerms.some(term => !searchTextById.get(record.id).includes(term))) return false;
         return true;
       });
     }
     function diameterText(value) { return `R${String(value).replace('.',',')}`; }
+    function recordsLabel(value) {
+      const lastTwo = value % 100;
+      const last = value % 10;
+      const word = lastTwo >= 11 && lastTwo <= 14 ? 'записей' : last === 1 ? 'запись' : last >= 2 && last <= 4 ? 'записи' : 'записей';
+      return `${number.format(value)} ${word}`;
+    }
     function render() {
       const filtered = filteredRecords();
       const pages = Math.max(1,Math.ceil(filtered.length/pageSize));
@@ -353,7 +423,7 @@
       document.getElementById('empty').classList.toggle('hidden',filtered.length !== 0);
       document.getElementById('pagination').classList.toggle('hidden',filtered.length === 0);
       const end = Math.min(start+pageSize,filtered.length);
-      document.getElementById('result-count').innerHTML = `${number.format(filtered.length)} записей <span>· показаны ${filtered.length ? number.format(start+1) : 0}–${number.format(end)}</span>`;
+      document.getElementById('result-count').innerHTML = `${recordsLabel(filtered.length)} <span>· показаны ${filtered.length ? number.format(start+1) : 0}–${number.format(end)}</span>`;
       document.getElementById('page-status').textContent = `Страница ${state.page} из ${pages} · по ${pageSize} записей`;
       document.getElementById('previous').disabled = state.page <= 1;
       document.getElementById('next').disabled = state.page >= pages;
@@ -379,16 +449,18 @@
       setTimeout(() => URL.revokeObjectURL(url),1000);
     }
     function resetFilters() {
-      Object.assign(state,{query:'',make:'',model:'',year:'',diameter:'',language:'',origin:'all',page:1});
-      ['query','make','model','year','diameter','language'].forEach(id => { document.getElementById(id).value = ''; });
+      Object.assign(state,defaultFilters,{origin:'all',page:1});
+      document.querySelectorAll('.filters input, .filters select').forEach(input => { input.value = ''; });
+      document.getElementById('advanced-filters').open = false;
       document.querySelectorAll('[data-origin]').forEach(button => { const active = button.dataset.origin === 'all'; button.classList.toggle('active',active); button.setAttribute('aria-pressed',String(active)); });
-      updateMakes(); updateModels(); render();
+      updateMakes(); updateModels(); updateAdvancedCount(); render();
     }
 
     document.getElementById('query').addEventListener('input',event => { state.query = event.target.value.trim(); resetPage(); });
     document.getElementById('make').addEventListener('input',event => { state.make = event.target.value.trim(); updateMakes(); updateModels(); resetPage(); });
     document.getElementById('model').addEventListener('input',event => { state.model = event.target.value.trim(); updateModels(); resetPage(); });
-    ['year','diameter','language'].forEach(id => document.getElementById(id).addEventListener('change',event => { state[id] = event.target.value.trim(); resetPage(); }));
+    Object.entries(textInputBindings).forEach(([key,id]) => document.getElementById(id).addEventListener('input',event => { state[key] = event.target.value.trim(); updateAdvancedCount(); resetPage(); }));
+    Object.entries(selectBindings).forEach(([key,id]) => document.getElementById(id).addEventListener('change',event => { state[key] = event.target.value.trim(); updateAdvancedCount(); resetPage(); }));
     document.querySelectorAll('[data-origin]').forEach(button => button.addEventListener('click',() => {
       state.origin = button.dataset.origin; state.page = 1;
       document.querySelectorAll('[data-origin]').forEach(option => { const active = option === button; option.classList.toggle('active',active); option.setAttribute('aria-pressed',String(active)); });
