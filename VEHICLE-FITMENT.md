@@ -34,6 +34,7 @@
 | Каталог автомобилей и OE-данные | [#7](https://github.com/vitolt/dakar-design-preview/pull/7) | `acf3464faa88f81430fc3fce62013a2235f7fd6f` |
 | Русские названия марок | [#8](https://github.com/vitolt/dakar-design-preview/pull/8) | `b1a3fe510b3fe89a19090586239e49141c129ef1` |
 | Русские и исходные названия моделей | [#9](https://github.com/vitolt/dakar-design-preview/pull/9) | `5590f089992f9912f294267f0bd9a5881c7476c9` |
+| Свободный двуязычный ввод марок и моделей | [#11](https://github.com/vitolt/dakar-design-preview/pull/11) | `7245d701da6b88c600897c8e472fcb86e35948dc` |
 
 ## Проверка
 
