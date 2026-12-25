@@ -40,6 +40,7 @@
 | Русские и исходные названия моделей | [#9](https://github.com/vitolt/dakar-design-preview/pull/9) | `5590f089992f9912f294267f0bd9a5881c7476c9` |
 | Свободный двуязычный ввод марок и моделей | [#11](https://github.com/vitolt/dakar-design-preview/pull/11) | `7245d701da6b88c600897c8e472fcb86e35948dc` |
 | Фильтры по всем характеристикам и параметрам | [#13](https://github.com/vitolt/dakar-design-preview/pull/13) | `5bccf5c7d73134dbd6191d30ac43adabbf9e0ac7` |
+| Выбор диаметра `OE − 2` / `OE + 1` и выделение OE | [#15](https://github.com/vitolt/dakar-design-preview/pull/15) | `cdbc8064b1665896d5c2199d349fb45e5332d19a` |
 
 ## Проверка
 
