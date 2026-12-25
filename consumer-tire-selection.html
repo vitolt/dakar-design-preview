@@ -110,6 +110,12 @@
     .diameter-card.active { border-color: var(--cobalt); box-shadow: 0 0 0 1px var(--cobalt); background: var(--cobalt-soft); }
     .rim-icon { width: 41px; height: 41px; display: grid; place-items: center; flex: 0 0 auto; border: 4px solid #36425a; border-radius: 50%; background: radial-gradient(circle, #e9edf4 0 25%, #8793a7 27% 34%, #d7dde7 36% 57%, #7f8b9e 59% 63%, #f5f7fa 65%); color: transparent; }
     .diameter-card.active .rim-icon { border-color: var(--cobalt); }
+    .diameter-card.factory { border: 2px solid var(--teal); background: var(--teal-soft); }
+    .diameter-card.factory .rim-icon { border-color: var(--teal); }
+    .diameter-card.factory .diameter-main strong { color: var(--teal); font-size: 21px; font-weight: 850; }
+    .diameter-card.factory .diameter-main small { color: var(--teal); font-weight: 800; }
+    .diameter-card.factory.active { border-color: var(--teal); background: #dff2ed; box-shadow: 0 0 0 1px var(--teal); }
+    .diameter-card.factory .diameter-check { background: var(--teal); }
     .diameter-main { min-width: 0; }
     .diameter-main strong { display: block; font-size: 16px; line-height: 1.2; }
     .diameter-main small { display: block; margin-top: 4px; color: var(--muted); font-size: 11px; }
@@ -465,7 +471,7 @@
       <div class="diameter-area">
         <div class="diameter-heading"><h3>Заводские диаметры колёс</h3><span>Данные OE для выбранной модели и года</span></div>
         <div class="diameters" id="diameters"></div>
-        <p class="fitment-note"><svg class="icon"><use href="#i-info"></use></svg>Диаметр подтверждён справочником ANKUSI. Полный размер шины в товарах демонстрационный; перед заказом сверьте его и индексы с руководством автомобиля.</p>
+        <p class="fitment-note"><svg class="icon"><use href="#i-info"></use></svg>Зелёным и жирным выделен заводской OE из ANKUSI. Варианты −2 и +1 — расчёт относительно него, а не подтверждённая применяемость. Полный размер шины демонстрационный; перед заказом сверьте его с руководством автомобиля.</p>
       </div>
     </section>
 
@@ -553,7 +559,7 @@
   <script src="vehicle-fitment-data.js?v=2026-12-18-1"></script>
   <script src="vehicle-model-aliases.js?v=2026-12-21-1"></script>
   <script src="vehicle-make-aliases.js?v=2026-12-21-1"></script>
-  <script src="vehicle-selector.js?v=2026-12-24-1"></script>
+  <script src="vehicle-selector.js?v=2026-12-25-1"></script>
   <script>
     const icon = name => `<svg class="icon" aria-hidden="true"><use href="#i-${name}"></use></svg>`;
     const money = value => `${new Intl.NumberFormat('ru-RU').format(value)} ₽`;
@@ -561,9 +567,9 @@
 
     const demoSizeProfiles = {12:[145,80],13:[155,65],14:[175,65],15:[195,65],16:[205,55],17:[225,45],18:[225,40],19:[235,35],20:[245,35],21:[265,35],22:[275,30],23:[285,30],24:[295,30]};
     function availableSizes() {
-      return VehicleFitment.diameters(state.brand,state.model,state.year).map(diameter => {
-        const [width,aspect] = demoSizeProfiles[diameter] || [205,55];
-        return {d:diameter,w:width,p:aspect};
+      return VehicleFitment.wheelOptions(state.brand,state.model,state.year).map(option => {
+        const [width,aspect] = demoSizeProfiles[option.d] || [205,55];
+        return {d:option.d,w:width,p:aspect,...option};
       });
     }
     const seasonNames = {summer:'Летние',winter:'Зимние',all:'Всесезонные'};
@@ -589,6 +595,10 @@
     function sizeText(size = currentSize()) {
       if (size.d === null) return 'Диаметр не указан';
       return size.w === null ? `R${size.d}` : `${size.w}/${size.p} R${size.d}`;
+    }
+    function sizeStatus(size = currentSize()) {
+      if (size.d === null) return 'Диаметр не указан';
+      return size.isOe ? 'Заводской OE' : `${size.offset > 0 ? '+' : ''}${size.offset} от R${size.sourceDiameter} · расчётный вариант`;
     }
     function products() { return baseProducts.map(item => ({...item,model:item.names[state.season]})); }
     function productById(id) { return products().find(item => item.id === id); }
@@ -640,7 +650,7 @@
       const years = VehicleFitment.years(state.brand,state.model);
       if (!years.includes(state.year)) state.year = years[0] || null;
       document.getElementById('car-year').innerHTML = years.map(year => `<option value="${year}"${year === state.year ? ' selected' : ''}>${year}</option>`).join('');
-      state.sizeIndex = 0;
+      state.sizeIndex = Math.max(0,availableSizes().findIndex(size => size.isOe));
     }
     function renderDiameters() {
       const sizes = availableSizes();
@@ -654,8 +664,8 @@
         return;
       }
       container.innerHTML = sizes.map((size,index) => `
-        <button class="diameter-card${index === state.sizeIndex ? ' active' : ''}" type="button" data-size-index="${index}" aria-pressed="${index === state.sizeIndex}">
-          <span class="rim-icon" aria-hidden="true">R</span><span class="diameter-main"><strong>R${size.d}</strong><small>Заводской диаметр OE</small></span>
+        <button class="diameter-card${size.isOe ? ' factory' : ''}${index === state.sizeIndex ? ' active' : ''}" type="button" data-size-index="${index}" aria-pressed="${index === state.sizeIndex}">
+          <span class="rim-icon" aria-hidden="true">R</span><span class="diameter-main"><strong>R${size.d}</strong><small>${size.isOe ? 'Заводской диаметр OE' : `${size.offset > 0 ? '+' : ''}${size.offset} от R${size.sourceDiameter} · расчётный вариант`}</small></span>
           <span class="diameter-check">${icon('check')}</span>
         </button>`).join('');
       container.querySelectorAll('[data-size-index]').forEach(button => button.addEventListener('click', () => {
@@ -664,7 +674,7 @@
       }));
     }
     function renderSummary() {
-      const vehicle = state.brand && state.model ? `${state.brand} ${state.model} · ${state.year} · ${sizeText()}` : 'Марка и модель не выбраны';
+      const vehicle = state.brand && state.model ? `${state.brand} ${state.model} · ${state.year} · ${sizeText()} · ${sizeStatus()}` : 'Марка и модель не выбраны';
       document.getElementById('selection-summary').textContent = `${vehicle} · ${seasonNames[state.season]}`;
     }
     function visibleProducts() {
@@ -838,7 +848,7 @@
       const message = !state.brand && value.trim() ? 'Сначала выберите марку автомобиля.' : value.trim() && !model ? 'Модель не найдена у выбранной марки. Выберите подсказку или проверьте написание.' : '';
       setFitmentError(message,value.trim() && !model ? event.target : null);
     });
-    document.getElementById('car-year').addEventListener('change', event => { state.year = Number(event.target.value); state.sizeIndex = 0; renderAll(); });
+    document.getElementById('car-year').addEventListener('change', event => { state.year = Number(event.target.value); state.sizeIndex = Math.max(0,availableSizes().findIndex(size => size.isOe)); renderAll(); });
     document.getElementById('fitment-form').addEventListener('submit', event => {
       event.preventDefault();
       const brand = document.getElementById('car-brand');
