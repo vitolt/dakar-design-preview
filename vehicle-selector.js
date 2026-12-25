@@ -159,5 +159,23 @@ const VehicleFitment = (() => {
     return [...new Set(matchingRecords(make,model,year).flatMap(record => record.wheel_diameters_inches))].sort((a,b) => a-b);
   }
 
-  return {normalize,brands,models,makeLabel,modelLabel,makeSuggestions,modelSuggestions,resolveMake,resolveModel,matchesMake,matchesModel,fillSuggestions,matchingRecords,years,diameters};
+  /** Возвращает уникальные варианты OE−2, OE и OE+1; заводской статус имеет приоритет над расчётным. */
+  function wheelOptions(make,model,year) {
+    const factoryDiameters = diameters(make,model,year);
+    const options = new Map();
+    factoryDiameters.forEach(sourceDiameter => {
+      [-2,0,1].forEach(relativeOffset => {
+        const d = sourceDiameter + relativeOffset;
+        if (d <= 0) return;
+        const isOe = factoryDiameters.includes(d);
+        const candidate = {d,offset:isOe ? 0 : relativeOffset,isOe,sourceDiameter:isOe ? d : sourceDiameter};
+        const existing = options.get(d);
+        const betterOffset = existing && !existing.isOe && !candidate.isOe && Math.abs(candidate.offset) < Math.abs(existing.offset);
+        if (!existing || candidate.isOe || betterOffset) options.set(d,candidate);
+      });
+    });
+    return [...options.values()].sort((a,b) => a.d - b.d);
+  }
+
+  return {normalize,brands,models,makeLabel,modelLabel,makeSuggestions,modelSuggestions,resolveMake,resolveModel,matchesMake,matchesModel,fillSuggestions,matchingRecords,years,diameters,wheelOptions};
 })();
