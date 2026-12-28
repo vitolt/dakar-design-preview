@@ -104,7 +104,7 @@
     .diameter-heading { display: flex; align-items: center; gap: 9px; margin-bottom: 12px; }
     .diameter-heading h3 { margin: 0; font-size: 13px; }
     .diameter-heading span { color: var(--muted); font-size: 11px; }
-    .diameters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 11px; }
+    .diameters { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 11px; }
     .diameter-card { position: relative; min-height: 73px; display: flex; align-items: center; gap: 13px; padding: 12px 15px; border: 1px solid #d7deeb; border-radius: 11px; background: #fff; text-align: left; transition: border-color .15s, box-shadow .15s; }
     .diameter-card:hover { border-color: #95a7dc; }
     .diameter-card.active { border-color: var(--cobalt); box-shadow: 0 0 0 1px var(--cobalt); background: var(--cobalt-soft); }
@@ -471,7 +471,7 @@
       <div class="diameter-area">
         <div class="diameter-heading"><h3>Заводские диаметры колёс</h3><span>Данные OE для выбранной модели и года</span></div>
         <div class="diameters" id="diameters"></div>
-        <p class="fitment-note"><svg class="icon"><use href="#i-info"></use></svg>Зелёным и жирным выделен заводской OE из ANKUSI. Варианты −2 и +1 — расчёт относительно него, а не подтверждённая применяемость. Полный размер шины демонстрационный; перед заказом сверьте его с руководством автомобиля.</p>
+        <p class="fitment-note"><svg class="icon"><use href="#i-info"></use></svg>Зелёным и жирным выделен заводской OE из ANKUSI. Варианты −2, −1 и +1 — расчёт относительно него, а не подтверждённая применяемость. Полный размер шины демонстрационный; перед заказом сверьте его с руководством автомобиля.</p>
       </div>
     </section>
 
@@ -559,7 +559,7 @@
   <script src="vehicle-fitment-data.js?v=2026-12-18-1"></script>
   <script src="vehicle-model-aliases.js?v=2026-12-21-1"></script>
   <script src="vehicle-make-aliases.js?v=2026-12-21-1"></script>
-  <script src="vehicle-selector.js?v=2026-12-25-1"></script>
+  <script src="vehicle-selector.js?v=2026-12-28-1"></script>
   <script>
     const icon = name => `<svg class="icon" aria-hidden="true"><use href="#i-${name}"></use></svg>`;
     const money = value => `${new Intl.NumberFormat('ru-RU').format(value)} ₽`;

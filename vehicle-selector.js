@@ -159,12 +159,12 @@ const VehicleFitment = (() => {
     return [...new Set(matchingRecords(make,model,year).flatMap(record => record.wheel_diameters_inches))].sort((a,b) => a-b);
   }
 
-  /** Возвращает уникальные варианты OE−2, OE и OE+1; заводской статус имеет приоритет над расчётным. */
+  /** Возвращает уникальные варианты OE−2, OE−1, OE и OE+1; заводской статус имеет приоритет над расчётным. */
   function wheelOptions(make,model,year) {
     const factoryDiameters = diameters(make,model,year);
     const options = new Map();
     factoryDiameters.forEach(sourceDiameter => {
-      [-2,0,1].forEach(relativeOffset => {
+      [-2,-1,0,1].forEach(relativeOffset => {
         const d = sourceDiameter + relativeOffset;
         if (d <= 0) return;
         const isOe = factoryDiameters.includes(d);
