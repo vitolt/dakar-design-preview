@@ -135,9 +135,8 @@
     .catalog-layout { display: grid; grid-template-columns: minmax(0, 1fr) 88px; gap: 16px; align-items: start; }
     .catalog-main { min-width: 0; }
     .toolbar { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
-    .model-search { position: relative; flex: 1; max-width: 285px; }
-    .model-search .icon { position: absolute; left: 11px; top: 10px; width: 16px; height: 16px; color: #7a869c; }
-    .model-search input { width: 100%; height: 37px; padding: 0 11px 0 35px; border: 1px solid var(--line-strong); border-radius: 8px; background: #fff; color: var(--ink); }
+    .brand-filter { position: relative; flex: 1; max-width: 285px; }
+    .brand-filter select { width: 100%; min-width: 0; height: 37px; margin-left: 0; padding-left: 11px; border: 1px solid var(--line-strong); border-radius: 8px; background-color: #fff; color: var(--ink); }
     .toolbar select { width: auto; min-width: 178px; height: 37px; margin-left: auto; font-size: 11px; }
     .result-count { color: var(--muted); font-size: 11px; white-space: nowrap; }
     .active-filter { display: inline-flex; align-items: center; gap: 5px; min-height: 37px; padding: 5px 10px; border: 1px solid #b9c7ee; border-radius: 8px; background: var(--cobalt-soft); color: var(--cobalt); font-size: 11px; }
@@ -335,7 +334,7 @@
       .compare-hint { display: none; }
       .section-heading, .offers-head { align-items: flex-start; flex-direction: column; }
       .toolbar { flex-wrap: wrap; }
-      .model-search { max-width: none; flex-basis: 60%; }
+      .brand-filter { max-width: none; flex-basis: 60%; }
       .toolbar select { margin-left: 0; }
       .guide-content { grid-template-columns: 1fr; gap: 22px; }
       .guide-tips { grid-template-columns: 1fr; }
@@ -561,7 +560,7 @@
       <div class="catalog-layout">
         <div class="catalog-main">
           <div class="toolbar">
-            <div class="model-search"><svg class="icon"><use href="#i-search"></use></svg><label class="sr-only" for="model-search">Найти бренд или модель</label><input id="model-search" type="search" placeholder="Бренд или модель"></div>
+            <div class="brand-filter"><label class="sr-only" for="product-brand">Бренд шин</label><select id="product-brand"><option value="">Все бренды</option></select></div>
             <label class="sr-only" for="sort-products">Сортировка товаров</label>
             <div class="select-wrap"><select id="sort-products"><option value="recommended">По бренду</option><option value="model">По модели</option><option value="load-desc">По индексу нагрузки</option><option value="article">По артикулу</option></select></div>
             <span class="result-count" id="result-count"></span>
@@ -660,7 +659,7 @@
       {name:'Яндекс Маркет',short:'ЯМ',type:'Поиск по модели',url:'https://market.yandex.ru/search?text=',bg:'#fff4dd',color:'#9a6200'},
       {name:'Колёса Даром',short:'КД',type:'Сайт поставщика',url:'https://www.kolesa-darom.ru/',bg:'#eaf6ef',color:'#16734f'}
     ];
-    const state = {brand:'Kia',model:'Kia Rio',year:2021,season:'summer',sizeIndex:0,query:'',sort:'recommended',compare:new Set(),expanded:new Set(),favorites:new Set(),favoritesOnly:false,offerId:'dakar-18384',differencesOnly:false};
+    const state = {brand:'Kia',model:'Kia Rio',year:2021,season:'summer',sizeIndex:0,productBrand:'',sort:'recommended',compare:new Set(),expanded:new Set(),favorites:new Set(),favoritesOnly:false,offerId:'dakar-18384',differencesOnly:false};
     let toastTimer;
 
     function currentSize() { return availableSizes()[state.sizeIndex] || {d:null,w:null,p:null}; }
@@ -756,8 +755,18 @@
       const vehicle = state.brand && state.model ? `${state.brand} ${state.model} · ${state.year} · ${sizeText()} · ${sizeStatus()}` : 'Марка и модель не выбраны';
       document.getElementById('selection-summary').textContent = `${vehicle} · ${seasonNames[state.season]}`;
     }
+    function contextProducts() {
+      const list = products();
+      return state.favoritesOnly ? list.filter(item => state.favorites.has(item.id)) : list;
+    }
+    function renderBrandFilter() {
+      const available = contextProducts();
+      const brands = [...new Set(available.map(item => item.brand))].sort((a,b) => a.localeCompare(b,'ru'));
+      if (!brands.includes(state.productBrand)) state.productBrand = '';
+      document.getElementById('product-brand').innerHTML = '<option value="">Все бренды</option>' + brands.map(brand => `<option value="${esc(brand)}"${brand === state.productBrand ? ' selected' : ''}>${esc(brand)}</option>`).join('');
+    }
     function visibleProducts() {
-      let list = products().filter(item => `${item.brand} ${item.model}`.toLowerCase().includes(state.query.toLowerCase()));
+      let list = contextProducts().filter(item => !state.productBrand || item.brand === state.productBrand);
       if (state.favoritesOnly) list = list.filter(item => state.favorites.has(item.id));
       if (state.sort === 'recommended') list.sort((a,b) => a.brand.localeCompare(b.brand,'ru') || a.model.localeCompare(b.model,'ru'));
       if (state.sort === 'model') list.sort((a,b) => a.model.localeCompare(b.model,'ru') || a.brand.localeCompare(b.brand,'ru'));
@@ -766,11 +775,12 @@
       return list;
     }
     function renderProducts() {
+      renderBrandFilter();
       const list = visibleProducts();
       document.getElementById('result-count').textContent = `${list.length} ${list.length === 1 ? 'модель' : 'моделей'}`;
       const container = document.getElementById('products');
       if (!list.length) {
-        container.innerHTML = `<div class="empty-results">${icon('search')}<h3>В каталоге нет таких позиций</h3><p>Измените размер, сезон или поисковый запрос.</p></div>`;
+        container.innerHTML = `<div class="empty-results">${icon('search')}<h3>В каталоге нет таких позиций</h3><p>Выберите другой бренд, размер или сезон.</p></div>`;
         return;
       }
       container.innerHTML = list.map(item => {
@@ -982,7 +992,7 @@
       document.querySelectorAll('[data-season]').forEach(option => { const active = option === button; option.classList.toggle('active',active); option.setAttribute('aria-pressed',String(active)); });
       renderAll();
     }));
-    document.getElementById('model-search').addEventListener('input', event => { state.query = event.target.value.trim(); renderProducts(); });
+    document.getElementById('product-brand').addEventListener('change', event => { state.productBrand = event.target.value; renderProducts(); });
     document.getElementById('sort-products').addEventListener('change', event => { state.sort = event.target.value; renderProducts(); });
     document.getElementById('offer-model').addEventListener('change', event => selectOffer(event.target.value));
     document.getElementById('compare-open').addEventListener('click',openComparison);
